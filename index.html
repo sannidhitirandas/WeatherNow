@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WeatherNow — Weather, beautifully told.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            Weather<span>Now.</span>
+        </a>
+
+        <div class="nav-label">
+            YOUR DAILY WEATHER REPORT
+        </div>
+
+        <div class="nav-location">
+            <span class="location-dot"></span>
+            INDIA
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Intro and Search -->
+        <section class="intro">
+
+            <div>
+                <p class="eyebrow">THE WEATHER, AT A GLANCE</p>
+
+                <h1>
+                    Every day has<br>
+                    its own <span>sky.</span>
+                </h1>
+
+                <p class="intro-description">
+                    A little closer to the weather.
+                    Stay informed, wherever you go.
+                </p>
+            </div>
+
+            <form class="search-form">
+
+                <label for="city">EXPLORE A CITY</label>
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="city"
+                        placeholder="Enter city name..."
+                    >
+
+                    <button type="button">
+                        Search ↗
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Current Weather -->
+        <section class="weather-section">
+
+            <div class="weather-heading">
+
+                <div>
+                    <p class="eyebrow">CURRENT CONDITIONS</p>
+                    <h2>Today's weather</h2>
+                </div>
+
+                <p class="weather-date">
+                    MONDAY, NOVEMBER 24
+                </p>
+
+            </div>
+
+
+            <div class="weather-hero">
+
+                <div class="weather-main">
+
+                    <p class="city-label">
+                        CURRENTLY IN
+                    </p>
+
+                    <h2 class="city-name">
+                        Hyderabad<span>, India</span>
+                    </h2>
+
+                    <div class="temperature-row">
+
+                        <h3>28°</h3>
+
+                        <div class="condition">
+                            <span class="main-icon">☀️</span>
+                            <p>Sunny</p>
+                        </div>
+
+                    </div>
+
+                    <p class="weather-description">
+                        Clear skies and a beautiful day ahead.
+                    </p>
+
+                </div>
+
+
+                <div class="weather-side">
+
+                    <div class="detail-item">
+
+                        <span class="detail-icon">💧</span>
+
+                        <div>
+                            <p class="detail-label">HUMIDITY</p>
+                            <h3>65<span>%</span></h3>
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-icon">🌬️</span>
+
+                        <div>
+                            <p class="detail-label">WIND SPEED</p>
+                            <h3>12 <span>km/h</span></h3>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-decoration">28°</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Weekly Forecast -->
+        <section class="forecast-section">
+
+            <div class="forecast-heading">
+
+                <div>
+                    <p class="eyebrow">PLAN AHEAD</p>
+                    <h2>The week ahead</h2>
+                </div>
+
+                <p class="forecast-note">
+                    7 DAYS OF WEATHER
+                </p>
+
+            </div>
+
+
+            <div class="forecast-grid">
+
+                <article class="forecast-card">
+                    <p class="day">TUE</p>
+                    <span class="forecast-icon">🌤️</span>
+                    <h3>29°</h3>
+                    <p class="low-temp">21°</p>
+                    <p class="forecast-condition">Partly cloudy</p>
+                </article>
+
+
+                <article class="forecast-card">
+                    <p class="day">WED</p>
+                    <span class="forecast-icon">☀️</span>
+                    <h3>30°</h3>
+                    <p class="low-temp">22°</p>
+                    <p class="forecast-condition">Sunny</p>
+                </article>
+
+
+                <article class="forecast-card">
+                    <p class="day">THU</p>
+                    <span class="forecast-icon">🌧️</span>
+                    <h3>26°</h3>
+                    <p class="low-temp">20°</p>
+                    <p class="forecast-condition">Rainy</p>
+                </article>
+
+
+                <article class="forecast-card">
+                    <p class="day">FRI</p>
+                    <span class="forecast-icon">⛅</span>
+                    <h3>28°</h3>
+                    <p class="low-temp">21°</p>
+                    <p class="forecast-condition">Cloudy</p>
+                </article>
+
+
+                <article class="forecast-card">
+                    <p class="day">SAT</p>
+                    <span class="forecast-icon">☀️</span>
+                    <h3>31°</h3>
+                    <p class="low-temp">23°</p>
+                    <p class="forecast-condition">Sunny</p>
+                </article>
+
+
+                <article class="forecast-card">
+                    <p class="day">SUN</p>
+                    <span class="forecast-icon">🌤️</span>
+                    <h3>29°</h3>
+                    <p class="low-temp">22°</p>
+                    <p class="forecast-condition">Partly cloudy</p>
+                </article>
+
+
+                <article class="forecast-card">
+                    <p class="day">MON</p>
+                    <span class="forecast-icon">🌧️</span>
+                    <h3>25°</h3>
+                    <p class="low-temp">19°</p>
+                    <p class="forecast-condition">Rainy</p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <a href="#" class="logo">
+            Weather<span>Now.</span>
+        </a>
+
+        <p>Made for every kind of sky.</p>
+
+        <p class="footer-copy">
+            © 2026 WeatherNow. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
