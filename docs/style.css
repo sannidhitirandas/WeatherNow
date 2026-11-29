@@ -1,28 +1,39 @@
 
 /* =========================================
-   WEATHER NOW | PREMIUM WEEK 1 DESIGN
+   WEATHER NOW
+   DARK GLASSMORPHISM DESIGN
+   WEEK 1: HTML + CSS
+========================================= */
+
+
+/* =========================================
+   1. VARIABLES
 ========================================= */
 
 :root {
     --background: #0b1425;
-    --surface: #121f34;
-    --surface-light: #1a2b43;
-    --surface-hover: #203650;
 
-    --border: rgba(190, 220, 255, 0.12);
-    --border-hover: rgba(169, 216, 245, 0.38);
+    --glass: rgba(255, 255, 255, 0.055);
+    --glass-hover: rgba(169, 216, 245, 0.11);
+
+    --border: rgba(255, 255, 255, 0.13);
+    --border-hover: rgba(169, 216, 245, 0.42);
 
     --text: #f4f8ff;
     --muted: #9eafc6;
+
     --accent: #a9d8f5;
     --accent-bright: #d0edff;
-    --accent-dark: #72b8e6;
 
-    --radius: 18px;
+    --radius: 20px;
+
     --transition: 0.3s ease;
 }
 
-/* RESET */
+
+/* =========================================
+   2. RESET
+========================================= */
 
 * {
     margin: 0;
@@ -35,21 +46,14 @@ html {
 }
 
 body {
-    font-family: 'DM Sans', sans-serif;
-    background:
-        radial-gradient(
-            ellipse at 10% 5%,
-            rgba(63, 107, 155, 0.16),
-            transparent 35%
-        ),
-        radial-gradient(
-            ellipse at 90% 45%,
-            rgba(73, 125, 170, 0.10),
-            transparent 35%
-        ),
-        var(--background);
+    position: relative;
+    isolation: isolate;
 
+    font-family: 'DM Sans', sans-serif;
+
+    background: var(--background);
     color: var(--text);
+
     min-height: 100vh;
     line-height: 1.6;
     overflow-x: hidden;
@@ -59,11 +63,80 @@ a {
     color: inherit;
 }
 
+
 /* =========================================
-   NAVIGATION
+   3. BACKGROUND ATMOSPHERE
+========================================= */
+
+body {
+    background:
+        radial-gradient(
+            ellipse at 10% 10%,
+            rgba(71, 126, 184, 0.20),
+            transparent 36%
+        ),
+        radial-gradient(
+            ellipse at 90% 35%,
+            rgba(83, 151, 207, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 45% 95%,
+            rgba(57, 104, 155, 0.12),
+            transparent 40%
+        ),
+        #0b1425;
+}
+
+.background-glow {
+    position: fixed;
+    z-index: -1;
+
+    border-radius: 50%;
+    filter: blur(100px);
+
+    pointer-events: none;
+    opacity: 0.22;
+}
+
+.glow-one {
+    width: 280px;
+    height: 280px;
+
+    background: #357dbb;
+
+    top: 12%;
+    left: -150px;
+}
+
+.glow-two {
+    width: 350px;
+    height: 350px;
+
+    background: #245c91;
+
+    top: 45%;
+    right: -180px;
+}
+
+.glow-three {
+    width: 250px;
+    height: 250px;
+
+    background: #3679aa;
+
+    bottom: -150px;
+    left: 40%;
+}
+
+
+/* =========================================
+   4. NAVIGATION
 ========================================= */
 
 .navbar {
+    position: relative;
+
     max-width: 1320px;
     margin: auto;
     padding: 25px 45px;
@@ -78,8 +151,10 @@ a {
 .logo {
     font-size: 26px;
     font-weight: 700;
+
     color: var(--text);
     text-decoration: none;
+
     letter-spacing: -1.3px;
 }
 
@@ -90,7 +165,8 @@ a {
 .nav-label,
 .nav-location {
     font-size: 10px;
-    letter-spacing: 2.2px;
+    letter-spacing: 2px;
+
     color: var(--muted);
     font-weight: 700;
 }
@@ -101,33 +177,43 @@ a {
 }
 
 .location-dot {
-    display: inline-block;
     width: 7px;
     height: 7px;
+
+    display: inline-block;
+
     background: #8cd8b0;
     border-radius: 50%;
+
     margin-right: 9px;
+
     box-shadow: 0 0 12px rgba(140, 216, 176, 0.6);
 }
 
+
 /* =========================================
-   MAIN LAYOUT
+   5. MAIN LAYOUT
 ========================================= */
 
 main {
+    position: relative;
+
     max-width: 1240px;
     margin: auto;
+
     padding: 80px 45px 100px;
 }
 
+
 /* =========================================
-   INTRODUCTION
+   6. INTRODUCTION
 ========================================= */
 
 .intro {
     display: flex;
     justify-content: space-between;
     align-items: end;
+
     gap: 45px;
     margin-bottom: 90px;
 }
@@ -135,15 +221,19 @@ main {
 .eyebrow {
     font-size: 10px;
     font-weight: 700;
+
     letter-spacing: 2.8px;
     color: var(--accent);
+
     margin-bottom: 17px;
 }
 
 .intro h1 {
     font-family: 'Playfair Display', serif;
+
     font-size: clamp(48px, 6vw, 76px);
     line-height: 1.08;
+
     font-weight: 500;
     letter-spacing: -2px;
 }
@@ -155,55 +245,82 @@ main {
 
 .intro-description {
     color: var(--muted);
+
     margin-top: 22px;
+
     font-size: 14px;
     max-width: 350px;
+
     line-height: 1.9;
 }
 
+
 /* =========================================
-   SEARCH BOX
+   7. GLASS SEARCH BOX
 ========================================= */
 
 .search-form {
     width: 390px;
     flex-shrink: 0;
+
     margin-bottom: 7px;
 }
 
 .search-form label {
     display: block;
+
     font-size: 10px;
     letter-spacing: 2px;
+
     font-weight: 700;
     color: var(--muted);
+
     margin-bottom: 13px;
 }
 
 .search-box {
     display: flex;
     align-items: center;
-    background: rgba(24, 39, 60, 0.85);
+
+    background: rgba(255, 255, 255, 0.055);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
     border: 1px solid var(--border);
+    border-radius: 14px;
+
     padding: 7px;
-    border-radius: 12px;
-    transition: border-color var(--transition),
-                box-shadow var(--transition);
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
 }
 
 .search-box:focus-within {
-    border-color: var(--accent-dark);
+    border-color: var(--accent);
     box-shadow: 0 0 0 4px rgba(169, 216, 245, 0.08);
+}
+
+.search-icon {
+    font-size: 27px;
+    color: var(--accent);
+
+    padding-left: 10px;
 }
 
 .search-box input {
     width: 100%;
     min-width: 0;
+
     background: transparent;
     border: none;
     outline: none;
+
     padding: 13px;
+
     color: white;
+
     font-family: inherit;
     font-size: 13px;
 }
@@ -214,16 +331,23 @@ main {
 
 .search-box button {
     border: none;
+
     background: var(--accent);
     color: #12243a;
+
     padding: 13px 21px;
-    border-radius: 8px;
+
+    border-radius: 9px;
+
     font-family: inherit;
     font-weight: 700;
+
     cursor: pointer;
     white-space: nowrap;
-    transition: background var(--transition),
-                transform var(--transition);
+
+    transition:
+        background var(--transition),
+        transform var(--transition);
 }
 
 .search-box button:hover {
@@ -231,8 +355,15 @@ main {
     transform: translateY(-2px);
 }
 
+.search-hint {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 11px;
+}
+
+
 /* =========================================
-   WEATHER SECTION
+   8. SECTION HEADINGS
 ========================================= */
 
 .weather-section {
@@ -244,14 +375,17 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: end;
+
     margin-bottom: 25px;
 }
 
 .weather-heading h2,
 .forecast-heading h2 {
     font-family: 'Playfair Display', serif;
+
     font-size: 32px;
     font-weight: 500;
+
     letter-spacing: -0.5px;
 }
 
@@ -259,17 +393,22 @@ main {
 .forecast-note {
     font-size: 10px;
     letter-spacing: 1.8px;
+
     color: var(--muted);
     font-weight: 600;
+
     padding-bottom: 8px;
 }
 
+
 /* =========================================
-   CURRENT WEATHER HERO
+   9. GLASS WEATHER HERO
 ========================================= */
 
 .weather-hero {
     position: relative;
+    isolation: isolate;
+
     overflow: hidden;
 
     min-height: 340px;
@@ -278,27 +417,44 @@ main {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 35px;
 
     background:
         radial-gradient(
-            circle at 80% 15%,
-            rgba(169, 216, 245, 0.20),
-            transparent 35%
+            circle at 85% 10%,
+            rgba(169, 216, 245, 0.17),
+            transparent 38%
         ),
-        radial-gradient(
-            circle at 5% 100%,
-            rgba(75, 130, 185, 0.15),
-            transparent 45%
-        ),
-        linear-gradient(120deg, #162944, #203b5a 65%, #1a304b);
+        rgba(255, 255, 255, 0.065);
 
-    border: 1px solid var(--border);
-    border-radius: 22px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 24px;
 
     box-shadow:
-        0 25px 70px rgba(0, 0, 0, 0.20),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        0 20px 65px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.weather-hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(81, 140, 190, 0.12),
+            transparent 60%
+        );
+
+    pointer-events: none;
 }
 
 .weather-main,
@@ -310,19 +466,23 @@ main {
 .city-label {
     font-size: 10px;
     letter-spacing: 2.3px;
+
     color: var(--muted);
     font-weight: 700;
 }
 
 .city-name {
     font-family: 'Playfair Display', serif;
+
     font-size: clamp(27px, 4vw, 40px);
     font-weight: 500;
+
     margin-top: 9px;
 }
 
 .city-name span {
     font-family: 'DM Sans', sans-serif;
+
     font-size: 13px;
     color: var(--muted);
 }
@@ -330,14 +490,17 @@ main {
 .temperature-row {
     display: flex;
     align-items: center;
+
     gap: 27px;
     margin-top: 20px;
 }
 
 .temperature-row h3 {
     font-size: clamp(80px, 10vw, 112px);
+
     line-height: 1;
     font-weight: 500;
+
     letter-spacing: -8px;
 }
 
@@ -345,12 +508,16 @@ main {
     display: flex;
     flex-direction: column;
     align-items: center;
+
     gap: 5px;
 }
 
 .main-icon {
     font-size: 39px;
-    filter: drop-shadow(0 0 12px rgba(255, 220, 120, 0.25));
+
+    filter: drop-shadow(
+        0 0 12px rgba(255, 220, 120, 0.25)
+    );
 }
 
 .condition p {
@@ -360,15 +527,20 @@ main {
 
 .weather-description {
     color: var(--muted);
+
     font-size: 13px;
     margin-top: 17px;
 }
 
-/* WEATHER DETAILS */
+
+/* =========================================
+   10. WEATHER DETAILS
+========================================= */
 
 .weather-side {
     display: flex;
     flex-direction: column;
+
     gap: 27px;
     padding-right: 25px;
 }
@@ -376,58 +548,93 @@ main {
 .detail-item {
     display: flex;
     align-items: center;
+
     gap: 16px;
 }
 
 .detail-icon {
     font-size: 22px;
+
     width: 50px;
     height: 50px;
 
     display: grid;
     place-items: center;
 
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.075);
+
     border: 1px solid var(--border);
     border-radius: 14px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .detail-label {
     color: var(--muted);
+
     font-size: 10px;
     letter-spacing: 1.6px;
+
     font-weight: 600;
 }
 
 .detail-item h3 {
     font-size: 25px;
+
     margin-top: 3px;
     font-weight: 600;
 }
 
 .detail-item h3 span {
     font-size: 12px;
+
     color: var(--muted);
     font-weight: 400;
 }
 
-/* BACKGROUND DECORATION */
+
+/* =========================================
+   11. WEATHER CARD DECORATIONS
+========================================= */
 
 .hero-decoration {
     position: absolute;
+
     right: 100px;
     bottom: -120px;
 
     font-size: 300px;
     font-weight: 700;
+
     color: rgba(255, 255, 255, 0.035);
+
     line-height: 1;
+
     pointer-events: none;
     user-select: none;
 }
 
+.hero-orb {
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    right: 22%;
+    top: -130px;
+
+    border-radius: 50%;
+
+    background: rgba(169, 216, 245, 0.07);
+
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+
 /* =========================================
-   SEVEN DAY FORECAST
+   12. WEEKLY FORECAST
 ========================================= */
 
 .forecast-section {
@@ -437,24 +644,32 @@ main {
 .forecast-grid {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
+
     gap: 14px;
 }
+
+
+/* =========================================
+   13. GLASS FORECAST CARDS
+========================================= */
 
 .forecast-card {
     position: relative;
     overflow: hidden;
 
-    background: linear-gradient(
-        155deg,
-        rgba(26, 43, 66, 0.96),
-        rgba(17, 31, 51, 0.96)
-    );
+    background: rgba(255, 255, 255, 0.055);
 
-    border: 1px solid var(--border);
-    border-radius: 16px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 17px;
 
     padding: 23px 10px;
     text-align: center;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
 
     transition:
         transform var(--transition),
@@ -465,28 +680,36 @@ main {
 
 .forecast-card:hover {
     transform: translateY(-7px);
-    background: var(--surface-hover);
+
+    background: var(--glass-hover);
+
     border-color: var(--border-hover);
 
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.18);
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 .day {
     font-size: 10px;
+
     font-weight: 700;
     letter-spacing: 1.7px;
+
     color: var(--muted);
 }
 
 .forecast-icon {
     display: block;
+
     font-size: 32px;
     margin: 19px 0;
+
     transition: transform var(--transition);
 }
 
 .forecast-card:hover .forecast-icon {
-    transform: scale(1.15);
+    transform: scale(1.16);
 }
 
 .forecast-card h3 {
@@ -501,17 +724,20 @@ main {
 
 .forecast-condition {
     color: #91a8c4;
+
     font-size: 10px;
     margin-top: 13px;
 }
 
+
 /* =========================================
-   FOOTER
+   14. FOOTER
 ========================================= */
 
 footer {
     max-width: 1320px;
     margin: auto;
+
     padding: 28px 45px;
 
     display: flex;
@@ -534,8 +760,9 @@ footer p {
     font-size: 11px;
 }
 
+
 /* =========================================
-   KEYBOARD ACCESSIBILITY
+   15. ACCESSIBILITY
 ========================================= */
 
 button:focus-visible,
@@ -545,8 +772,9 @@ input:focus-visible {
     outline-offset: 4px;
 }
 
+
 /* =========================================
-   TABLET
+   16. TABLET RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 950px) {
@@ -558,6 +786,7 @@ input:focus-visible {
     .intro {
         align-items: flex-start;
         flex-direction: column;
+
         gap: 30px;
     }
 
@@ -579,8 +808,9 @@ input:focus-visible {
     }
 }
 
+
 /* =========================================
-   MOBILE
+   17. MOBILE RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 600px) {
@@ -640,6 +870,7 @@ input:focus-visible {
     .forecast-heading {
         align-items: flex-start;
         flex-direction: column;
+
         gap: 8px;
     }
 
@@ -651,8 +882,10 @@ input:focus-visible {
     .weather-hero {
         flex-direction: column;
         align-items: flex-start;
+
         padding: 32px 25px;
         gap: 30px;
+
         min-height: auto;
     }
 
@@ -666,8 +899,10 @@ input:focus-visible {
 
     .weather-side {
         width: 100%;
+
         flex-direction: row;
         flex-wrap: wrap;
+
         gap: 22px;
         padding-right: 0;
     }
@@ -681,17 +916,28 @@ input:focus-visible {
     .detail-icon {
         width: 43px;
         height: 43px;
+
         font-size: 19px;
     }
 
     .hero-decoration {
         font-size: 180px;
+
         right: 0;
         bottom: 70px;
     }
 
+    .hero-orb {
+        width: 150px;
+        height: 150px;
+        right: 5%;
+    }
+
+    /* MOBILE FORECAST SCROLL */
+
     .forecast-grid {
         display: grid;
+
         grid-auto-flow: column;
         grid-auto-columns: 145px;
         grid-template-columns: unset;
@@ -717,25 +963,28 @@ input:focus-visible {
     }
 
     .forecast-grid::-webkit-scrollbar-track {
-        background: var(--surface);
+        background: rgba(255, 255, 255, 0.05);
         border-radius: 10px;
     }
 
     .forecast-grid::-webkit-scrollbar-thumb {
-        background: var(--accent-dark);
+        background: var(--accent);
         border-radius: 10px;
     }
 
     footer {
         padding: 25px 20px;
+
         flex-direction: column;
         gap: 12px;
+
         text-align: center;
     }
 }
 
+
 /* =========================================
-   SMALL MOBILE
+   18. SMALL MOBILE
 ========================================= */
 
 @media (max-width: 380px) {
@@ -759,10 +1008,15 @@ input:focus-visible {
     .detail-item {
         min-width: 100%;
     }
+
+    .search-box button {
+        padding: 11px 10px;
+    }
 }
 
+
 /* =========================================
-   REDUCED MOTION
+   19. REDUCED MOTION
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -772,6 +1026,5 @@ input:focus-visible {
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
     }
 }

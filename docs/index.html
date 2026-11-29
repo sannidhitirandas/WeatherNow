@@ -6,7 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>WeatherNow — Weather, beautifully told.</title>
+    <meta name="theme-color" content="#0b1425">
+    <meta name="description" content="WeatherNow - A beautifully designed weather dashboard.">
+
+    <title>WeatherNow | Every day has its own sky.</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +22,12 @@
 
 <body>
 
-    <!-- Navigation -->
+    <!-- BACKGROUND DECORATIONS -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+    <div class="background-glow glow-three"></div>
+
+    <!-- NAVIGATION -->
     <header class="navbar">
 
         <a href="#" class="logo">
@@ -40,10 +48,11 @@
 
     <main>
 
-        <!-- Intro and Search -->
+        <!-- INTRODUCTION -->
         <section class="intro">
 
-            <div>
+            <div class="intro-content">
+
                 <p class="eyebrow">THE WEATHER, AT A GLANCE</p>
 
                 <h1>
@@ -55,18 +64,24 @@
                     A little closer to the weather.
                     Stay informed, wherever you go.
                 </p>
+
             </div>
 
+
+            <!-- CITY SEARCH UI -->
             <form class="search-form">
 
                 <label for="city">EXPLORE A CITY</label>
 
                 <div class="search-box">
 
+                    <span class="search-icon">⌕</span>
+
                     <input
                         type="text"
                         id="city"
                         placeholder="Enter city name..."
+                        aria-label="Enter city name"
                     >
 
                     <button type="button">
@@ -75,12 +90,16 @@
 
                 </div>
 
+                <p class="search-hint">
+                    Discover the weather around you.
+                </p>
+
             </form>
 
         </section>
 
 
-        <!-- Current Weather -->
+        <!-- CURRENT WEATHER -->
         <section class="weather-section">
 
             <div class="weather-heading">
@@ -97,6 +116,7 @@
             </div>
 
 
+            <!-- GLASS WEATHER CARD -->
             <div class="weather-hero">
 
                 <div class="weather-main">
@@ -127,6 +147,7 @@
                 </div>
 
 
+                <!-- WEATHER DETAILS -->
                 <div class="weather-side">
 
                     <div class="detail-item">
@@ -154,14 +175,17 @@
 
                 </div>
 
+
                 <div class="hero-decoration">28°</div>
+
+                <div class="hero-orb"></div>
 
             </div>
 
         </section>
 
 
-        <!-- Weekly Forecast -->
+        <!-- WEEKLY FORECAST -->
         <section class="forecast-section">
 
             <div class="forecast-heading">
@@ -249,7 +273,7 @@
     </main>
 
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer>
 
         <a href="#" class="logo">
@@ -263,9 +287,6 @@
         </p>
 
     </footer>
-
-
-    <script src="script.js"></script>
 
 </body>
 </html>
