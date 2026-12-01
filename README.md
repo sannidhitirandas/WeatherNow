@@ -1,35 +1,73 @@
-# WeatherNow
 
-A responsive city weather dashboard built with HTML and CSS.
+# 🌦️ WeatherNow
 
-## Week 1
+A responsive weather dashboard built with HTML, CSS and JavaScript.
 
-This milestone focuses on the static interface and responsive layout.
+WeatherNow presents weather information through a clean, modern glassmorphism interface.
 
-### Features
-- Editorial-style weather dashboard
-- City search input UI
-- Current weather display with temperature, condition, humidity, and wind speed
-- Seven-day forecast cards
-- Horizontally scrollable forecast on mobile screens
-- Responsive layouts for desktop, tablet, and mobile
+## ✨ Features
 
-## Built With
+### Week 1
+- Responsive weather dashboard.
+- Dark glassmorphism interface.
+- Weather information cards.
+- Modern typography and styling.
+
+### Week 2
+- City search functionality.
+- Dynamic weather information rendering.
+- Celsius and Fahrenheit conversion.
+- Automatically generated 7-day forecast.
+- Weather-based background themes.
+- Dynamic current date.
+- Responsive mobile layout.
+
+## 🛠️ Technologies Used
+
 - HTML5
 - CSS3
-- Google Fonts: DM Sans and Playfair Display
+- JavaScript (Vanilla JS)
+- Google Fonts
 
-## Project Files
-- `index.html` — page structure
-- `style.css` — styling and responsive layouts
-- `script.js` — reserved for future interactivity
+## 📁 Project Structure
 
-## Current Status
-The Week 1 interface uses sample weather values. City search and live weather data are not connected yet and can be added in a later milestone.
+```text
+WeatherNow/
+│
+├── docs/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── .vscode/
+│
+└── README.md
+```
 
-## Run Locally
-Open `index.html` in a web browser.
+## 🚀 How to Run
 
----
+1. Clone or download the repository.
+2. Open the project in Visual Studio Code.
+3. Open `docs/index.html` using Live Server.
+4. Search for a supported city.
+5. Switch between Celsius and Fahrenheit.
 
-Created as a learning project.
+## 🌍 Supported Cities
+
+- Hyderabad
+- Mumbai
+- Delhi
+- Bengaluru
+- Chennai
+- Kolkata
+- Pune
+
+## 📌 Note
+
+This version uses predefined sample weather data stored in JavaScript.
+
+It does not currently connect to a live weather API. Live weather integration can be added in a future development phase.
+
+## 👩‍💻 Developer
+
+Made with ❤️ by Sunny.

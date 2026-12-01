@@ -1,292 +1,137 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1b">
+  <meta name="description" content="WeatherNow - Your weather, beautifully presented.">
+  <title>WeatherNow | Weather Dashboard</title>
 
-    <meta name="theme-color" content="#0b1425">
-    <meta name="description" content="WeatherNow - A beautifully designed weather dashboard.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <title>WeatherNow | Every day has its own sky.</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
+  <main class="app-container">
 
-    <!-- BACKGROUND DECORATIONS -->
-    <div class="background-glow glow-one"></div>
-    <div class="background-glow glow-two"></div>
-    <div class="background-glow glow-three"></div>
-
-    <!-- NAVIGATION -->
-    <header class="navbar">
-
-        <a href="#" class="logo">
-            Weather<span>Now.</span>
-        </a>
-
-        <div class="nav-label">
-            YOUR DAILY WEATHER REPORT
-        </div>
-
-        <div class="nav-location">
-            <span class="location-dot"></span>
-            INDIA
-        </div>
-
+    <header class="topbar">
+      <a class="logo" href="#">
+        <span class="logo-icon">☀</span>
+        <span>Weather<span class="logo-accent">Now</span></span>
+      </a>
+      <span class="live-label">
+        <span class="live-dot"></span>
+        WEEK 2 EDITION
+      </span>
     </header>
 
+    <section class="intro">
+      <p class="eyebrow">YOUR PERSONAL WEATHER SPACE</p>
+      <h1>Weather, <span>without the guesswork.</span></h1>
+      <p class="intro-text">A little sunshine, a little clarity, wherever you are.</p>
+    </section>
 
-    <main>
+    <section class="search-section">
+      <form class="search-form" id="city-search-form">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="text"
+          id="city"
+          placeholder="Search a city... (e.g. Mumbai)"
+          aria-label="Enter city name"
+          autocomplete="off"
+        >
+        <button type="submit">Search <span>→</span></button>
+      </form>
+      <p id="search-message" class="search-message" role="status" aria-live="polite"></p>
+    </section>
 
-        <!-- INTRODUCTION -->
-        <section class="intro">
+    <section class="weather-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RIGHT NOW</p>
+          <h2>Current weather</h2>
+        </div>
+        <div class="weather-controls">
+          <p id="weather-date" class="weather-date"></p>
+          <button type="button" id="unit-toggle" class="unit-toggle" aria-label="Switch temperature unit">
+            °C <span>/</span> °F
+          </button>
+        </div>
+      </div>
 
-            <div class="intro-content">
+      <article class="weather-card" id="weather-card">
+        <div class="weather-main">
+          <div>
+            <p class="location-label">CURRENT LOCATION</p>
+            <h2 id="city-name">Hyderabad</h2>
+            <p id="weather-description" class="weather-description">A beautiful day outside.</p>
+          </div>
+          <div class="weather-icon" id="weather-icon" aria-hidden="true">☀️</div>
+        </div>
 
-                <p class="eyebrow">THE WEATHER, AT A GLANCE</p>
+        <div class="temperature-row">
+          <h3 id="temperature">28°</h3>
+          <div>
+            <p id="weather-condition" class="weather-condition">Sunny</p>
+            <p class="feels-like">A lovely day to be outside.</p>
+          </div>
+        </div>
 
-                <h1>
-                    Every day has<br>
-                    its own <span>sky.</span>
-                </h1>
-
-                <p class="intro-description">
-                    A little closer to the weather.
-                    Stay informed, wherever you go.
-                </p>
-
+        <div class="weather-details">
+          <div class="detail-item">
+            <span class="detail-icon">💧</span>
+            <div>
+              <p class="detail-label">Humidity</p>
+              <p class="detail-value" id="humidity">65%</p>
             </div>
-
-
-            <!-- CITY SEARCH UI -->
-            <form class="search-form">
-
-                <label for="city">EXPLORE A CITY</label>
-
-                <div class="search-box">
-
-                    <span class="search-icon">⌕</span>
-
-                    <input
-                        type="text"
-                        id="city"
-                        placeholder="Enter city name..."
-                        aria-label="Enter city name"
-                    >
-
-                    <button type="button">
-                        Search ↗
-                    </button>
-
-                </div>
-
-                <p class="search-hint">
-                    Discover the weather around you.
-                </p>
-
-            </form>
-
-        </section>
-
-
-        <!-- CURRENT WEATHER -->
-        <section class="weather-section">
-
-            <div class="weather-heading">
-
-                <div>
-                    <p class="eyebrow">CURRENT CONDITIONS</p>
-                    <h2>Today's weather</h2>
-                </div>
-
-                <p class="weather-date">
-                    MONDAY, NOVEMBER 24
-                </p>
-
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon">💨</span>
+            <div>
+              <p class="detail-label">Wind speed</p>
+              <p class="detail-value" id="wind-speed">12 km/h</p>
             </div>
-
-
-            <!-- GLASS WEATHER CARD -->
-            <div class="weather-hero">
-
-                <div class="weather-main">
-
-                    <p class="city-label">
-                        CURRENTLY IN
-                    </p>
-
-                    <h2 class="city-name">
-                        Hyderabad<span>, India</span>
-                    </h2>
-
-                    <div class="temperature-row">
-
-                        <h3>28°</h3>
-
-                        <div class="condition">
-                            <span class="main-icon">☀️</span>
-                            <p>Sunny</p>
-                        </div>
-
-                    </div>
-
-                    <p class="weather-description">
-                        Clear skies and a beautiful day ahead.
-                    </p>
-
-                </div>
-
-
-                <!-- WEATHER DETAILS -->
-                <div class="weather-side">
-
-                    <div class="detail-item">
-
-                        <span class="detail-icon">💧</span>
-
-                        <div>
-                            <p class="detail-label">HUMIDITY</p>
-                            <h3>65<span>%</span></h3>
-                        </div>
-
-                    </div>
-
-
-                    <div class="detail-item">
-
-                        <span class="detail-icon">🌬️</span>
-
-                        <div>
-                            <p class="detail-label">WIND SPEED</p>
-                            <h3>12 <span>km/h</span></h3>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="hero-decoration">28°</div>
-
-                <div class="hero-orb"></div>
-
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon">🌡️</span>
+            <div>
+              <p class="detail-label">Temperature</p>
+              <p class="detail-value" id="temperature-detail">28°C</p>
             </div>
+          </div>
+        </div>
+      </article>
+    </section>
 
-        </section>
+   
+<section class="forecast-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">THE DAYS AHEAD</p>
+      <h2>7-day forecast</h2>
+    </div>
+    <span class="forecast-note">Your week at a glance</span>
+  </div>
 
-
-        <!-- WEEKLY FORECAST -->
-        <section class="forecast-section">
-
-            <div class="forecast-heading">
-
-                <div>
-                    <p class="eyebrow">PLAN AHEAD</p>
-                    <h2>The week ahead</h2>
-                </div>
-
-                <p class="forecast-note">
-                    7 DAYS OF WEATHER
-                </p>
-
-            </div>
-
-
-            <div class="forecast-grid">
-
-                <article class="forecast-card">
-                    <p class="day">TUE</p>
-                    <span class="forecast-icon">🌤️</span>
-                    <h3>29°</h3>
-                    <p class="low-temp">21°</p>
-                    <p class="forecast-condition">Partly cloudy</p>
-                </article>
+  <div class="forecast-layout" id="forecast-grid">
+    <!-- JavaScript creates the featured card and six daily cards -->
+  </div>
+</section>
 
 
-                <article class="forecast-card">
-                    <p class="day">WED</p>
-                    <span class="forecast-icon">☀️</span>
-                    <h3>30°</h3>
-                    <p class="low-temp">22°</p>
-                    <p class="forecast-condition">Sunny</p>
-                </article>
+    
+<footer class="footer">
+  <p>WeatherNow</p>
+  <p>Weather information, made simple.</p>
+</footer>
 
 
-                <article class="forecast-card">
-                    <p class="day">THU</p>
-                    <span class="forecast-icon">🌧️</span>
-                    <h3>26°</h3>
-                    <p class="low-temp">20°</p>
-                    <p class="forecast-condition">Rainy</p>
-                </article>
-
-
-                <article class="forecast-card">
-                    <p class="day">FRI</p>
-                    <span class="forecast-icon">⛅</span>
-                    <h3>28°</h3>
-                    <p class="low-temp">21°</p>
-                    <p class="forecast-condition">Cloudy</p>
-                </article>
-
-
-                <article class="forecast-card">
-                    <p class="day">SAT</p>
-                    <span class="forecast-icon">☀️</span>
-                    <h3>31°</h3>
-                    <p class="low-temp">23°</p>
-                    <p class="forecast-condition">Sunny</p>
-                </article>
-
-
-                <article class="forecast-card">
-                    <p class="day">SUN</p>
-                    <span class="forecast-icon">🌤️</span>
-                    <h3>29°</h3>
-                    <p class="low-temp">22°</p>
-                    <p class="forecast-condition">Partly cloudy</p>
-                </article>
-
-
-                <article class="forecast-card">
-                    <p class="day">MON</p>
-                    <span class="forecast-icon">🌧️</span>
-                    <h3>25°</h3>
-                    <p class="low-temp">19°</p>
-                    <p class="forecast-condition">Rainy</p>
-                </article>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer>
-
-        <a href="#" class="logo">
-            Weather<span>Now.</span>
-        </a>
-
-        <p>Made for every kind of sky.</p>
-
-        <p class="footer-copy">
-            © 2026 WeatherNow. All rights reserved.
-        </p>
-
-    </footer>
-
+  </main>
 </body>
 </html>
