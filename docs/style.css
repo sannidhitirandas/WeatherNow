@@ -1354,3 +1354,27 @@ button {
   }
 }
 
+/* Homepage subtitle: comfortable mobile line spacing */
+.intro-description {
+  max-width: 420px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .intro-description {
+    max-width: 270px;
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .intro-description br {
+    display: block;
+    content: "";
+    margin-bottom: 7px;
+  }
+}
+
