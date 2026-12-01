@@ -37,7 +37,10 @@ const weatherData = {
     conditions: [
       "Partly Cloudy", "Cloudy", "Rainy", "Partly Cloudy",
       "Sunny", "Sunny", "Cloudy"
-    ]
+    ],
+    
+  lows: [21, 22, 21, 20, 22, 23, 22],
+  rain: [5, 10, 20, 35, 5, 5, 15]
   },
 
   delhi: {
@@ -52,7 +55,10 @@ const weatherData = {
     conditions: [
       "Cloudy", "Sunny", "Sunny", "Rainy",
       "Cloudy", "Sunny", "Partly Cloudy"
-    ]
+    ],
+    
+  lows: [21, 22, 21, 20, 22, 23, 22],
+  rain: [5, 10, 20, 35, 5, 5, 15]
   },
 
   bengaluru: {
@@ -67,7 +73,10 @@ const weatherData = {
     conditions: [
       "Partly Cloudy", "Sunny", "Cloudy", "Rainy",
       "Partly Cloudy", "Sunny", "Cloudy"
-    ]
+    ],
+    
+  lows: [21, 22, 21, 20, 22, 23, 22],
+  rain: [5, 10, 20, 35, 5, 5, 15]
   },
 
   chennai: {
@@ -82,7 +91,10 @@ const weatherData = {
     conditions: [
       "Sunny", "Partly Cloudy", "Sunny", "Cloudy",
       "Rainy", "Sunny", "Partly Cloudy"
-    ]
+    ],
+    
+  lows: [21, 22, 21, 20, 22, 23, 22],
+  rain: [5, 10, 20, 35, 5, 5, 15]
   },
 
   kolkata: {
@@ -97,7 +109,10 @@ const weatherData = {
     conditions: [
       "Rainy", "Cloudy", "Rainy", "Partly Cloudy",
       "Sunny", "Cloudy", "Rainy"
-    ]
+    ],
+    
+  lows: [21, 22, 21, 20, 22, 23, 22],
+  rain: [5, 10, 20, 35, 5, 5, 15]
   },
 
   pune: {
@@ -112,7 +127,10 @@ const weatherData = {
     conditions: [
       "Sunny", "Sunny", "Partly Cloudy", "Cloudy",
       "Rainy", "Sunny", "Partly Cloudy"
-    ]
+    ],
+    
+  lows: [21, 22, 21, 20, 22, 23, 22],
+  rain: [5, 10, 20, 35, 5, 5, 15]
   }
 };
 
