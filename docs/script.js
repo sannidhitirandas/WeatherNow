@@ -134,10 +134,10 @@ function getWeatherIcon(condition) {
 // Change background according to weather
 function updateBackground(condition) {
   const backgrounds = {
-    "Sunny": "radial-gradient(ellipse at 12% 12%, rgba(163,126,75,.22), transparent 35%), radial-gradient(ellipse at 88% 38%, rgba(153,94,155,.16), transparent 34%), #090d1b",
-    "Cloudy": "radial-gradient(ellipse at 12% 12%, rgba(112,133,170,.24), transparent 35%), radial-gradient(ellipse at 88% 38%, rgba(119,105,160,.16), transparent 34%), #090d1b",
-    "Partly Cloudy": "radial-gradient(ellipse at 12% 12%, rgba(130,130,190,.24), transparent 35%), radial-gradient(ellipse at 88% 38%, rgba(153,94,155,.16), transparent 34%), #090d1b",
-    "Rainy": "radial-gradient(ellipse at 12% 12%, rgba(74,116,160,.27), transparent 35%), radial-gradient(ellipse at 88% 38%, rgba(105,94,155,.16), transparent 34%), #090d1b"
+    "Sunny": "radial-gradient(ellipse at 12% 12%, rgba(42,145,210,.25), transparent 36%), radial-gradient(ellipse at 88% 38%, rgba(28,91,153,.2), transparent 36%), #071426",
+    "Cloudy": "radial-gradient(ellipse at 12% 12%, rgba(83,139,183,.25), transparent 36%), radial-gradient(ellipse at 88% 38%, rgba(45,93,142,.2), transparent 36%), #071426",
+    "Partly Cloudy": "radial-gradient(ellipse at 12% 12%, rgba(64,143,194,.25), transparent 36%), radial-gradient(ellipse at 88% 38%, rgba(31,101,159,.2), transparent 36%), #071426",
+    "Rainy": "radial-gradient(ellipse at 12% 12%, rgba(45,113,171,.28), transparent 36%), radial-gradient(ellipse at 88% 38%, rgba(30,78,132,.2), transparent 36%), #071426"
   };
 
   document.body.style.background =
@@ -203,12 +203,13 @@ function createForecastCard(data, index) {
 
   const details = document.createElement("div");
 
+  if (index === 0) {
+    details.appendChild(
+      createTextElement("p", "forecast-kicker", "TODAY")
+    );
+  }
+
   details.append(
-    createTextElement(
-      "p",
-      "forecast-kicker",
-      index === 0 ? "TODAY" : "FORECAST"
-    ),
     createTextElement(
       "h3",
       "forecast-day-name",
