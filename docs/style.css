@@ -4,14 +4,14 @@
    ========================================= */
 
 :root {
-  --background: #090d1b;
-  --surface: rgba(255, 255, 255, 0.055);
-  --surface-hover: rgba(255, 255, 255, 0.09);
-  --border: rgba(255, 255, 255, 0.11);
-  --text: #f4f5ff;
-  --muted: #a2a8bd;
-  --accent: #a9b8ff;
-  --accent-pink: #e4b5d5;
+  --background: #071426;
+  --surface: rgba(15, 43, 73, 0.58);
+  --surface-hover: rgba(24, 61, 98, 0.72);
+  --border: rgba(135, 190, 235, 0.18);
+  --text: #eff7ff;
+  --muted: #a9bfd4;
+  --accent: #8ed8ff;
+  --accent-pink: #63baff;
   --radius: 24px;
 }
 
@@ -28,9 +28,9 @@ body {
   font-family: "DM Sans", sans-serif;
   color: var(--text);
   background:
-    radial-gradient(ellipse at 12% 12%, rgba(102, 92, 190, 0.23), transparent 34%),
-    radial-gradient(ellipse at 88% 38%, rgba(153, 94, 155, 0.16), transparent 34%),
-    radial-gradient(ellipse at 50% 100%, rgba(66, 103, 160, 0.14), transparent 38%),
+    radial-gradient(ellipse at 12% 12%, rgba(34, 117, 183, 0.24), transparent 36%),
+    radial-gradient(ellipse at 88% 38%, rgba(28, 91, 153, 0.2), transparent 36%),
+    radial-gradient(ellipse at 50% 100%, rgba(22, 75, 130, 0.22), transparent 40%),
     var(--background);
   background-attachment: fixed;
   transition: background 0.5s ease;
@@ -51,7 +51,7 @@ button { cursor: pointer; }
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin-bottom: 66px;
+  margin-bottom: 58px;
 }
 
 .logo {
@@ -71,8 +71,8 @@ button { cursor: pointer; }
   width: 36px;
   height: 36px;
   border-radius: 12px;
-  color: #ffe6a8;
-  background: rgba(255, 218, 140, 0.12);
+  color: #b5eaff;
+  background: rgba(85, 174, 232, 0.14);
   font-size: 22px;
 }
 
@@ -112,7 +112,7 @@ button { cursor: pointer; }
 }
 
 .intro h1 {
-  font-family: "Playfair Display", serif;
+  font-family: "Outfit", sans-serif;
   font-size: clamp(38px, 6vw, 62px);
   font-weight: 500;
   line-height: 1.16;
@@ -130,7 +130,7 @@ button { cursor: pointer; }
 }
 
 /* Search */
-.search-section { margin-bottom: 54px; }
+.search-section { margin-bottom: 48px; }
 
 .search-form {
   display: flex;
@@ -147,7 +147,7 @@ button { cursor: pointer; }
 }
 
 .search-form:focus-within {
-  border-color: rgba(169, 184, 255, 0.6);
+  border-color: rgba(103, 196, 255, 0.65);
   background: rgba(255, 255, 255, 0.09);
 }
 
@@ -175,8 +175,8 @@ button { cursor: pointer; }
   padding: 12px 19px;
   border: 0;
   border-radius: 12px;
-  color: #11172b;
-  background: linear-gradient(135deg, #c5ceff, #e7c5df);
+  color: #071426;
+  background: linear-gradient(135deg, #a8e2ff, #72bfff);
   font-size: 12px;
   font-weight: 700;
   transition: transform 0.2s, filter 0.2s;
@@ -192,7 +192,7 @@ button { cursor: pointer; }
 .search-message {
   min-height: 20px;
   margin: 10px 0 0 5px;
-  color: #aebaff;
+  color: #9edcff;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -209,7 +209,7 @@ button { cursor: pointer; }
 .section-heading .eyebrow { margin-bottom: 8px; }
 
 .section-heading h2 {
-  font-family: "Playfair Display", serif;
+  font-family: "Outfit", sans-serif;
   font-size: 27px;
   font-weight: 500;
   line-height: 1.25;
@@ -245,12 +245,12 @@ button { cursor: pointer; }
 
 /* Current weather card */
 .weather-card {
-  padding: 30px;
+  padding: 34px;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background:
-    radial-gradient(ellipse at 85% 10%, rgba(176, 162, 255, 0.16), transparent 40%),
+    radial-gradient(ellipse at 85% 10%, rgba(65, 163, 231, 0.2), transparent 40%),
     linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
   box-shadow: 0 22px 65px rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(22px);
@@ -273,7 +273,7 @@ button { cursor: pointer; }
 }
 
 .weather-main h2 {
-  font-family: "Playfair Display", serif;
+  font-family: "Outfit", sans-serif;
   font-size: 31px;
   font-weight: 500;
   line-height: 1.25;
@@ -290,7 +290,7 @@ button { cursor: pointer; }
 .weather-icon {
   flex-shrink: 0;
   font-size: clamp(55px, 9vw, 85px);
-  filter: drop-shadow(0 8px 20px rgba(255, 218, 150, 0.16));
+  filter: drop-shadow(0 8px 22px rgba(91, 184, 245, 0.24));
 }
 
 .temperature-row {
@@ -339,7 +339,7 @@ button { cursor: pointer; }
 .detail-value { font-size: 13px; font-weight: 700; }
 
 /* Seven-day horizontal forecast */
-.forecast-section { margin-top: 55px; }
+.forecast-section { margin-top: 48px; }
 
 .forecast-layout {
   display: flex;
@@ -351,7 +351,7 @@ button { cursor: pointer; }
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: rgba(169, 184, 255, 0.45) transparent;
+  scrollbar-color: rgba(104, 190, 245, 0.5) transparent;
 }
 
 .forecast-layout:focus-visible {
@@ -374,7 +374,7 @@ button { cursor: pointer; }
 
 .forecast-featured:hover, .forecast-day-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(169, 184, 255, 0.4);
+  border-color: rgba(104, 190, 245, 0.42);
   background: var(--surface-hover);
 }
 
@@ -383,13 +383,13 @@ button { cursor: pointer; }
   width: 250px;
   padding: 22px;
   background:
-    radial-gradient(ellipse at 85% 15%, rgba(190, 164, 255, 0.2), transparent 40%),
-    linear-gradient(135deg, rgba(125, 119, 190, 0.17), rgba(255, 255, 255, 0.045));
+    radial-gradient(ellipse at 85% 15%, rgba(67, 166, 235, 0.2), transparent 40%),
+    linear-gradient(135deg, rgba(29, 105, 166, 0.22), rgba(255, 255, 255, 0.045));
 }
 
 .forecast-day-card {
-  flex-basis: 165px;
-  width: 165px;
+  flex-basis: 172px;
+  width: 172px;
   padding: 18px 14px;
 }
 
@@ -409,7 +409,7 @@ button { cursor: pointer; }
 }
 
 .forecast-day-name {
-  font-family: "Playfair Display", serif;
+  font-family: "Outfit", sans-serif;
   font-size: 23px;
   font-weight: 500;
 }
@@ -453,7 +453,7 @@ button { cursor: pointer; }
 
 .forecast-rain {
   margin-top: 10px;
-  color: #b9c7ff;
+  color: #9edcff;
   font-size: 10px;
   line-height: 1.5;
 }
