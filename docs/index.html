@@ -1,92 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090d1b">
-  <meta name="description" content="WeatherNow - Your weather, beautifully presented.">
+  <meta name="description" content="WeatherNow - Know the weather. Plan ahead.">
   <title>WeatherNow | Weather Dashboard</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 
 <body>
   <main class="app-container">
-
     <header class="topbar">
-      <a class="logo" href="#">
-        <span class="logo-icon">☀</span>
+      <a class="logo" href="#" aria-label="WeatherNow home">
+        <span class="logo-icon" aria-hidden="true">☀</span>
         <span>Weather<span class="logo-accent">Now</span></span>
       </a>
-      <span class="live-label">
-        <span class="live-dot"></span>
-        WEEK 2 EDITION
-      </span>
+      <span class="live-label"><span class="live-dot"></span> WEEK 2 EDITION</span>
     </header>
 
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">THE WEATHER, AT A GLANCE</p>
+      <h1 id="page-title">Know the weather.<br><span>Plan ahead.</span></h1>
+      <p class="intro-description">A little closer to the weather. Stay informed, wherever you go.</p>
+    </section>
 
-    <main>
-
-        <!-- INTRODUCTION -->
-        <section class="intro">
-
-            <div class="intro-content">
-
-                <p class="eyebrow">THE WEATHER, AT A GLANCE</p>
-
-                <h1>
-                    Know the weather.<br>
-                    <span>Plan ahead.</span>
-                </h1>
-
-                <p class="intro-description">
-                    A little closer to the weather.<br>
-                    Stay informed, wherever you go.
-                </p>
-
-            </div>
-
-    <section class="search-section">
+    <section class="search-section" aria-label="Search for a city">
       <form class="search-form" id="city-search-form">
         <span class="search-icon" aria-hidden="true">⌕</span>
         <input
-          type="text"
+          type="search"
           id="city"
           placeholder="Search a city... (e.g. Mumbai)"
-          aria-label="Enter city name"
+          aria-label="Enter a supported city"
+          aria-describedby="search-message"
           autocomplete="off"
         >
-        <button type="submit">Search <span>→</span></button>
+        <button type="submit">Search <span aria-hidden="true">→</span></button>
       </form>
       <p id="search-message" class="search-message" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="weather-section">
+    <section class="weather-section" aria-labelledby="current-heading">
       <div class="section-heading">
         <div>
           <p class="eyebrow">RIGHT NOW</p>
-          <h2>Current weather</h2>
+          <h2 id="current-heading">Current weather</h2>
         </div>
         <div class="weather-controls">
           <p id="weather-date" class="weather-date"></p>
-          <button type="button" id="unit-toggle" class="unit-toggle" aria-label="Switch temperature unit">
-            °C <span>/</span> °F
-          </button>
+          <button
+            type="button"
+            id="unit-toggle"
+            class="unit-toggle"
+            aria-label="Switch temperature unit"
+            aria-pressed="false"
+          >°C</button>
         </div>
       </div>
 
-      <article class="weather-card" id="weather-card">
+      <article class="weather-card" aria-live="polite">
         <div class="weather-main">
           <div>
-            <p class="location-label">CURRENT LOCATION</p>
-            <h2 id="city-name">Hyderabad</h2>
-            <p id="weather-description" class="weather-description">A beautiful day outside.</p>
+            <p class="location-label">SELECTED CITY</p>
+            <h2 id="city-name">Hyderabad, India</h2>
+            <p id="weather-description" class="weather-description"></p>
           </div>
           <div class="weather-icon" id="weather-icon" aria-hidden="true">☀️</div>
         </div>
@@ -95,59 +78,56 @@
           <h3 id="temperature">28°</h3>
           <div>
             <p id="weather-condition" class="weather-condition">Sunny</p>
-            <p class="feels-like">A lovely day to be outside.</p>
+            <p class="feels-like" id="temperature-detail">28°C</p>
           </div>
         </div>
 
         <div class="weather-details">
           <div class="detail-item">
-            <span class="detail-icon">💧</span>
+            <span class="detail-icon" aria-hidden="true">💧</span>
             <div>
               <p class="detail-label">Humidity</p>
               <p class="detail-value" id="humidity">65%</p>
             </div>
           </div>
           <div class="detail-item">
-            <span class="detail-icon">💨</span>
+            <span class="detail-icon" aria-hidden="true">💨</span>
             <div>
               <p class="detail-label">Wind speed</p>
               <p class="detail-value" id="wind-speed">12 km/h</p>
             </div>
           </div>
           <div class="detail-item">
-            <span class="detail-icon">🌡️</span>
+            <span class="detail-icon" aria-hidden="true">🌡️</span>
             <div>
               <p class="detail-label">Temperature</p>
-              <p class="detail-value" id="temperature-detail">28°C</p>
+              <p class="detail-value" id="temperature-detail-small">28°C</p>
             </div>
           </div>
         </div>
       </article>
     </section>
 
-   
-<section class="forecast-section">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">THE DAYS AHEAD</p>
-      <h2>7-day forecast</h2>
-    </div>
-    <span class="forecast-note">Your week at a glance</span>
-  </div>
+    <section class="forecast-section" aria-labelledby="forecast-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE DAYS AHEAD</p>
+          <h2 id="forecast-heading">7-day forecast</h2>
+        </div>
+        <span class="forecast-note">Scroll to explore the week →</span>
+      </div>
 
-  <div class="forecast-layout" id="forecast-grid">
-    <!-- JavaScript creates the featured card and six daily cards -->
-  </div>
-</section>
+      <div class="forecast-layout" id="forecast-grid" aria-label="Seven day weather forecast">
+        <!-- Forecast cards are generated by script.js -->
+      </div>
 
+       
+    </section>
 
-    
-<footer class="footer">
-  <p>WeatherNow</p>
-  <p>Weather information, made simple.</p>
-</footer>
-
-
+    <footer class="footer">
+      <p>WeatherNow</p>
+      <p>Weather information, made simple.</p>
+    </footer>
   </main>
 </body>
 </html>
