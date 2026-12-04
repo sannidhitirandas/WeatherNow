@@ -554,12 +554,7 @@ button { cursor: pointer; }
   }
   .section-heading h2 { font-size: 23px; }
   .forecast-section .section-heading .forecast-note {
-    flex: 0 0 100%;
-    max-width: none;
-    white-space: nowrap;
-    text-align: right;
-    font-size: 10px;
-    line-height: 1.3;
+    display: none;
   }
   .weather-controls { align-items: flex-end; flex-direction: column-reverse; gap: 8px; }
   .weather-date { font-size: 9px; white-space: nowrap; }
