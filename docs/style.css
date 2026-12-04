@@ -226,6 +226,12 @@ button { cursor: pointer; }
   font-size: 11px;
 }
 
+/* Keep the forecast helper copy on a single line */
+.forecast-note {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .unit-toggle {
   min-width: 54px;
   padding: 9px 13px;
