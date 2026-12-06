@@ -344,6 +344,8 @@ function addRecentPlace(place) {
 }
 
 function hideSuggestions() {
+  window.clearTimeout(suggestionTimer);
+  suggestionRequestNumber += 1;
   suggestionsBox.hidden = true;
   suggestionsBox.replaceChildren();
   input.setAttribute("aria-expanded", "false");
@@ -421,6 +423,8 @@ function scheduleCitySuggestions() {
     hideSuggestions();
     return;
   }
+  suggestionsBox.hidden = true;
+  input.setAttribute("aria-expanded", "false");
   suggestionTimer = window.setTimeout(() => fetchCitySuggestions(query), 280);
 }
 
