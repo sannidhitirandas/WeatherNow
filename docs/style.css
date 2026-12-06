@@ -79,10 +79,10 @@ body[data-weather="cloudy"] { --bg-1: #A7B8D4; --bg-2: #C9D4E4; --bg-3: #E5EBF3;
 body[data-weather="rainy"]  { --bg-1: #819ED5; --bg-2: #A7C0E5; --bg-3: #CBDCF2; --glow: rgba(182, 196, 255, 0.55); }
 
 /* Weather-based backgrounds (dark) */
-html[data-theme="dark"] body[data-weather="sunny"]  { --bg-1: #0A1428; --bg-2: #10213B; --bg-3: #1D3555; --glow: rgba(255, 184, 92, 0.16); }
-html[data-theme="dark"] body[data-weather="partly"] { --bg-1: #091629; --bg-2: #122641; --bg-3: #1F3B5B; --glow: rgba(130, 170, 225, 0.12); }
-html[data-theme="dark"] body[data-weather="cloudy"] { --bg-1: #101B2B; --bg-2: #1A2B40; --bg-3: #293C54; --glow: rgba(155, 185, 220, 0.10); }
-html[data-theme="dark"] body[data-weather="rainy"]  { --bg-1: #08182B; --bg-2: #102B4A; --bg-3: #1D4669; --glow: rgba(75, 145, 220, 0.16); }
+html[data-theme="dark"] body[data-weather="sunny"]  { --bg-1: #081121; --bg-2: #0D1B32; --bg-3: #17304C; --glow: rgba(255, 184, 92, 0.16); }
+html[data-theme="dark"] body[data-weather="partly"] { --bg-1: #071321; --bg-2: #0D1D34; --bg-3: #17324F; --glow: rgba(130, 170, 225, 0.12); }
+html[data-theme="dark"] body[data-weather="cloudy"] { --bg-1: #0C1726; --bg-2: #15253A; --bg-3: #20334B; --glow: rgba(155, 185, 220, 0.10); }
+html[data-theme="dark"] body[data-weather="rainy"]  { --bg-1: #061425; --bg-2: #0C2340; --bg-3: #173857; --glow: rgba(75, 145, 220, 0.16); }
 
 * {
   margin: 0;
@@ -648,7 +648,7 @@ html[data-theme="dark"] .forecast-day-card:not(.is-today) {
 .forecast-day-card.is-today {
   border-color: rgba(255, 255, 255, 0.35);
   color: #fff;
-  background: linear-gradient(145deg, #3E69C7 0%, #3B75C9 48%, #3D82C2 100%);
+  background: linear-gradient(145deg, #315A9F 0%, #3265AD 48%, #2F679B 100%);
   box-shadow: 0 16px 32px rgba(47, 91, 173, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
@@ -877,8 +877,8 @@ html[data-theme="dark"] .forecast-day-card:not(.is-today) {
 html[data-theme="dark"] .forecast-section .forecast-day-card:not(.is-today) {
   border-color: rgba(135, 170, 225, 0.34);
   background:
-    radial-gradient(130% 100% at 0% 0%, rgba(65, 120, 205, 0.22), transparent 62%),
-    linear-gradient(140deg, rgba(54, 105, 190, 0.22) 0%, rgba(48, 92, 170, 0.22) 55%, rgba(58, 115, 185, 0.20) 100%),
+    radial-gradient(130% 100% at 0% 0%, rgba(49, 99, 170, 0.24), transparent 62%),
+    linear-gradient(140deg, rgba(34, 72, 130, 0.30) 0%, rgba(29, 63, 119, 0.28) 55%, rgba(35, 83, 139, 0.27) 100%),
     var(--card);
   box-shadow:
     0 7px 22px rgba(0, 0, 0, 0.20),
@@ -903,7 +903,7 @@ html[data-theme="dark"] .forecast-section .forecast-day-card:not(.is-today) {
     box-shadow:
       0 12px 28px rgba(0, 8, 20, 0.30),
       0 0 0 1px rgba(151, 163, 255, 0.20),
-      0 0 26px rgba(70, 130, 215, 0.22),
+      0 0 26px rgba(52, 105, 185, 0.24),
       inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
 }
