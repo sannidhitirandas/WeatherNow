@@ -1,5 +1,5 @@
 /* =========================================
-   WEATHER NOW | WEEK 2
+   WEATHER NOW | WEEK 3
    JavaScript-powered sample weather dashboard
    Note: This version uses sample data, not a live API.
    ========================================= */
@@ -87,16 +87,21 @@ const cityInput = document.getElementById("city");
 const searchMessage = document.getElementById("search-message");
 const cityName = document.getElementById("city-name");
 const temperature = document.getElementById("temperature");
-const temperatureDetail = document.getElementById("temperature-detail");
-const temperatureDetailSmall = document.getElementById("temperature-detail-small");
+const temperatureRange = document.getElementById("temperature-range");
 const weatherIcon = document.getElementById("weather-icon");
 const weatherCondition = document.getElementById("weather-condition");
 const weatherDescription = document.getElementById("weather-description");
+const precipitation = document.getElementById("precipitation");
 const humidity = document.getElementById("humidity");
 const windSpeed = document.getElementById("wind-speed");
+const hourlyChart = document.getElementById("hourly-chart");
 const forecastGrid = document.getElementById("forecast-grid");
 const unitToggle = document.getElementById("unit-toggle");
+const themeToggle = document.getElementById("theme-toggle");
 const weatherDate = document.getElementById("weather-date");
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const THEME_KEY = "weathernow-theme";
 
 let currentCity = "hyderabad";
 let currentUnit = "C";
@@ -115,56 +120,194 @@ function formatTemperature(celsius) {
   return `${Math.round(value)}°`;
 }
 
-function formatTemperatureWithUnit(celsius) {
-  return `${formatTemperature(celsius)}${currentUnit}`;
+// ---------- Weather icons ----------
+
+// Map each condition to a symbol in the SVG sprite and a background theme
+const conditionStyles = {
+  "Sunny":         { symbol: "wx-sunny",  key: "sunny" },
+  "Partly Cloudy": { symbol: "wx-partly", key: "partly" },
+  "Cloudy":        { symbol: "wx-cloudy", key: "cloudy" },
+  "Rainy":         { symbol: "wx-rainy",  key: "rainy" }
+};
+
+function getConditionStyle(condition) {
+  return conditionStyles[condition] || conditionStyles["Partly Cloudy"];
 }
 
-// Return an icon based on weather condition
-function getWeatherIcon(condition) {
-  const icons = {
-    "Sunny": "☀️",
-    "Cloudy": "☁️",
-    "Partly Cloudy": "⛅",
-    "Rainy": "🌧️"
-  };
+// Create an <svg><use href="#id"></svg> icon from the sprite
+function createSvgIcon(symbolId, className) {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  const use = document.createElementNS(SVG_NS, "use");
 
-  return icons[condition] || "🌤️";
+  svg.setAttribute("class", className);
+  svg.setAttribute("aria-hidden", "true");
+  use.setAttribute("href", `#${symbolId}`);
+  svg.appendChild(use);
+
+  return svg;
 }
 
-// Change background according to weather
+// Change the page theme according to weather (colours live in CSS)
 function updateBackground(condition) {
-  const backgrounds = {
-    "Sunny": "radial-gradient(ellipse at 12% 12%, rgba(42,145,210,.25), transparent 36%), radial-gradient(ellipse at 88% 38%, rgba(28,91,153,.2), transparent 36%), #071426",
-    "Cloudy": "radial-gradient(ellipse at 12% 12%, rgba(83,139,183,.25), transparent 36%), radial-gradient(ellipse at 88% 38%, rgba(45,93,142,.2), transparent 36%), #071426",
-    "Partly Cloudy": "radial-gradient(ellipse at 12% 12%, rgba(64,143,194,.25), transparent 36%), radial-gradient(ellipse at 88% 38%, rgba(31,101,159,.2), transparent 36%), #071426",
-    "Rainy": "radial-gradient(ellipse at 12% 12%, rgba(45,113,171,.28), transparent 36%), radial-gradient(ellipse at 88% 38%, rgba(30,78,132,.2), transparent 36%), #071426"
-  };
-
-  document.body.style.background =
-    backgrounds[condition] || backgrounds["Partly Cloudy"];
+  document.body.dataset.weather = getConditionStyle(condition).key;
 }
+
+// ---------- Hourly temperature curve ----------
+
+// Build a smooth, sample temperature trend for today (every 3 hours).
+// The low is reached early morning and the high mid-afternoon.
+function getHourlyTemperatures(low, high) {
+  const hours = [0, 3, 6, 9, 12, 15, 18, 21];
+
+  return hours.map((hour) => {
+    const phase = Math.cos(((hour - 15) / 24) * 2 * Math.PI);
+    return low + ((phase + 1) / 2) * (high - low);
+  });
+}
+
+// Smooth line through points using cubic curves
+function buildSmoothPath(points) {
+  let path = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+
+  for (let index = 1; index < points.length; index += 1) {
+    const previous = points[index - 1];
+    const point = points[index];
+    const midX = (previous.x + point.x) / 2;
+
+    path += ` C ${midX.toFixed(1)} ${previous.y.toFixed(1)}, `
+      + `${midX.toFixed(1)} ${point.y.toFixed(1)}, `
+      + `${point.x.toFixed(1)} ${point.y.toFixed(1)}`;
+  }
+
+  return path;
+}
+
+function createSvgElement(tag, attributes) {
+  const element = document.createElementNS(SVG_NS, tag);
+
+  Object.entries(attributes).forEach(([name, value]) => {
+    element.setAttribute(name, value);
+  });
+
+  return element;
+}
+
+function renderHourlyChart(data) {
+  const width = 320;
+  const height = 92;
+  const padX = 8;
+  const padTop = 14;
+  const padBottom = 10;
+
+  const values = getHourlyTemperatures(data.lows[0], data.forecast[0]);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = Math.max(max - min, 1);
+  const usableWidth = width - padX * 2;
+  const usableHeight = height - padTop - padBottom;
+
+  const points = values.map((value, index) => ({
+    x: padX + (usableWidth / (values.length - 1)) * index,
+    y: padTop + (1 - (value - min) / range) * usableHeight
+  }));
+
+  // Mark the slot nearest to the current time
+  const nowIndex = Math.min(
+    values.length - 1,
+    Math.round((new Date().getHours() + new Date().getMinutes() / 60) / 3)
+  );
+  const marker = points[nowIndex];
+
+  const svg = createSvgElement("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    "aria-hidden": "true",
+    focusable: "false"
+  });
+
+  const defs = createSvgElement("defs", {});
+
+  const stroke = createSvgElement("linearGradient", {
+    id: "hourly-stroke", x1: "0", y1: "0", x2: "1", y2: "0"
+  });
+  stroke.append(
+    createSvgElement("stop", { offset: "0", class: "chart-stop-a" }),
+    createSvgElement("stop", { offset: "1", class: "chart-stop-b" })
+  );
+
+  const fill = createSvgElement("linearGradient", {
+    id: "hourly-fill", x1: "0", y1: "0", x2: "0", y2: "1"
+  });
+  fill.append(
+    createSvgElement("stop", { offset: "0", class: "chart-stop-b", "stop-opacity": "0.28" }),
+    createSvgElement("stop", { offset: "1", class: "chart-stop-b", "stop-opacity": "0" })
+  );
+
+  defs.append(stroke, fill);
+
+  const linePath = buildSmoothPath(points);
+  const last = points[points.length - 1];
+  const first = points[0];
+
+  const area = createSvgElement("path", {
+    class: "chart-area",
+    d: `${linePath} L ${last.x.toFixed(1)} ${height} L ${first.x.toFixed(1)} ${height} Z`
+  });
+
+  const line = createSvgElement("path", {
+    class: "chart-line",
+    d: linePath,
+    fill: "none",
+    "stroke-width": "2.5",
+    "stroke-linecap": "round"
+  });
+
+  const guide = createSvgElement("line", {
+    class: "chart-guide",
+    x1: marker.x.toFixed(1),
+    x2: marker.x.toFixed(1),
+    y1: (marker.y + 8).toFixed(1),
+    y2: height,
+    "stroke-width": "1",
+    "stroke-dasharray": "2 3"
+  });
+
+  const dot = createSvgElement("circle", {
+    class: "chart-dot",
+    cx: marker.x.toFixed(1),
+    cy: marker.y.toFixed(1),
+    r: "5",
+    "stroke-width": "3"
+  });
+
+  svg.append(defs, area, line, guide, dot);
+  hourlyChart.replaceChildren(svg);
+}
+
+// ---------- Current weather ----------
 
 // Display current weather
 function renderCurrentWeather() {
   const data = weatherData[currentCity];
+  const style = getConditionStyle(data.condition);
 
   cityName.textContent = `${data.name}, ${data.country}`;
   temperature.textContent = formatTemperature(data.temperature);
 
-  temperatureDetail.textContent =
-    `Temperature: ${formatTemperatureWithUnit(data.temperature)}`;
+  temperatureRange.textContent =
+    `High ${formatTemperature(data.forecast[0])} · Low ${formatTemperature(data.lows[0])}`;
 
-  temperatureDetailSmall.textContent =
-    formatTemperatureWithUnit(data.temperature);
-
-  weatherIcon.textContent = getWeatherIcon(data.condition);
+  weatherIcon.replaceChildren(createSvgIcon(style.symbol, "wx-icon"));
   weatherCondition.textContent = data.condition;
   weatherDescription.textContent = data.description;
+  precipitation.textContent = `${data.rain[0]}%`;
   humidity.textContent = `${data.humidity}%`;
   windSpeed.textContent = `${data.wind} km/h`;
 
+  renderHourlyChart(data);
   updateBackground(data.condition);
 }
+
+// ---------- Forecast ----------
 
 // Get the name of each forecast day
 function getForecastDay(index) {
@@ -191,86 +334,44 @@ function createTextElement(tag, className, text) {
 // Create one forecast card
 function createForecastCard(data, index) {
   const card = document.createElement("article");
+  const condition = data.conditions[index];
+  const style = getConditionStyle(condition);
 
   card.className = index === 0
-    ? "forecast-featured"
+    ? "forecast-day-card is-today"
     : "forecast-day-card";
 
   card.style.animationDelay = `${index * 0.06}s`;
-
-  const top = document.createElement("div");
-  top.className = "forecast-card-top";
-
-  const details = document.createElement("div");
-
-  if (index === 0) {
-    details.appendChild(
-      createTextElement("p", "forecast-kicker", "TODAY")
-    );
-  }
-
-  details.append(
-    createTextElement(
-      "h3",
-      "forecast-day-name",
-      getForecastDay(index)
-    ),
-    createTextElement(
-      "p",
-      "forecast-condition",
-      data.conditions[index]
-    )
+  card.setAttribute(
+    "aria-label",
+    `${getForecastDay(index)}: ${condition}, high ${formatTemperature(data.forecast[index])}, `
+      + `low ${formatTemperature(data.lows[index])}, ${data.rain[index]}% chance of rain`
   );
 
-  const icon = createTextElement(
-    "div",
-    "forecast-icon",
-    getWeatherIcon(data.conditions[index])
-  );
-
-  icon.setAttribute("aria-hidden", "true");
-  top.append(details, icon);
+  const iconWrap = document.createElement("div");
+  iconWrap.className = "forecast-icon-wrap";
+  iconWrap.appendChild(createSvgIcon(style.symbol, "wx-icon"));
 
   const temperatures = document.createElement("div");
   temperatures.className = "forecast-temperatures";
-
   temperatures.append(
-    createTextElement(
-      "span",
-      "high-temperature",
-      formatTemperature(data.forecast[index])
-    ),
-    createTextElement(
-      "span",
-      "low-temperature",
-      formatTemperature(data.lows[index])
-    )
+    createTextElement("span", "high-temperature", formatTemperature(data.forecast[index])),
+    createTextElement("span", "low-temperature", formatTemperature(data.lows[index]))
   );
 
-  const rain = createTextElement(
-    "p",
-    "forecast-rain",
-    `💧 ${data.rain[index]}% chance of rain`
+  const rain = document.createElement("p");
+  rain.className = "forecast-rain";
+  rain.append(
+    createSvgIcon("i-drop", "ui-icon"),
+    document.createTextNode(`${data.rain[index]}%`)
   );
 
-  card.append(top, temperatures, rain);
-
-  // Add extra information to today's card
-  if (index === 0) {
-    const extra = document.createElement("div");
-    extra.className = "today-details";
-
-    const humidityBlock = document.createElement("p");
-    humidityBlock.innerHTML =
-      `<span>Humidity</span><strong>${data.humidity}%</strong>`;
-
-    const windBlock = document.createElement("p");
-    windBlock.innerHTML =
-      `<span>Wind</span><strong>${data.wind} km/h</strong>`;
-
-    extra.append(humidityBlock, windBlock);
-    card.append(extra);
-  }
+  card.append(
+    createTextElement("h3", "forecast-day-name", getForecastDay(index)),
+    iconWrap,
+    temperatures,
+    rain
+  );
 
   return card;
 }
@@ -291,7 +392,7 @@ function renderForecast() {
 // Display current date
 function updateDate() {
   weatherDate.textContent = new Date().toLocaleDateString("en-IN", {
-    weekday: "short",
+    weekday: "long",
     day: "numeric",
     month: "short",
     year: "numeric"
@@ -303,6 +404,39 @@ function renderApp() {
   renderCurrentWeather();
   renderForecast();
 }
+
+// ---------- Theme (light / dark) ----------
+
+function applyTheme(theme, save) {
+  const isDark = theme === "dark";
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  document.documentElement.setAttribute("data-theme", theme);
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light theme" : "Switch to dark theme"
+  );
+
+  if (themeColor) {
+    themeColor.setAttribute("content", isDark ? "#1b1e45" : "#8ea2ff");
+  }
+
+  if (save) {
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (error) {
+      // Storage can be unavailable (private mode); the theme still applies.
+    }
+  }
+}
+
+themeToggle.addEventListener("click", () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  applyTheme(isDark ? "light" : "dark", true);
+});
+
+// ---------- Events ----------
 
 // Handle city search
 searchForm.addEventListener("submit", (event) => {
@@ -356,6 +490,9 @@ unitToggle.addEventListener("click", () => {
 function initializeWeatherApp() {
   unitToggle.textContent = "°C";
   unitToggle.setAttribute("aria-pressed", "false");
+
+  // The theme attribute is set early in <head>; sync the toggle's labels to it
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
 
   updateDate();
   renderApp();

@@ -3,25 +3,137 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d1b">
+  <meta name="theme-color" content="#8ea2ff">
   <meta name="description" content="WeatherNow - Know the weather. Plan ahead.">
   <title>WeatherNow | Weather Dashboard</title>
+
+  <!-- Apply the saved (or system) theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("weathernow-theme"); } catch (error) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=mobile-forecast-clean">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=glass-ui">
+  <script src="script.js?v=glass-ui" defer></script>
 </head>
 
-<body>
+<body data-weather="sunny">
+
+  <!-- Icon sprite: weather icons (wx-*) and interface icons (i-*) -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-cloud" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="102">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#dde2ff"/>
+      </linearGradient>
+      <linearGradient id="g-cloud-gray" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="102">
+        <stop offset="0" stop-color="#f6f7ff"/>
+        <stop offset="1" stop-color="#b9c0e6"/>
+      </linearGradient>
+      <radialGradient id="g-sun" gradientUnits="userSpaceOnUse" cx="-7" cy="-8" r="38">
+        <stop offset="0" stop-color="#fff3b0"/>
+        <stop offset="0.5" stop-color="#ffd24d"/>
+        <stop offset="1" stop-color="#ffa81c"/>
+      </radialGradient>
+      <linearGradient id="g-drop" gradientUnits="userSpaceOnUse" x1="0" y1="92" x2="0" y2="120">
+        <stop offset="0" stop-color="#a3c0ff"/>
+        <stop offset="1" stop-color="#4f6bff"/>
+      </linearGradient>
+
+      <g id="cloud-shape">
+        <rect x="18" y="62" width="92" height="38" rx="19"/>
+        <circle cx="50" cy="62" r="22"/>
+        <circle cx="80" cy="54" r="27"/>
+      </g>
+
+      <g id="sun-core">
+        <path d="M0-36v-8M0 36v8M-36 0h-8M36 0h8M-25.5-25.5l-5.7-5.7M25.5 25.5l5.7 5.7M-25.5 25.5l-5.7 5.7M25.5-25.5l5.7-5.7"
+              stroke="#ffc83d" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <circle r="25" fill="url(#g-sun)"/>
+      </g>
+    </defs>
+
+    <!-- Weather icons -->
+    <symbol id="wx-sunny" viewBox="0 0 128 128">
+      <use href="#sun-core" transform="translate(64 64) scale(1.15)"/>
+    </symbol>
+
+    <symbol id="wx-partly" viewBox="0 0 128 128">
+      <use href="#sun-core" transform="translate(86 44) scale(0.85)"/>
+      <use href="#cloud-shape" fill="url(#g-cloud)" transform="translate(2 14) scale(0.9)"/>
+    </symbol>
+
+    <symbol id="wx-cloudy" viewBox="0 0 128 128">
+      <use href="#cloud-shape" fill="url(#g-cloud-gray)" opacity="0.9" transform="translate(-4 4) scale(0.78)"/>
+      <use href="#cloud-shape" fill="url(#g-cloud)" transform="translate(24 22) scale(0.9)"/>
+    </symbol>
+
+    <symbol id="wx-rainy" viewBox="0 0 128 128">
+      <use href="#cloud-shape" fill="url(#g-cloud-gray)" transform="translate(6 -6) scale(0.95)"/>
+      <path d="M44 96l-6 14M64 101l-6 14M84 96l-6 14"
+            stroke="url(#g-drop)" stroke-width="6" stroke-linecap="round" fill="none"/>
+    </symbol>
+
+    <!-- Interface icons (stroke style, colour comes from CSS) -->
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/>
+      <circle cx="12" cy="10" r="2.4"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5"/>
+      <path d="M16 16l4.5 4.5"/>
+    </symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24">
+      <path d="M12 3.5c3.2 4 5.5 6.8 5.5 9.9a5.5 5.5 0 0 1-11 0c0-3.1 2.3-5.9 5.5-9.9z"/>
+    </symbol>
+    <symbol id="i-umbrella" viewBox="0 0 24 24">
+      <path d="M3.5 12.5C3.5 7.8 7.3 4 12 4s8.5 3.8 8.5 8.5z"/>
+      <path d="M12 12.5V18a2 2 0 0 1-4 0"/>
+    </symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24">
+      <path d="M3 9h10.5a2.5 2.5 0 1 0-2.5-2.5"/>
+      <path d="M3 14h15a2.5 2.5 0 1 1-2.5 2.5"/>
+      <path d="M3 19h6"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>
+    </symbol>
+  </svg>
+
   <main class="app-container">
     <header class="topbar">
       <a class="logo" href="#" aria-label="WeatherNow home">
-        <span class="logo-icon" aria-hidden="true">☀</span>
+        <span class="logo-icon" aria-hidden="true">
+          <svg class="wx-icon"><use href="#wx-partly"/></svg>
+        </span>
         <span>Weather<span class="logo-accent">Now</span></span>
       </a>
-      <span class="live-label"><span class="live-dot"></span> WEEK 2 EDITION</span>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="pill-button icon-only"
+        aria-label="Switch to dark theme"
+        aria-pressed="false"
+      >
+        <svg class="ui-icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="ui-icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
     </header>
 
     <section class="intro" aria-labelledby="page-title">
@@ -31,12 +143,12 @@
     </section>
 
     <section class="search-section" aria-label="Search for a city">
-      <form class="search-form" id="city-search-form">
-        <span class="search-icon" aria-hidden="true">⌕</span>
+      <form class="search-form glass" id="city-search-form">
+        <svg class="ui-icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
         <input
           type="search"
           id="city"
-          placeholder="Search a city... (e.g. Mumbai)"
+          placeholder="Search a city…"
           aria-label="Enter a supported city"
           aria-describedby="search-message"
           autocomplete="off"
@@ -46,87 +158,86 @@
       <p id="search-message" class="search-message" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="weather-section" aria-labelledby="current-heading">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">RIGHT NOW</p>
-          <h2 id="current-heading">Current weather</h2>
-        </div>
-        <div class="weather-controls">
-          <p id="weather-date" class="weather-date"></p>
+    <section class="weather-section" aria-label="Current weather">
+      <article class="weather-card glass">
+        <div class="card-header">
+          <div class="location">
+            <h2 class="location-name">
+              <svg class="ui-icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span id="city-name">Hyderabad, India</span>
+            </h2>
+            <p id="weather-date" class="weather-date"></p>
+          </div>
+
           <button
             type="button"
             id="unit-toggle"
-            class="unit-toggle"
+            class="pill-button"
             aria-label="Switch temperature unit"
             aria-pressed="false"
           >°C</button>
         </div>
-      </div>
 
-      <article class="weather-card" aria-live="polite">
-        <div class="weather-main">
-          <div>
-            <p class="location-label">SELECTED CITY</p>
-            <h2 id="city-name">Hyderabad, India</h2>
-            <p id="weather-description" class="weather-description"></p>
+        <div class="hero" aria-live="polite">
+          <div class="hero-temp">
+            <h3 id="temperature">28°</h3>
+            <div class="weather-icon" id="weather-icon" aria-hidden="true"></div>
           </div>
-          <div class="weather-icon" id="weather-icon" aria-hidden="true">☀️</div>
+          <p id="weather-condition" class="weather-condition">Sunny</p>
+          <p id="temperature-range" class="temperature-range"></p>
+          <p id="weather-description" class="weather-description"></p>
         </div>
 
-        <div class="temperature-row">
-          <h3 id="temperature">28°</h3>
-          <div>
-            <p id="weather-condition" class="weather-condition">Sunny</p>
-            <p class="feels-like" id="temperature-detail">28°C</p>
+        <div class="card-side">
+          <div class="stat-pill">
+            <div class="stat">
+              <svg class="ui-icon" aria-hidden="true"><use href="#i-umbrella"/></svg>
+              <p class="stat-value" id="precipitation">5%</p>
+              <p class="stat-label">Precipitation</p>
+            </div>
+            <div class="stat">
+              <svg class="ui-icon" aria-hidden="true"><use href="#i-drop"/></svg>
+              <p class="stat-value" id="humidity">65%</p>
+              <p class="stat-label">Humidity</p>
+            </div>
+            <div class="stat">
+              <svg class="ui-icon" aria-hidden="true"><use href="#i-wind"/></svg>
+              <p class="stat-value" id="wind-speed">12 km/h</p>
+              <p class="stat-label">Wind speed</p>
+            </div>
           </div>
-        </div>
 
-        <div class="weather-details">
-          <div class="detail-item">
-            <span class="detail-icon" aria-hidden="true">💧</span>
-            <div>
-              <p class="detail-label">Humidity</p>
-              <p class="detail-value" id="humidity">65%</p>
-            </div>
-          </div>
-          <div class="detail-item">
-            <span class="detail-icon" aria-hidden="true">💨</span>
-            <div>
-              <p class="detail-label">Wind speed</p>
-              <p class="detail-value" id="wind-speed">12 km/h</p>
-            </div>
-          </div>
-          <div class="detail-item">
-            <span class="detail-icon" aria-hidden="true">🌡️</span>
-            <div>
-              <p class="detail-label">Temperature</p>
-              <p class="detail-value" id="temperature-detail-small">28°C</p>
+          <div class="hourly">
+            <p class="hourly-title">Today's temperature <span>(sample trend)</span></p>
+            <div
+              id="hourly-chart"
+              class="hourly-chart"
+              role="img"
+              aria-label="Sample temperature trend through today"
+            ></div>
+            <div class="hourly-ticks" aria-hidden="true">
+              <span>0:00</span><span>3:00</span><span>6:00</span><span>9:00</span>
+              <span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span>
             </div>
           </div>
         </div>
       </article>
     </section>
 
-    <section class="forecast-section" aria-labelledby="forecast-heading">
+    <section class="forecast-section glass" aria-labelledby="forecast-heading">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">THE DAYS AHEAD</p>
-          <h2 id="forecast-heading">7-day forecast</h2>
-        </div>
-        <span class="forecast-note">Scroll&nbsp;to&nbsp;explore&nbsp;the&nbsp;week&nbsp;→</span>
+        <h2 id="forecast-heading">7-day forecast</h2>
+        <span class="forecast-note">Swipe to explore →</span>
       </div>
 
       <div class="forecast-layout" id="forecast-grid" aria-label="Seven day weather forecast" tabindex="0">
         <!-- Forecast cards are generated by script.js -->
       </div>
-
-       
     </section>
 
     <footer class="footer">
-      <p>WeatherNow</p>
-      <p>Weather information, made simple.</p>
+      <p>WeatherNow · Weather information, made simple.</p>
+      <p>Sample data, not a live forecast.</p>
     </footer>
   </main>
 </body>
