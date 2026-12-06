@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=forecast-glow-polish-1">
-  <script src="live-weather.js?v=city-suggestions-history" defer></script>
+  <script src="live-weather.js?v=rolling-24-hour-graph" defer></script>
 </head>
 
 <body data-weather="sunny">
@@ -217,22 +217,21 @@
           </div>
 
           <div class="hourly">
-            <p class="hourly-title">Today's temperature <span>(live hourly)</span></p>
+            <p class="hourly-title">Next 24 hours <span>(hourly outlook)</span></p>
             <p class="hourly-readout" id="hourly-readout" aria-live="polite">Select a time</p>
-            <div
-              id="hourly-chart"
-              class="hourly-chart"
-              role="slider"
-              tabindex="0"
-              aria-label="Today's hourly temperature"
-              aria-valuemin="0"
-              aria-valuemax="21"
-              aria-valuenow="0"
-              aria-valuetext="00:00"
-            ></div>
-            <div class="hourly-ticks" aria-hidden="true">
-              <span>0:00</span><span>3:00</span><span>6:00</span><span>9:00</span>
-              <span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span>
+            <div class="hourly-scroll" id="hourly-scroll" role="region" aria-label="Scrollable next 24 hours temperature graph" tabindex="0">
+              <div
+                id="hourly-chart"
+                class="hourly-chart"
+                role="slider"
+                tabindex="0"
+                aria-label="Hourly temperature forecast for the next 24 hours"
+                aria-valuemin="0"
+                aria-valuemax="24"
+                aria-valuenow="0"
+                aria-valuetext="Current hour"
+              ></div>
+              <div class="hourly-ticks" id="hourly-ticks" aria-hidden="true"></div>
             </div>
           </div>
         </div>
