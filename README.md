@@ -26,6 +26,7 @@ WeatherNow began as a static dashboard and has grown into a live weather experie
 - Map WMO weather codes to weather icons and descriptions.
 - Show live hourly temperatures for the current day.
 - Provide loading, city-not-found, and network-error feedback.
+- Refresh the selected city's weather automatically every 15 minutes while the page is open, and refresh stale data when returning to the tab.
 - Preserve the Celsius/Fahrenheit toggle.
 
 ## 🛠️ Built With
