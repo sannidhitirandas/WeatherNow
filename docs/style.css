@@ -855,3 +855,70 @@ html[data-theme="dark"] .forecast-day-card:not(.is-today) {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Forecast card polish: soft colour, ambient glow and tactile feedback */
+.forecast-section .forecast-day-card:not(.is-today) {
+  position: relative;
+  border: 1px solid rgba(176, 190, 255, 0.62);
+  background:
+    radial-gradient(130% 100% at 0% 0%, rgba(112, 157, 255, 0.34), transparent 62%),
+    linear-gradient(140deg, rgba(105, 132, 255, 0.34) 0%, rgba(145, 112, 247, 0.30) 55%, rgba(202, 145, 255, 0.34) 100%),
+    var(--card);
+  box-shadow:
+    0 7px 20px rgba(71, 86, 190, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    filter 220ms ease;
+}
+
+html[data-theme="dark"] .forecast-section .forecast-day-card:not(.is-today) {
+  border-color: rgba(159, 174, 255, 0.42);
+  background:
+    radial-gradient(130% 100% at 0% 0%, rgba(101, 137, 255, 0.28), transparent 62%),
+    linear-gradient(140deg, rgba(79, 108, 226, 0.32) 0%, rgba(112, 78, 207, 0.30) 55%, rgba(139, 91, 205, 0.28) 100%),
+    var(--card);
+  box-shadow:
+    0 7px 22px rgba(0, 0, 0, 0.20),
+    0 0 14px rgba(116, 123, 255, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .forecast-section .forecast-day-card:not(.is-today):hover {
+    transform: translateY(-5px) scale(1.015);
+    border-color: rgba(185, 195, 255, 0.95);
+    filter: brightness(1.07);
+    box-shadow:
+      0 12px 28px rgba(75, 88, 210, 0.24),
+      0 0 0 1px rgba(151, 163, 255, 0.22),
+      0 0 24px rgba(132, 111, 255, 0.30),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  html[data-theme="dark"] .forecast-section .forecast-day-card:not(.is-today):hover {
+    border-color: rgba(183, 192, 255, 0.82);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.30),
+      0 0 0 1px rgba(151, 163, 255, 0.20),
+      0 0 26px rgba(123, 111, 255, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+}
+
+.forecast-section .forecast-day-card:not(.is-today):active {
+  transform: translateY(-1px) scale(0.98);
+  filter: brightness(1.10);
+  box-shadow:
+    0 4px 12px rgba(75, 88, 210, 0.22),
+    0 0 18px rgba(132, 111, 255, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forecast-section .forecast-day-card:not(.is-today) {
+    transition: none;
+  }
+}
+
