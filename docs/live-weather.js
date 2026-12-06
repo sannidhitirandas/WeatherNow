@@ -539,7 +539,24 @@ input.addEventListener("keydown", (event) => {
   }
 });
 input.addEventListener("blur", () => {
-  window.setTimeout(hideSuggestions, 160);
+  window.setTimeout(() => {
+    if (!suggestionsBox.contains(document.activeElement)) hideSuggestions();
+  }, 160);
+});
+suggestionsBox.addEventListener("keydown", (event) => {
+  const options = Array.from(suggestionsBox.querySelectorAll(".city-suggestion"));
+  const currentIndex = options.indexOf(document.activeElement);
+  if (event.key === "Escape") {
+    hideSuggestions();
+    input.focus();
+  } else if (event.key === "ArrowDown" && options.length) {
+    event.preventDefault();
+    options[Math.min(options.length - 1, currentIndex + 1)].focus();
+  } else if (event.key === "ArrowUp" && options.length) {
+    event.preventDefault();
+    if (currentIndex <= 0) input.focus();
+    else options[currentIndex - 1].focus();
+  }
 });
 form.addEventListener("submit", (event) => {
   event.preventDefault();
