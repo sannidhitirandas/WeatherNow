@@ -922,3 +922,92 @@ html[data-theme="dark"] .forecast-section .forecast-day-card:not(.is-today) {
   }
 }
 
+
+
+/* Original purple / blush palette restored. Colour overrides only. */
+:root {
+  --on-bg: #26204F;
+  --on-bg-muted: #514875;
+  --text: #30265D;
+  --muted: #655B86;
+  --hero: #6550C8;
+  --accent-ink: #7258D5;
+  --btn-a: #6954D8;
+  --btn-b: #A56BCB;
+  --shadow: 0 24px 60px rgba(103, 75, 160, 0.24);
+  --icon-shadow: rgba(103, 75, 160, 0.26);
+  --chart-b: #8064D9;
+  --bg-1: #849BEE;
+  --bg-2: #B5A4EC;
+  --bg-3: #F3CED8;
+  --orb-color: rgba(185, 112, 205, 0.34);
+}
+
+html[data-theme="dark"] {
+  --on-bg: #F4F0FF;
+  --on-bg-muted: #C4B8DE;
+  --text: #F4F0FF;
+  --muted: #C0B5D9;
+  --hero: #E4D9FF;
+  --accent-ink: #D0B4F2;
+  --btn-a: #7557D6;
+  --btn-b: #B36FAE;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.46);
+  --icon-shadow: rgba(0, 0, 0, 0.42);
+  --chart-b: #C19AE8;
+  --orb-light: rgba(159, 117, 221, 0.19);
+  --orb-color: rgba(194, 111, 169, 0.20);
+}
+
+body[data-weather="sunny"]  { --bg-1: #849BEE; --bg-2: #B5A4EC; --bg-3: #F3CED8; }
+body[data-weather="partly"] { --bg-1: #8998E8; --bg-2: #B9A6E9; --bg-3: #EBD5EC; }
+body[data-weather="cloudy"] { --bg-1: #A6A6D2; --bg-2: #C7BBD9; --bg-3: #E9DCE8; }
+body[data-weather="rainy"]  { --bg-1: #8294D6; --bg-2: #A5A4D8; --bg-3: #D6C7E9; }
+
+html[data-theme="dark"] body[data-weather="sunny"]  { --bg-1: #1B1E45; --bg-2: #2B2A63; --bg-3: #4A3A68; --glow: rgba(224, 151, 191, 0.18); }
+html[data-theme="dark"] body[data-weather="partly"] { --bg-1: #191C42; --bg-2: #29275B; --bg-3: #49375F; --glow: rgba(190, 145, 226, 0.16); }
+html[data-theme="dark"] body[data-weather="cloudy"] { --bg-1: #1C1C38; --bg-2: #302A4A; --bg-3: #48364F; --glow: rgba(214, 179, 215, 0.12); }
+html[data-theme="dark"] body[data-weather="rainy"]  { --bg-1: #171B3C; --bg-2: #25264F; --bg-3: #3D355F; --glow: rgba(161, 150, 233, 0.17); }
+
+.search-form button {
+  background: linear-gradient(135deg, var(--btn-a), var(--btn-b));
+  box-shadow: 0 10px 24px rgba(112, 78, 190, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+html:not([data-theme="dark"]) .forecast-section .forecast-day-card:not(.is-today) {
+  border-color: rgba(157, 128, 205, 0.42);
+  background:
+    radial-gradient(130% 100% at 0% 0%, rgba(174, 132, 218, 0.25), transparent 62%),
+    linear-gradient(140deg, rgba(133, 112, 204, 0.22) 0%, rgba(169, 126, 193, 0.20) 55%, rgba(224, 151, 181, 0.20) 100%),
+    var(--card);
+  box-shadow: 0 7px 20px rgba(103, 75, 160, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+html[data-theme="dark"] .forecast-section .forecast-day-card:not(.is-today) {
+  border-color: rgba(180, 151, 219, 0.30);
+  background:
+    radial-gradient(130% 100% at 0% 0%, rgba(130, 92, 183, 0.25), transparent 62%),
+    linear-gradient(140deg, rgba(73, 53, 116, 0.36) 0%, rgba(73, 48, 100, 0.34) 55%, rgba(115, 62, 105, 0.30) 100%),
+    var(--card);
+  box-shadow: 0 7px 22px rgba(0, 0, 0, 0.20), 0 0 14px rgba(166, 115, 205, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.forecast-day-card.is-today {
+  background: linear-gradient(145deg, #6954C9 0%, #8862C9 52%, #B16EAC 100%);
+  box-shadow: 0 16px 32px rgba(103, 75, 160, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .forecast-section .forecast-day-card:not(.is-today):hover {
+    border-color: rgba(199, 164, 230, 0.82);
+    box-shadow: 0 12px 28px rgba(105, 76, 160, 0.22), 0 0 0 1px rgba(176, 137, 216, 0.18), 0 0 24px rgba(193, 126, 190, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  }
+  html[data-theme="dark"] .forecast-section .forecast-day-card:not(.is-today):hover {
+    border-color: rgba(204, 174, 235, 0.78);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.30), 0 0 0 1px rgba(190, 151, 225, 0.20), 0 0 26px rgba(170, 111, 190, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+}
+
+.forecast-section .forecast-day-card:not(.is-today):active {
+  box-shadow: 0 4px 12px rgba(105, 76, 160, 0.22), 0 0 18px rgba(193, 126, 190, 0.18);
+}
