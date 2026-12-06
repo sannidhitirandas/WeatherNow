@@ -221,7 +221,8 @@ function renderHourlyChart(data) {
   const svg = createSvgElement("svg", {
     viewBox: `0 0 ${width} ${height}`,
     "aria-hidden": "true",
-    focusable: "false"
+    focusable: "false",
+    preserveAspectRatio: "none"
   });
 
   const defs = createSvgElement("defs", {});
@@ -281,6 +282,54 @@ function renderHourlyChart(data) {
 
   svg.append(defs, area, line, guide, dot);
   hourlyChart.replaceChildren(svg);
+
+  const hours = [0, 3, 6, 9, 12, 15, 18, 21];
+  const readout = document.getElementById("hourly-readout");
+
+  function selectHour(index) {
+    const selected = points[index];
+    guide.setAttribute("x1", selected.x.toFixed(1));
+    guide.setAttribute("x2", selected.x.toFixed(1));
+    guide.setAttribute("y1", (selected.y + 8).toFixed(1));
+    dot.setAttribute("cx", selected.x.toFixed(1));
+    dot.setAttribute("cy", selected.y.toFixed(1));
+
+    const hour = hours[index];
+    const label = `${String(hour).padStart(2, "0")}:00`;
+    const value = formatTemperature(values[index]);
+    readout.textContent = `${label} · ${value}`;
+    hourlyChart.setAttribute("aria-valuenow", String(hour));
+    hourlyChart.setAttribute("aria-valuetext", `${label}, ${value}`);
+  }
+
+  function selectFromPointer(event) {
+    const bounds = svg.getBoundingClientRect();
+    if (!bounds.width) return;
+    const ratio = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    selectHour(Math.round(ratio * (points.length - 1)));
+  }
+
+  svg.addEventListener("pointerdown", (event) => {
+    svg.setPointerCapture?.(event.pointerId);
+    selectFromPointer(event);
+  });
+  svg.addEventListener("pointermove", (event) => {
+    if (event.buttons || event.pointerType === "touch") selectFromPointer(event);
+  });
+
+  hourlyChart.onkeydown = (event) => {
+    const current = Math.round(Number(hourlyChart.getAttribute("aria-valuenow")) / 3);
+    let next = current;
+    if (event.key === "ArrowRight" || event.key === "ArrowUp") next = Math.min(7, current + 1);
+    else if (event.key === "ArrowLeft" || event.key === "ArrowDown") next = Math.max(0, current - 1);
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = 7;
+    else return;
+    event.preventDefault();
+    selectHour(next);
+  };
+
+  selectHour(nowIndex);
 }
 
 // ---------- Current weather ----------
