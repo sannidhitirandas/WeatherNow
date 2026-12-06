@@ -652,9 +652,26 @@ html:not([data-theme="dark"]) .logo-icon {
   font-variant-numeric: tabular-nums;
 }
 
+.hourly-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-ink) transparent;
+  border-radius: 12px;
+}
+
+.hourly-scroll:focus-visible {
+  outline: 2px solid var(--btn-a);
+  outline-offset: 3px;
+}
+
 .hourly-chart {
+  width: max-content;
   cursor: crosshair;
-  touch-action: pan-y;
+  touch-action: pan-x pan-y;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -666,8 +683,8 @@ html:not([data-theme="dark"]) .logo-icon {
 
 .hourly-chart svg {
   display: block;
-  width: 100%;
-  height: auto;
+  max-width: none;
+  height: 104px;
   overflow: visible;
 }
 
@@ -685,10 +702,12 @@ html:not([data-theme="dark"]) .logo-icon {
 .hourly-ticks {
   display: flex;
   justify-content: space-between;
-  padding: 0 2.5%;
+  gap: 16px;
+  padding: 0 8px;
   margin-top: 8px;
   color: var(--muted);
   font-size: 10px;
+  white-space: nowrap;
 }
 
 /* ---------- 7-day forecast ---------- */
