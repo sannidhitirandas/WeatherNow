@@ -500,11 +500,36 @@ html[data-theme="dark"] #theme-toggle .icon-sun { display: block; }
   font-weight: 500;
 }
 
+.hourly-readout {
+  min-height: 18px;
+  margin: -3px 0 5px;
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hourly-chart {
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hourly-chart:focus-visible {
+  border-radius: 10px;
+  outline-offset: 5px;
+}
+
 .hourly-chart svg {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
+}
+
+.hourly-chart .chart-dot {
+  transition: cx 0.12s ease, cy 0.12s ease;
 }
 
 .chart-stop-a { stop-color: var(--chart-a); }
