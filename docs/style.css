@@ -13,76 +13,76 @@
   --radius-md: 24px;
 
   /* Text colours (light theme) */
-  --on-bg: #1B2A3D;          /* text sitting directly on the gradient */
-  --on-bg-muted: #52657B;
-  --text: #24364B;           /* text sitting on glass */
-  --muted: #65778B;
-  --hero: #355D8A;           /* big temperature */
-  --accent-ink: #557BA6;     /* small icons */
+  --on-bg: #14284E;          /* text sitting directly on the gradient */
+  --on-bg-muted: #49628C;
+  --text: #243B63;           /* text sitting on glass */
+  --muted: #627795;
+  --hero: #315CBA;           /* big temperature */
+  --accent-ink: #3B6DD0;     /* small icons */
 
   /* Buttons / highlighted card */
-  --btn-a: #5279A8;
-  --btn-b: #6A8DB6;
+  --btn-a: #4D75E8;
+  --btn-b: #6592EE;
 
   /* Glass surfaces */
-  --glass: rgba(246, 249, 253, 0.58);
-  --glass-strong: rgba(248, 250, 253, 0.78);
-  --card: rgba(244, 248, 252, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.58);
-  --shadow: 0 24px 60px rgba(28, 48, 73, 0.16);
-  --icon-shadow: rgba(35, 58, 84, 0.20);
+  --glass: rgba(255, 255, 255, 0.42);
+  --glass-strong: rgba(255, 255, 255, 0.58);
+  --card: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --shadow: 0 24px 60px rgba(42, 75, 145, 0.22);
+  --icon-shadow: rgba(42, 75, 145, 0.22);
 
   /* Hourly chart */
   --chart-a: #ff9f43;
-  --chart-b: #557BA6;
+  --chart-b: #4D75E8;
 
   /* Page background (overridden per weather below) */
-  --bg-1: #9AADC5;
-  --bg-2: #C5D1DF;
-  --bg-3: #E3EAF1;
-  --glow: rgba(198, 170, 112, 0.28);
-  --orb-light: rgba(255, 255, 255, 0.28);
-  --orb-color: rgba(91, 119, 153, 0.18);
+  --bg-1: #8EA9EE;
+  --bg-2: #B9C9F1;
+  --bg-3: #E5EDFA;
+  --glow: rgba(255, 224, 138, 0.65);
+  --orb-light: rgba(255, 255, 255, 0.4);
+  --orb-color: rgba(139, 120, 255, 0.35);
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  --on-bg: #E7EDF5;
-  --on-bg-muted: #9CAABD;
-  --text: #E7EDF5;
-  --muted: #9CAABD;
-  --hero: #F1F4F7;
-  --accent-ink: #9AB2CE;
+  --on-bg: #F1F4FF;
+  --on-bg-muted: #AAB6D2;
+  --text: #F1F4FF;
+  --muted: #AAB6D2;
+  --hero: #F1F4FF;
+  --accent-ink: #94B5E8;
 
-  --btn-a: #55799F;
-  --btn-b: #6689B1;
+  --btn-a: #4F7EE0;
+  --btn-b: #6394D8;
 
-  --glass: rgba(22, 33, 49, 0.78);
-  --glass-strong: rgba(27, 40, 58, 0.90);
-  --card: rgba(22, 34, 50, 0.88);
-  --glass-border: rgba(164, 182, 204, 0.15);
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
-  --icon-shadow: rgba(0, 0, 0, 0.32);
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-strong: rgba(255, 255, 255, 0.1);
+  --card: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --icon-shadow: rgba(0, 0, 0, 0.45);
 
-  --chart-a: #C69B64;
-  --chart-b: #8DA9C7;
+  --chart-a: #ffb55c;
+  --chart-b: #94B5E8;
 
-  --orb-light: rgba(112, 145, 180, 0.08);
-  --orb-color: rgba(78, 112, 151, 0.09);
+  --orb-light: rgba(75, 130, 220, 0.16);
+  --orb-color: rgba(65, 115, 195, 0.16);
 }
 
 /* Weather-based backgrounds (light) */
-body[data-weather="sunny"]  { --bg-1: #9AADC5; --bg-2: #C5D1DF; --bg-3: #E3EAF1; --glow: rgba(198, 170, 112, 0.28); }
-body[data-weather="partly"] { --bg-1: #91A8C2; --bg-2: #BCCBDA; --bg-3: #DDE6EF; --glow: rgba(194, 179, 140, 0.20); }
-body[data-weather="cloudy"] { --bg-1: #9BAFC4; --bg-2: #C4D0DC; --bg-3: #E1E8EF; --glow: rgba(255, 255, 255, 0.28); }
-body[data-weather="rainy"]  { --bg-1: #829AB6; --bg-2: #AEBFD0; --bg-3: #D5E0EA; --glow: rgba(143, 171, 202, 0.24); }
+body[data-weather="sunny"]  { --bg-1: #8EA9EE; --bg-2: #B9C9F1; --bg-3: #E5EDFA; --glow: rgba(255, 224, 138, 0.65); }
+body[data-weather="partly"] { --bg-1: #8BA5ED; --bg-2: #B9C4EF; --bg-3: #D9E5FA; --glow: rgba(255, 240, 184, 0.5); }
+body[data-weather="cloudy"] { --bg-1: #A7B8D4; --bg-2: #C9D4E4; --bg-3: #E5EBF3; --glow: rgba(255, 255, 255, 0.5); }
+body[data-weather="rainy"]  { --bg-1: #819ED5; --bg-2: #A7C0E5; --bg-3: #CBDCF2; --glow: rgba(182, 196, 255, 0.55); }
 
 /* Weather-based backgrounds (dark) */
-html[data-theme="dark"] body[data-weather="sunny"]  { --bg-1: #080F19; --bg-2: #0D1926; --bg-3: #142438; --glow: rgba(191, 155, 103, 0.09); }
-html[data-theme="dark"] body[data-weather="partly"] { --bg-1: #080F19; --bg-2: #0E1A28; --bg-3: #17283D; --glow: rgba(115, 150, 190, 0.07); }
-html[data-theme="dark"] body[data-weather="cloudy"] { --bg-1: #0B121C; --bg-2: #121E2D; --bg-3: #1B2A3B; --glow: rgba(130, 155, 182, 0.06); }
-html[data-theme="dark"] body[data-weather="rainy"]  { --bg-1: #07111D; --bg-2: #0C1B2B; --bg-3: #142B40; --glow: rgba(90, 135, 180, 0.08); }
+html[data-theme="dark"] body[data-weather="sunny"]  { --bg-1: #081121; --bg-2: #0D1B32; --bg-3: #17304C; --glow: rgba(255, 184, 92, 0.16); }
+html[data-theme="dark"] body[data-weather="partly"] { --bg-1: #071321; --bg-2: #0D1D34; --bg-3: #17324F; --glow: rgba(130, 170, 225, 0.12); }
+html[data-theme="dark"] body[data-weather="cloudy"] { --bg-1: #0C1726; --bg-2: #15253A; --bg-3: #20334B; --glow: rgba(155, 185, 220, 0.10); }
+html[data-theme="dark"] body[data-weather="rainy"]  { --bg-1: #061425; --bg-2: #0C2340; --bg-3: #173857; --glow: rgba(75, 145, 220, 0.16); }
 
 * {
   margin: 0;
@@ -335,8 +335,8 @@ html:not([data-theme="dark"]) .logo-icon {
   border: 0;
   border-radius: 999px;
   color: #fff;
-  background: linear-gradient(120deg, #55799F 0%, #6689B1 52%, #7595B5 100%);
-  box-shadow: 0 10px 24px rgba(58, 91, 126, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  background: linear-gradient(120deg, #4D78DB 0%, #527CCB 52%, #6196D6 100%);
+  box-shadow: 0 10px 24px rgba(55, 105, 195, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   font-size: 13px;
   font-weight: 700;
   transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
@@ -345,7 +345,7 @@ html:not([data-theme="dark"]) .logo-icon {
 .search-form button:hover {
   transform: translateY(-2px);
   filter: brightness(1.08);
-  box-shadow: 0 13px 28px rgba(58, 91, 126, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  box-shadow: 0 13px 28px rgba(55, 105, 195, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .search-form button:active { transform: scale(0.97); }
@@ -599,9 +599,9 @@ html:not([data-theme="dark"]) .logo-icon {
   border-radius: 30px;
   background:
     linear-gradient(145deg,
-      rgba(59, 82, 111, 0.16) 0%,
-      rgba(44, 67, 94, 0.13) 52%,
-      rgba(58, 82, 109, 0.15) 100%),
+      rgba(75, 125, 225, 0.22) 0%,
+      rgba(65, 110, 205, 0.18) 52%,
+      rgba(84, 145, 218, 0.20) 100%),
     var(--card);
   text-align: center;
   scroll-snap-align: start;
@@ -611,45 +611,45 @@ html:not([data-theme="dark"]) .logo-icon {
 }
 
 html[data-theme="dark"] .forecast-day-card:not(.is-today) {
-  border-color: rgba(137, 159, 185, 0.15);
+  border-color: rgba(129, 164, 220, 0.25);
   background:
     linear-gradient(145deg,
-      rgba(53, 77, 106, 0.20) 0%,
-      rgba(40, 64, 91, 0.18) 52%,
-      rgba(47, 75, 104, 0.17) 100%),
+      rgba(62, 111, 205, 0.24) 0%,
+      rgba(49, 92, 180, 0.24) 52%,
+      rgba(45, 112, 180, 0.22) 100%),
     var(--card);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .forecast-day-card:not(.is-today):hover {
   transform: translateY(-4px);
-  border-color: rgba(151, 172, 198, 0.54);
+  border-color: rgba(145, 180, 235, 0.82);
   box-shadow:
-    0 0 0 1px rgba(76, 108, 143, 0.12),
-    0 12px 28px rgba(43, 69, 98, 0.18),
-    0 0 22px rgba(69, 99, 130, 0.10);
+    0 0 0 1px rgba(85, 135, 220, 0.18),
+    0 12px 28px rgba(48, 95, 185, 0.26),
+    0 0 22px rgba(65, 115, 195, 0.16);
 }
 
 .forecast-day-card.is-today:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 36px rgba(35, 59, 83, 0.26), 0 0 22px rgba(135, 158, 183, 0.16);
+  box-shadow: 0 18px 36px rgba(48, 95, 185, 0.42), 0 0 22px rgba(145, 180, 235, 0.26);
 }
 
 .forecast-day-card:active {
   transform: scale(0.975);
-  border-color: rgba(151, 172, 198, 0.56);
-  box-shadow: 0 5px 18px rgba(43, 69, 98, 0.16);
+  border-color: rgba(145, 180, 235, 0.85);
+  box-shadow: 0 5px 18px rgba(48, 95, 185, 0.22);
 }
 
 .forecast-day-card.is-today:active {
-  box-shadow: 0 10px 24px rgba(43, 69, 98, 0.28), 0 0 18px rgba(135, 158, 183, 0.15);
+  box-shadow: 0 10px 24px rgba(48, 95, 185, 0.36), 0 0 18px rgba(145, 180, 235, 0.24);
 }
 
 .forecast-day-card.is-today {
   border-color: rgba(255, 255, 255, 0.35);
   color: #fff;
   background: linear-gradient(145deg, #315A9F 0%, #3265AD 48%, #2F679B 100%);
-  box-shadow: 0 16px 32px rgba(35, 59, 83, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: 0 16px 32px rgba(47, 91, 173, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .forecast-day-name {
@@ -801,12 +801,12 @@ html[data-theme="dark"] .forecast-day-card:not(.is-today) {
     width: 118px;
     padding: 14px 8px 12px;
     border-radius: 24px;
-    box-shadow: 0 6px 18px rgba(37, 55, 76, 0.10);
+    box-shadow: 0 6px 18px rgba(48, 95, 185, 0.10);
   }
 
   .forecast-day-card:active {
     transform: scale(0.975);
-    box-shadow: 0 8px 22px rgba(37, 55, 76, 0.14), 0 0 16px rgba(68, 94, 125, 0.10);
+    box-shadow: 0 8px 22px rgba(48, 95, 185, 0.18), 0 0 16px rgba(122, 92, 255, 0.16);
   }
 
   .forecast-icon-wrap { width: 46px; height: 46px; }
@@ -861,11 +861,11 @@ html[data-theme="dark"] .forecast-day-card:not(.is-today) {
   position: relative;
   border: 1px solid rgba(150, 180, 230, 0.50);
   background:
-    radial-gradient(130% 100% at 0% 0%, rgba(69, 101, 135, 0.15), transparent 62%),
-    linear-gradient(140deg, rgba(52, 78, 107, 0.16) 0%, rgba(44, 69, 96, 0.14) 55%, rgba(55, 82, 110, 0.15) 100%),
+    radial-gradient(130% 100% at 0% 0%, rgba(82, 140, 225, 0.26), transparent 62%),
+    linear-gradient(140deg, rgba(70, 125, 215, 0.24) 0%, rgba(62, 112, 195, 0.22) 55%, rgba(82, 145, 220, 0.22) 100%),
     var(--card);
   box-shadow:
-    0 7px 20px rgba(20, 32, 46, 0.16),
+    0 7px 20px rgba(45, 83, 155, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.42);
   transition:
     transform 220ms ease,
@@ -875,35 +875,35 @@ html[data-theme="dark"] .forecast-day-card:not(.is-today) {
 }
 
 html[data-theme="dark"] .forecast-section .forecast-day-card:not(.is-today) {
-  border-color: rgba(126, 151, 178, 0.20);
+  border-color: rgba(135, 170, 225, 0.34);
   background:
     radial-gradient(130% 100% at 0% 0%, rgba(49, 99, 170, 0.24), transparent 62%),
     linear-gradient(140deg, rgba(34, 72, 130, 0.30) 0%, rgba(29, 63, 119, 0.28) 55%, rgba(35, 83, 139, 0.27) 100%),
     var(--card);
   box-shadow:
     0 7px 22px rgba(0, 0, 0, 0.20),
-    0 0 14px rgba(70, 96, 123, 0.08),
+    0 0 14px rgba(75, 130, 210, 0.10),
     inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .forecast-section .forecast-day-card:not(.is-today):hover {
     transform: translateY(-5px) scale(1.015);
-    border-color: rgba(150, 174, 201, 0.42);
+    border-color: rgba(165, 195, 240, 0.88);
     filter: brightness(1.07);
     box-shadow:
-      0 12px 28px rgba(36, 61, 87, 0.16),
-      0 0 0 1px rgba(113, 143, 174, 0.12),
-      0 0 24px rgba(55, 89, 124, 0.16),
+      0 12px 28px rgba(45, 95, 180, 0.22),
+      0 0 0 1px rgba(130, 170, 225, 0.20),
+      0 0 24px rgba(70, 130, 215, 0.24),
       inset 0 1px 0 rgba(255, 255, 255, 0.55);
   }
 
   html[data-theme="dark"] .forecast-section .forecast-day-card:not(.is-today):hover {
-    border-color: rgba(150, 174, 201, 0.38);
+    border-color: rgba(165, 195, 240, 0.78);
     box-shadow:
-      0 12px 28px rgba(0, 0, 0, 0.24),
-      0 0 0 1px rgba(116, 142, 171, 0.12),
-      0 0 26px rgba(49, 78, 108, 0.16),
+      0 12px 28px rgba(0, 8, 20, 0.30),
+      0 0 0 1px rgba(151, 163, 255, 0.20),
+      0 0 26px rgba(52, 105, 185, 0.24),
       inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
 }
@@ -912,8 +912,8 @@ html[data-theme="dark"] .forecast-section .forecast-day-card:not(.is-today) {
   transform: translateY(-1px) scale(0.98);
   filter: brightness(1.10);
   box-shadow:
-    0 4px 12px rgba(37, 55, 76, 0.16),
-    0 0 18px rgba(61, 91, 123, 0.12);
+    0 4px 12px rgba(75, 88, 210, 0.22),
+    0 0 18px rgba(70, 130, 215, 0.20);
 }
 
 @media (prefers-reduced-motion: reduce) {
