@@ -2,7 +2,7 @@
 
 A responsive weather dashboard built with **HTML, CSS, and vanilla JavaScript**.
 
-WeatherNow started as a static weather dashboard and evolved into an interactive experience with city search, temperature conversion, and a seven-day forecast.
+WeatherNow began as a static dashboard and has grown into a live weather experience, with city search, real-time conditions, and a seven-day forecast.
 
 ## ✨ Features
 
@@ -13,19 +13,26 @@ WeatherNow started as a static weather dashboard and evolved into an interactive
 - Clean typography and visual styling.
 
 ### Week 2: Interactive Features
-- Search for supported cities.
-- Dynamically update the displayed weather information.
-- Switch between Celsius (°C) and Fahrenheit (°F).
-- Generate a seven-day forecast from JavaScript data.
-- Weather-based background themes.
-- Display the current date.
+- Interactive city search.
+- Celsius (°C) and Fahrenheit (°F) conversion.
+- Dynamically generated seven-day forecast cards.
+- Weather-based background themes and dark mode.
 - Responsive layout for mobile and desktop screens.
 
-## 🛠️ Built With
+### Week 3: Live Weather API
+- Search for cities worldwide using the Open-Meteo Geocoding API.
+- Fetch live current conditions and a seven-day forecast from Open-Meteo.
+- Display temperature, humidity, wind speed, precipitation probability, and daily high/low temperatures.
+- Map WMO weather codes to weather icons and descriptions.
+- Show live hourly temperatures for the current day.
+- Provide loading, city-not-found, and network-error feedback.
+- Preserve the Celsius/Fahrenheit toggle.
 
+## 🛠️ Built With
 - **HTML5** for page structure
-- **CSS3** for styling, gradients, and responsive layouts
-- **Vanilla JavaScript** for search, temperature conversion, and dynamic weather rendering
+- **CSS3** for styling, gradients, glassmorphism, and responsive layouts
+- **Vanilla JavaScript** for API requests and interactive rendering
+- **Open-Meteo** for geocoding and weather forecast data
 - **Google Fonts** for typography
 
 ## 📁 Project Structure
@@ -34,34 +41,24 @@ WeatherNow started as a static weather dashboard and evolved into an interactive
 WeatherNow/
 ├── docs/
 │   ├── index.html
-│   ├── style.css
-│   └── script.js
+│   ├── live-weather.js
+│   ├── script.js
+│   └── style.css
 ├── .vscode/
 └── README.md
 ```
 
 ## 🚀 Run Locally
-
 1. Clone or download this repository.
 2. Open the project folder in Visual Studio Code.
 3. Open `docs/index.html` with the Live Server extension.
-4. Search for a supported city.
+4. Search for a city to load its live weather.
 5. Use the temperature control to switch between °C and °F.
 
-## 🌍 Supported Cities
+## 🌍 Weather Data
+WeatherNow uses the Open-Meteo Geocoding API to find city coordinates and the Open-Meteo Forecast API to retrieve current conditions, hourly temperatures, and seven days of forecast data. No API key is required for the public API.
 
-- Hyderabad
-- Mumbai
-- Delhi
-- Bengaluru
-- Chennai
-- Kolkata
-- Pune
+- [Open-Meteo Documentation](https://open-meteo.com/en/docs)
+- [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api)
 
-## 📌 Weather Data
-
-The current version uses predefined sample weather data stored in JavaScript. It does **not** fetch live weather information from an API yet. Live weather API integration can be introduced in a future development phase.
-
-## 🔮 What's Next?
-
-The project can be extended with live weather API integration and additional weather details in future updates.
+Weather data is provided by Open-Meteo and may vary by location and update time.
