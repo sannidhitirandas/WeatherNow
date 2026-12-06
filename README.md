@@ -21,6 +21,7 @@ WeatherNow began as a static dashboard and has grown into a live weather experie
 
 ### Week 3: Live Weather API
 - Search for cities worldwide using the Open-Meteo Geocoding API.
+- Show live city suggestions while typing and keep the five most recently searched places for quick access.
 - Fetch live current conditions and a seven-day forecast from Open-Meteo.
 - Display temperature, humidity, wind speed, precipitation probability, and daily high/low temperatures.
 - Map WMO weather codes to weather icons and descriptions.
