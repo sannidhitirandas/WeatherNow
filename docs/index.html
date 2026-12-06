@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=forecast-glow-polish-1">
-  <script src="script.js?v=hourly-scrubber" defer></script>
+  <script src="live-weather.js?v=week3-live-api" defer></script>
 </head>
 
 <body data-weather="sunny">
@@ -208,7 +208,7 @@
           </div>
 
           <div class="hourly">
-            <p class="hourly-title">Today's temperature <span>(sample trend)</span></p>
+            <p class="hourly-title">Today's temperature <span>(live hourly)</span></p>
             <p class="hourly-readout" id="hourly-readout" aria-live="polite">Select a time</p>
             <div
               id="hourly-chart"
@@ -243,7 +243,7 @@
 
     <footer class="footer">
       <p>WeatherNow · Weather information, made simple.</p>
-      <p>Sample data, not a live forecast.</p>
+      <p>Live weather powered by Open-Meteo.</p>
     </footer>
   </main>
 </body>
