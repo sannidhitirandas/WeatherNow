@@ -73,24 +73,182 @@ function renderForecast() {
   });
 }
 function renderHourly() {
-  const hours = weather.hourly, date = weather.daily.time[0], points = [];
-  for (let h=0; h<=21; h+=3) {
-    const index = hours.time.findIndex((t) => t.startsWith(date) && Number(t.slice(11,13)) === h);
-    if (index >= 0) points.push({hour:h,value:hours.temperature_2m[index]});
+  const hoursData = weather.hourly;
+  const date = weather.daily.time[0];
+  const hours = [0, 3, 6, 9, 12, 15, 18, 21];
+  const values = [];
+  const points = [];
+
+  hours.forEach((hour) => {
+    const index = hoursData.time.findIndex((time) =>
+      time.startsWith(date) && Number(time.slice(11, 13)) === hour
+    );
+    if (index >= 0) {
+      values.push(hoursData.temperature_2m[index]);
+    }
+  });
+
+  if (values.length < 2) {
+    hourlyChart.replaceChildren();
+    $("hourly-readout").textContent = "Hourly details unavailable";
+    return;
   }
-  if (points.length < 2) { hourlyChart.replaceChildren(); $("hourly-readout").textContent = "Hourly details unavailable"; return; }
-  const w=320, h=92, min=Math.min(...points.map(p=>p.value)), max=Math.max(...points.map(p=>p.value));
-  const coords=points.map((p,i)=>({x:8+(w-16)*i/(points.length-1),y:14+(1-(p.value-min)/Math.max(1,max-min))*64}));
-  const svg=document.createElementNS(SVG_NS,"svg"); svg.setAttribute("viewBox","0 0 320 92"); svg.setAttribute("preserveAspectRatio","none"); svg.setAttribute("aria-hidden","true");
-  const path=document.createElementNS(SVG_NS,"path"); path.setAttribute("d",coords.map((p,i)=>(i?"L ":"M ")+p.x+" "+p.y).join(" ")); path.setAttribute("fill","none"); path.setAttribute("stroke","var(--chart-b)"); path.setAttribute("stroke-width","3"); path.setAttribute("stroke-linecap","round"); path.setAttribute("stroke-linejoin","round"); svg.appendChild(path);
-  coords.forEach(p=>{const dot=document.createElementNS(SVG_NS,"circle");dot.setAttribute("cx",p.x);dot.setAttribute("cy",p.y);dot.setAttribute("r","4");dot.setAttribute("fill","var(--chart-b)");svg.appendChild(dot);});
+
+  const chartHours = hours.filter((hour) =>
+    hoursData.time.some((time) =>
+      time.startsWith(date) && Number(time.slice(11, 13)) === hour
+    )
+  );
+  const width = 320;
+  const height = 92;
+  const padX = 8;
+  const padTop = 14;
+  const padBottom = 10;
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = Math.max(max - min, 1);
+  const usableWidth = width - padX * 2;
+  const usableHeight = height - padTop - padBottom;
+
+  const chartPoints = values.map((value, index) => ({
+    x: padX + (usableWidth / (values.length - 1)) * index,
+    y: padTop + (1 - (value - min) / range) * usableHeight
+  }));
+
+  function createSvgElement(tag, attributes) {
+    const element = document.createElementNS(SVG_NS, tag);
+    Object.entries(attributes).forEach(([name, value]) => {
+      element.setAttribute(name, value);
+    });
+    return element;
+  }
+
+  function buildSmoothPath(pathPoints) {
+    let path = `M ${pathPoints[0].x.toFixed(1)} ${pathPoints[0].y.toFixed(1)}`;
+    for (let index = 1; index < pathPoints.length; index += 1) {
+      const previous = pathPoints[index - 1];
+      const point = pathPoints[index];
+      const midX = (previous.x + point.x) / 2;
+      path += ` C ${midX.toFixed(1)} ${previous.y.toFixed(1)}, `
+        + `${midX.toFixed(1)} ${point.y.toFixed(1)}, `
+        + `${point.x.toFixed(1)} ${point.y.toFixed(1)}`;
+    }
+    return path;
+  }
+
+  const parsedCurrentHour = Number(weather.current.time.slice(11, 13))
+    + Number(weather.current.time.slice(14, 16)) / 60;
+  let nowIndex = 0;
+  chartHours.forEach((hour, index) => {
+    if (Math.abs(hour - parsedCurrentHour) < Math.abs(chartHours[nowIndex] - parsedCurrentHour)) {
+      nowIndex = index;
+    }
+  });
+
+  const marker = chartPoints[nowIndex];
+  const svg = createSvgElement("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    "aria-hidden": "true",
+    focusable: "false",
+    preserveAspectRatio: "none"
+  });
+
+  const defs = createSvgElement("defs", {});
+  const stroke = createSvgElement("linearGradient", {
+    id: "hourly-stroke", x1: "0", y1: "0", x2: "1", y2: "0"
+  });
+  stroke.append(
+    createSvgElement("stop", { offset: "0", class: "chart-stop-a" }),
+    createSvgElement("stop", { offset: "1", class: "chart-stop-b" })
+  );
+
+  const fill = createSvgElement("linearGradient", {
+    id: "hourly-fill", x1: "0", y1: "0", x2: "0", y2: "1"
+  });
+  fill.append(
+    createSvgElement("stop", { offset: "0", class: "chart-stop-b", "stop-opacity": "0.28" }),
+    createSvgElement("stop", { offset: "1", class: "chart-stop-b", "stop-opacity": "0" })
+  );
+  defs.append(stroke, fill);
+
+  const linePath = buildSmoothPath(chartPoints);
+  const last = chartPoints[chartPoints.length - 1];
+  const first = chartPoints[0];
+  const area = createSvgElement("path", {
+    class: "chart-area",
+    d: `${linePath} L ${last.x.toFixed(1)} ${height} L ${first.x.toFixed(1)} ${height} Z`
+  });
+  const line = createSvgElement("path", {
+    class: "chart-line",
+    d: linePath,
+    fill: "none",
+    "stroke-width": "2.5",
+    "stroke-linecap": "round"
+  });
+  const guide = createSvgElement("line", {
+    class: "chart-guide",
+    x1: marker.x.toFixed(1),
+    x2: marker.x.toFixed(1),
+    y1: (marker.y + 8).toFixed(1),
+    y2: height,
+    "stroke-width": "1",
+    "stroke-dasharray": "2 3"
+  });
+  const dot = createSvgElement("circle", {
+    class: "chart-dot",
+    cx: marker.x.toFixed(1),
+    cy: marker.y.toFixed(1),
+    r: "5",
+    "stroke-width": "3"
+  });
+
+  svg.append(defs, area, line, guide, dot);
   hourlyChart.replaceChildren(svg);
-  const show=(i)=>{$("hourly-readout").textContent=String(points[i].hour).padStart(2,"0")+":00 · "+formatTemp(points[i].value);hourlyChart.setAttribute("aria-valuenow",String(points[i].hour));hourlyChart.setAttribute("aria-valuetext",String(points[i].hour)+":00, "+formatTemp(points[i].value));};
-  hourlyChart.setAttribute("aria-valuemin","0");hourlyChart.setAttribute("aria-valuemax","21");hourlyChart.tabIndex=0;
-  let selected=0; const now=new Date().getHours(); points.forEach((p,i)=>{if(Math.abs(p.hour-now)<Math.abs(points[selected].hour-now))selected=i;});
-  hourlyChart.onkeydown=(e)=>{if(e.key==="ArrowRight"||e.key==="ArrowUp")selected=Math.min(points.length-1,selected+1);else if(e.key==="ArrowLeft"||e.key==="ArrowDown")selected=Math.max(0,selected-1);else return;e.preventDefault();show(selected);};
-  svg.addEventListener("pointerdown",(e)=>{const r=svg.getBoundingClientRect();selected=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*(points.length-1));show(selected);});
-  show(selected);
+
+  function selectHour(index) {
+    const selected = chartPoints[index];
+    guide.setAttribute("x1", selected.x.toFixed(1));
+    guide.setAttribute("x2", selected.x.toFixed(1));
+    guide.setAttribute("y1", (selected.y + 8).toFixed(1));
+    dot.setAttribute("cx", selected.x.toFixed(1));
+    dot.setAttribute("cy", selected.y.toFixed(1));
+
+    const hour = chartHours[index];
+    const label = `${String(hour).padStart(2, "0")}:00`;
+    const value = formatTemp(values[index]);
+    $("hourly-readout").textContent = `${label} · ${value}`;
+    hourlyChart.setAttribute("aria-valuenow", String(hour));
+    hourlyChart.setAttribute("aria-valuetext", `${label}, ${value}`);
+  }
+
+  function selectFromPointer(event) {
+    const bounds = svg.getBoundingClientRect();
+    if (!bounds.width) return;
+    const ratio = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    selectHour(Math.round(ratio * (chartPoints.length - 1)));
+  }
+
+  svg.addEventListener("pointerdown", (event) => {
+    svg.setPointerCapture?.(event.pointerId);
+    selectFromPointer(event);
+  });
+  svg.addEventListener("pointermove", (event) => {
+    if (event.buttons || event.pointerType === "touch") selectFromPointer(event);
+  });
+
+  hourlyChart.onkeydown = (event) => {
+    const current = Math.max(0, chartHours.indexOf(Number(hourlyChart.getAttribute("aria-valuenow"))));
+    let next = current;
+    if (event.key === "ArrowRight" || event.key === "ArrowUp") next = Math.min(chartHours.length - 1, current + 1);
+    else if (event.key === "ArrowLeft" || event.key === "ArrowDown") next = Math.max(0, current - 1);
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = chartHours.length - 1;
+    else return;
+    event.preventDefault();
+    selectHour(next);
+  };
+
+  selectHour(nowIndex);
 }
 function render() {
   if (!weather) return;
