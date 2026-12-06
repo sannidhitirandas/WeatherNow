@@ -255,6 +255,11 @@ html[data-theme="dark"] #theme-toggle .icon-sun { display: block; }
 
 .logo-accent { opacity: 0.7; }
 
+/* Keep the WeatherNow cloud tile tinted in light mode too. */
+html:not([data-theme="dark"]) .logo-icon {
+  background: rgba(255, 255, 255, 0.1);
+}
+
 /* Intro */
 .intro {
   max-width: 640px;
