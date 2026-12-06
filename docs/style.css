@@ -405,6 +405,15 @@ html:not([data-theme="dark"]) .logo-icon {
   min-height: 130px;
 }
 
+.current-estimate-label {
+  margin-bottom: -16px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .hero-temp h3 {
   color: var(--hero);
   font-family: var(--font-display);
