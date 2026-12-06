@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=forecast-glow-polish-1">
-  <script src="live-weather.js?v=week3-live-api-refresh-15m" defer></script>
+  <script src="live-weather.js?v=city-suggestions-history" defer></script>
 </head>
 
 <body data-weather="sunny">
@@ -149,13 +149,21 @@
           type="search"
           id="city"
           placeholder="Search a city…"
-          aria-label="Enter a supported city"
+          aria-label="Search for a city"
           aria-describedby="search-message"
+          aria-controls="city-suggestions"
+          aria-autocomplete="list"
+          aria-expanded="false"
           autocomplete="off"
         >
         <button type="submit">Search <span aria-hidden="true">→</span></button>
       </form>
+      <div id="city-suggestions" class="city-suggestions glass" role="listbox" aria-label="City suggestions" hidden></div>
       <p id="search-message" class="search-message" role="status" aria-live="polite"></p>
+      <div id="recent-places-section" class="recent-places" hidden>
+        <p class="recent-places-title">Recent searches</p>
+        <div id="recent-place-list" class="recent-place-list" aria-label="Recently searched places"></div>
+      </div>
     </section>
 
     <section class="weather-section" aria-label="Current weather">
