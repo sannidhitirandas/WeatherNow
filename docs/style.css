@@ -542,31 +542,22 @@ html[data-theme="dark"] #theme-toggle .icon-sun { display: block; }
   font-weight: 600;
 }
 
-.forecast-note {
-  flex-shrink: 0;
-  color: var(--muted);
-  font-size: 11px;
-  white-space: nowrap;
-}
+.forecast-note { display: none; }
 
 .forecast-layout {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  /* Extra padding keeps card shadows from being clipped by the scroller */
-  margin: 0 -12px;
-  padding: 8px 12px 30px;
-  scroll-snap-type: x mandatory;
-  scroll-padding-left: 12px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--glass-border) transparent;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 8px 0 12px;
+  min-width: 0;
 }
 
 .forecast-day-card {
   display: flex;
-  flex: 0 0 94px;
+  width: 100%;
+  min-width: 0;
+  flex: none;
   flex-direction: column;
   align-items: center;
   gap: 8px;
@@ -667,19 +658,13 @@ html[data-theme="dark"] #theme-toggle .icon-sun { display: block; }
   .forecast-section { padding: 26px 24px 22px; }
 }
 
-/* Keep the forecast swipeable on tablets; show all seven days on wide screens. */
-@media (min-width: 1100px) {
-  .forecast-layout {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 12px;
-    overflow: visible;
-    margin: 0;
-    padding: 6px 0 12px;
-  }
+/* Tablet: four balanced columns; wide desktop: all seven days in one row. */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .forecast-layout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
-  .forecast-day-card { flex: none; }
-  .forecast-note { display: none; }
+@media (min-width: 1100px) {
+  .forecast-layout { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 }
 
 /* ---------- Phones ---------- */
@@ -725,13 +710,15 @@ html[data-theme="dark"] #theme-toggle .icon-sun { display: block; }
   }
 
   .section-heading h2 { font-size: 20px; }
-  .forecast-layout {
-    display: flex;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
+  .forecast-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .forecast-day-card {
+    padding: 14px 8px 12px;
+    border-radius: 24px;
   }
 
-  .forecast-day-card { flex-basis: 88px; }
+  .forecast-icon-wrap { width: 46px; height: 46px; }
+  .high-temperature { font-size: 18px; }
   .footer { margin-top: 24px; }
 }
 
@@ -752,7 +739,9 @@ html[data-theme="dark"] #theme-toggle .icon-sun { display: block; }
   .stat-label { font-size: 9px; }
   .hourly-ticks { font-size: 9px; }
   .section-heading { align-items: flex-start; }
-  .forecast-note { font-size: 10px; }
+  .forecast-day-card { gap: 7px; padding-inline: 6px; }
+  .forecast-day-name { font-size: 11px; }
+  .forecast-icon-wrap { width: 42px; height: 42px; }
 }
 
 /* Prevent long labels and controls from forcing the page wider than the screen. */
