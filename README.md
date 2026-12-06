@@ -65,7 +65,3 @@ The current version uses predefined sample weather data stored in JavaScript. It
 ## 🔮 What's Next?
 
 The project can be extended with live weather API integration and additional weather details in future updates.
-
-## 👩‍💻 Developer
-
-Made with ❤️ by Sunny.
