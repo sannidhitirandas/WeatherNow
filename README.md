@@ -25,7 +25,7 @@ WeatherNow began as a static dashboard and has grown into a live weather experie
 - Fetch live current conditions and a seven-day forecast from Open-Meteo.
 - Display temperature, humidity, wind speed, precipitation probability, and daily high/low temperatures.
 - Map WMO weather codes to weather icons and descriptions.
-- Show live hourly temperatures for the current day.
+- Plot hourly temperatures across a scrollable rolling 24-hour graph.
 - Provide loading, city-not-found, and network-error feedback.
 - Refresh the selected city's weather automatically every 15 minutes while the page is open, and refresh stale data when returning to the tab.
 - Preserve the Celsius/Fahrenheit toggle.
