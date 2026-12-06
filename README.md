@@ -1,56 +1,52 @@
-
 # 🌦️ WeatherNow
 
-A responsive weather dashboard built with HTML, CSS and JavaScript.
+A responsive weather dashboard built with **HTML, CSS, and vanilla JavaScript**.
 
-WeatherNow presents weather information through a clean, modern glassmorphism interface.
+WeatherNow started as a static weather dashboard and evolved into an interactive experience with city search, temperature conversion, and a seven-day forecast.
 
 ## ✨ Features
 
-### Week 1
-- Responsive weather dashboard.
-- Dark glassmorphism interface.
-- Weather information cards.
-- Modern typography and styling.
+### Week 1: Dashboard UI
+- Responsive weather dashboard layout.
+- Glassmorphism-inspired interface.
+- Current weather and forecast cards.
+- Clean typography and visual styling.
 
-### Week 2
-- City search functionality.
-- Dynamic weather information rendering.
-- Celsius and Fahrenheit conversion.
-- Automatically generated 7-day forecast.
+### Week 2: Interactive Features
+- Search for supported cities.
+- Dynamically update the displayed weather information.
+- Switch between Celsius (°C) and Fahrenheit (°F).
+- Generate a seven-day forecast from JavaScript data.
 - Weather-based background themes.
-- Dynamic current date.
-- Responsive mobile layout.
+- Display the current date.
+- Responsive layout for mobile and desktop screens.
 
-## 🛠️ Technologies Used
+## 🛠️ Built With
 
-- HTML5
-- CSS3
-- JavaScript (Vanilla JS)
-- Google Fonts
+- **HTML5** for page structure
+- **CSS3** for styling, gradients, and responsive layouts
+- **Vanilla JavaScript** for search, temperature conversion, and dynamic weather rendering
+- **Google Fonts** for typography
 
 ## 📁 Project Structure
 
 ```text
 WeatherNow/
-│
 ├── docs/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
-│
 ├── .vscode/
-│
 └── README.md
 ```
 
-## 🚀 How to Run
+## 🚀 Run Locally
 
-1. Clone or download the repository.
-2. Open the project in Visual Studio Code.
-3. Open `docs/index.html` using Live Server.
+1. Clone or download this repository.
+2. Open the project folder in Visual Studio Code.
+3. Open `docs/index.html` with the Live Server extension.
 4. Search for a supported city.
-5. Switch between Celsius and Fahrenheit.
+5. Use the temperature control to switch between °C and °F.
 
 ## 🌍 Supported Cities
 
@@ -62,11 +58,13 @@ WeatherNow/
 - Kolkata
 - Pune
 
-## 📌 Note
+## 📌 Weather Data
 
-This version uses predefined sample weather data stored in JavaScript.
+The current version uses predefined sample weather data stored in JavaScript. It does **not** fetch live weather information from an API yet. Live weather API integration can be introduced in a future development phase.
 
-It does not currently connect to a live weather API. Live weather integration can be added in a future development phase.
+## 🔮 What's Next?
+
+The project can be extended with live weather API integration and additional weather details in future updates.
 
 ## 👩‍💻 Developer
 
