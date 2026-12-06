@@ -330,17 +330,20 @@ html[data-theme="dark"] #theme-toggle .icon-sun { display: block; }
   border: 0;
   border-radius: 999px;
   color: #fff;
-  background: linear-gradient(135deg, var(--btn-a), var(--btn-b));
-  box-shadow: 0 10px 22px rgba(67, 82, 230, 0.35);
+  background: linear-gradient(120deg, #4f6fff 0%, #7657f2 52%, #a45de8 100%);
+  box-shadow: 0 10px 24px rgba(91, 78, 226, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   font-size: 13px;
   font-weight: 700;
-  transition: transform 0.2s, filter 0.2s;
+  transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
 }
 
 .search-form button:hover {
   transform: translateY(-2px);
   filter: brightness(1.08);
+  box-shadow: 0 13px 28px rgba(91, 78, 226, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
+
+.search-form button:active { transform: scale(0.97); }
 
 .search-form button span { margin-left: 4px; }
 
@@ -601,8 +604,8 @@ html[data-theme="dark"] #theme-toggle .icon-sun { display: block; }
 .forecast-day-card.is-today {
   border-color: rgba(255, 255, 255, 0.35);
   color: #fff;
-  background: linear-gradient(160deg, var(--btn-a), var(--btn-b));
-  box-shadow: 0 16px 30px rgba(67, 82, 230, 0.42);
+  background: linear-gradient(145deg, #526fff 0%, #7059f2 48%, #a05be8 100%);
+  box-shadow: 0 16px 32px rgba(86, 76, 225, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .forecast-day-name {
