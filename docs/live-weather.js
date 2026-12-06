@@ -11,6 +11,14 @@ const THEME_KEY = "weathernow-theme", SVG_NS = "http://www.w3.org/2000/svg";
 let unit = "C", weather = null, requestNumber = 0;
 let selectedCityQuery = "Hyderabad";
 let lastSuccessfulUpdate = 0;
+const HISTORY_KEY = "weathernow-recent-places";
+const MAX_RECENT_PLACES = 5;
+const suggestionsBox = $("city-suggestions");
+const recentSection = $("recent-places-section");
+const recentPlaceList = $("recent-place-list");
+let recentPlaces = loadRecentPlaces();
+let suggestionTimer = null;
+let suggestionRequestNumber = 0;
 let refreshInProgress = false;
 const WEATHER_REFRESH_INTERVAL = 15 * 60 * 1000;
 
@@ -266,39 +274,216 @@ function render() {
   dateText.textContent=new Date(d.time[0]+"T12:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short",year:"numeric"});
   document.body.dataset.weather=type[2]; renderHourly(); renderForecast();
 }
-async function fetchWeather(city) {
-  const geoURL=new URL("https://geocoding-api.open-meteo.com/v1/search");
-  geoURL.search=new URLSearchParams({name:city,count:"1",language:"en",format:"json"});
-  const geoResponse=await fetch(geoURL);
-  if(!geoResponse.ok) throw new Error("network");
-  const geo=await geoResponse.json();
-  if(!geo.results || !geo.results.length) throw new Error("not-found");
-  const place=geo.results[0], url=new URL("https://api.open-meteo.com/v1/forecast");
-  url.search=new URLSearchParams({
-    latitude:String(place.latitude),longitude:String(place.longitude),
-    current:"temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m",
-    hourly:"temperature_2m,precipitation_probability",
-    daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
-    forecast_days:"7",timezone:"auto"
+function placeLabel(place) {
+  return [place.name, place.admin1, place.country]
+    .filter((value, index, values) => value && values.indexOf(value) === index)
+    .join(", ");
+}
+
+function normalizePlace(place) {
+  return {
+    name: String(place.name || ""),
+    admin1: String(place.admin1 || ""),
+    country: String(place.country || ""),
+    latitude: Number(place.latitude),
+    longitude: Number(place.longitude)
+  };
+}
+
+function placeKey(place) {
+  return Number(place.latitude).toFixed(3) + "," + Number(place.longitude).toFixed(3);
+}
+
+function loadRecentPlaces() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    if (!Array.isArray(saved)) return [];
+    return saved
+      .filter((place) => place && Number.isFinite(Number(place.latitude)) && Number.isFinite(Number(place.longitude)) && place.name)
+      .slice(0, MAX_RECENT_PLACES)
+      .map(normalizePlace);
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveRecentPlaces() {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(recentPlaces));
+  } catch (_) {
+    message.textContent = "Recent searches couldn't be saved in this browser.";
+  }
+}
+
+function renderRecentPlaces() {
+  recentPlaceList.replaceChildren();
+  recentSection.hidden = recentPlaces.length === 0;
+  recentPlaces.forEach((place) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "recent-place-chip";
+    button.textContent = place.name;
+    button.title = placeLabel(place);
+    button.setAttribute("aria-label", "Show weather for " + placeLabel(place));
+    button.addEventListener("click", () => {
+      hideSuggestions();
+      searchCity(place);
+    });
+    recentPlaceList.appendChild(button);
   });
-  const response=await fetch(url);
-  if(!response.ok) throw new Error("network");
-  const data=await response.json();
-  if(!data.current||!data.daily||!data.hourly) throw new Error("network");
-  data.location=[place.name,place.admin1,place.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(", ");
+}
+
+function addRecentPlace(place) {
+  const normalized = normalizePlace(place);
+  recentPlaces = [
+    normalized,
+    ...recentPlaces.filter((item) => placeKey(item) !== placeKey(normalized))
+  ].slice(0, MAX_RECENT_PLACES);
+  saveRecentPlaces();
+  renderRecentPlaces();
+}
+
+function hideSuggestions() {
+  suggestionsBox.hidden = true;
+  suggestionsBox.replaceChildren();
+  input.setAttribute("aria-expanded", "false");
+}
+
+function renderSuggestions(places, query) {
+  suggestionsBox.replaceChildren();
+  if (!places.length) {
+    const empty = document.createElement("p");
+    empty.className = "suggestions-empty";
+    empty.textContent = "No matching places found.";
+    suggestionsBox.appendChild(empty);
+  } else {
+    places.forEach((rawPlace) => {
+      const place = normalizePlace(rawPlace);
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "city-suggestion";
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", "false");
+
+      const name = document.createElement("span");
+      name.className = "city-suggestion-name";
+      name.textContent = place.name;
+
+      const detail = document.createElement("span");
+      detail.className = "city-suggestion-detail";
+      detail.textContent = [place.admin1, place.country].filter(Boolean).join(", ");
+
+      option.append(name, detail);
+      option.addEventListener("click", () => {
+        hideSuggestions();
+        searchCity(place);
+      });
+      suggestionsBox.appendChild(option);
+    });
+  }
+
+  suggestionsBox.hidden = false;
+  input.setAttribute("aria-expanded", "true");
+}
+
+async function fetchCitySuggestions(query) {
+  const requestId = ++suggestionRequestNumber;
+  try {
+    const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
+    url.search = new URLSearchParams({
+      name: query,
+      count: "6",
+      language: "en",
+      format: "json"
+    });
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("suggestions");
+    const data = await response.json();
+    if (requestId !== suggestionRequestNumber || input.value.trim() !== query) return;
+    renderSuggestions(data.results || [], query);
+  } catch (_) {
+    if (requestId !== suggestionRequestNumber) return;
+    suggestionsBox.replaceChildren();
+    const note = document.createElement("p");
+    note.className = "suggestions-empty";
+    note.textContent = "Suggestions unavailable. You can still press Search.";
+    suggestionsBox.appendChild(note);
+    suggestionsBox.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  }
+}
+
+function scheduleCitySuggestions() {
+  window.clearTimeout(suggestionTimer);
+  const query = input.value.trim();
+  suggestionRequestNumber += 1;
+  if (query.length < 2) {
+    hideSuggestions();
+    return;
+  }
+  suggestionTimer = window.setTimeout(() => fetchCitySuggestions(query), 280);
+}
+
+async function fetchWeather(cityOrPlace) {
+  let place;
+  if (typeof cityOrPlace === "string") {
+    const geoURL = new URL("https://geocoding-api.open-meteo.com/v1/search");
+    geoURL.search = new URLSearchParams({ name: cityOrPlace, count: "1", language: "en", format: "json" });
+    const geoResponse = await fetch(geoURL);
+    if (!geoResponse.ok) throw new Error("network");
+    const geo = await geoResponse.json();
+    if (!geo.results || !geo.results.length) throw new Error("not-found");
+    place = normalizePlace(geo.results[0]);
+  } else {
+    place = normalizePlace(cityOrPlace);
+    if (!Number.isFinite(place.latitude) || !Number.isFinite(place.longitude) || !place.name) {
+      throw new Error("not-found");
+    }
+  }
+
+  const url = new URL("https://api.open-meteo.com/v1/forecast");
+  url.search = new URLSearchParams({
+    latitude: String(place.latitude),
+    longitude: String(place.longitude),
+    current: "temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m",
+    hourly: "temperature_2m,precipitation_probability",
+    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+    forecast_days: "7",
+    timezone: "auto"
+  });
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("network");
+  const data = await response.json();
+  if (!data.current || !data.daily || !data.hourly) throw new Error("network");
+  data.place = place;
+  data.location = placeLabel(place);
   return data;
 }
-async function searchCity(city) {
-  const id=++requestNumber; loading(true);
+
+async function searchCity(cityOrPlace, options = {}) {
+  const id = ++requestNumber;
+  loading(true);
   try {
-    const data=await fetchWeather(city);
-    if(id!==requestNumber)return;
-    weather=data;selectedCityQuery=city;lastSuccessfulUpdate=Date.now();render();message.textContent="Live weather updated for "+data.location+".";input.value="";
-  } catch(error) {
-    if(id!==requestNumber)return;
-    message.textContent=error.message==="not-found"?"City not found. Check the spelling and try another city.":"We couldn't load the weather. Please check your connection and try again.";
-  } finally {if(id===requestNumber)loading(false);}
+    const data = await fetchWeather(cityOrPlace);
+    if (id !== requestNumber) return;
+    weather = data;
+    selectedCityQuery = data.place;
+    lastSuccessfulUpdate = Date.now();
+    render();
+    if (options.addToHistory !== false) addRecentPlace(data.place);
+    message.textContent = "Live weather updated for " + data.location + ".";
+    input.value = "";
+    hideSuggestions();
+  } catch (error) {
+    if (id !== requestNumber) return;
+    message.textContent = error.message === "not-found"
+      ? "City not found. Check the spelling and try another city."
+      : "We couldn't load the weather. Please check your connection and try again.";
+  } finally {
+    if (id === requestNumber) loading(false);
+  }
 }
+
 async function refreshCurrentWeather() {
   if (refreshInProgress || !selectedCityQuery) return;
   refreshInProgress = true;
@@ -335,7 +520,36 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-form.addEventListener("submit",(event)=>{event.preventDefault();const city=input.value.trim();if(!city){message.textContent="Please enter a city name.";input.focus();return;}searchCity(city);});
+input.addEventListener("input", scheduleCitySuggestions);
+input.addEventListener("focus", () => {
+  if (input.value.trim().length >= 2) scheduleCitySuggestions();
+});
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") hideSuggestions();
+  if (event.key === "ArrowDown") {
+    const firstOption = suggestionsBox.querySelector(".city-suggestion");
+    if (firstOption && !suggestionsBox.hidden) {
+      event.preventDefault();
+      firstOption.focus();
+    }
+  }
+});
+input.addEventListener("blur", () => {
+  window.setTimeout(hideSuggestions, 160);
+});
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  window.clearTimeout(suggestionTimer);
+  suggestionRequestNumber += 1;
+  const city = input.value.trim();
+  if (!city) {
+    message.textContent = "Please enter a city name.";
+    input.focus();
+    return;
+  }
+  hideSuggestions();
+  searchCity(city);
+});
 unitButton.addEventListener("click",()=>{unit=unit==="C"?"F":"C";unitButton.textContent="°"+unit;unitButton.setAttribute("aria-pressed",String(unit==="F"));render();});
 themeButton.addEventListener("click",()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark",true));
-(function init(){let theme="light";try{const saved=localStorage.getItem(THEME_KEY);if(saved==="light"||saved==="dark")theme=saved;else if(window.matchMedia?.("(prefers-color-scheme: dark)").matches)theme="dark";}catch(_){}applyTheme(theme,false);unitButton.textContent="°C";unitButton.setAttribute("aria-pressed","false");message.textContent="Search any city to see its live weather.";searchCity("Hyderabad");})();
+(function init(){let theme="light";try{const saved=localStorage.getItem(THEME_KEY);if(saved==="light"||saved==="dark")theme=saved;else if(window.matchMedia?.("(prefers-color-scheme: dark)").matches)theme="dark";}catch(_){}applyTheme(theme,false);unitButton.textContent="°C";unitButton.setAttribute("aria-pressed","false");message.textContent="Search any city to see its live weather.";renderRecentPlaces();searchCity("Hyderabad",{addToHistory:false});})();
