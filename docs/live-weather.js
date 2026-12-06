@@ -9,6 +9,10 @@ const unitButton = $("unit-toggle"), themeButton = $("theme-toggle");
 const dateText = $("weather-date"), searchButton = form.querySelector('button[type="submit"]');
 const THEME_KEY = "weathernow-theme", SVG_NS = "http://www.w3.org/2000/svg";
 let unit = "C", weather = null, requestNumber = 0;
+let selectedCityQuery = "Hyderabad";
+let lastSuccessfulUpdate = 0;
+let refreshInProgress = false;
+const WEATHER_REFRESH_INTERVAL = 15 * 60 * 1000;
 
 const codes = {
   0:["Sunny","Clear skies and sunshine.","sunny"],1:["Mainly Clear","Mostly clear skies.","sunny"],
@@ -289,12 +293,48 @@ async function searchCity(city) {
   try {
     const data=await fetchWeather(city);
     if(id!==requestNumber)return;
-    weather=data;render();message.textContent="Live weather updated for "+data.location+".";input.value="";
+    weather=data;selectedCityQuery=city;lastSuccessfulUpdate=Date.now();render();message.textContent="Live weather updated for "+data.location+".";input.value="";
   } catch(error) {
     if(id!==requestNumber)return;
     message.textContent=error.message==="not-found"?"City not found. Check the spelling and try another city.":"We couldn't load the weather. Please check your connection and try again.";
   } finally {if(id===requestNumber)loading(false);}
 }
+async function refreshCurrentWeather() {
+  if (refreshInProgress || !selectedCityQuery) return;
+  refreshInProgress = true;
+  const city = selectedCityQuery;
+  const id = ++requestNumber;
+
+  try {
+    const data = await fetchWeather(city);
+    if (id !== requestNumber || city !== selectedCityQuery) return;
+    weather = data;
+    lastSuccessfulUpdate = Date.now();
+    render();
+    message.textContent = "Weather estimate refreshed for " + data.location + ".";
+  } catch (_) {
+    if (id === requestNumber) {
+      message.textContent = "Couldn't refresh the weather. Showing the last available estimate.";
+    }
+  } finally {
+    refreshInProgress = false;
+  }
+}
+
+window.setInterval(() => {
+  if (document.visibilityState === "visible") refreshCurrentWeather();
+}, WEATHER_REFRESH_INTERVAL);
+
+document.addEventListener("visibilitychange", () => {
+  if (
+    document.visibilityState === "visible" &&
+    lastSuccessfulUpdate &&
+    Date.now() - lastSuccessfulUpdate >= WEATHER_REFRESH_INTERVAL
+  ) {
+    refreshCurrentWeather();
+  }
+});
+
 form.addEventListener("submit",(event)=>{event.preventDefault();const city=input.value.trim();if(!city){message.textContent="Please enter a city name.";input.focus();return;}searchCity(city);});
 unitButton.addEventListener("click",()=>{unit=unit==="C"?"F":"C";unitButton.textContent="°"+unit;unitButton.setAttribute("aria-pressed",String(unit==="F"));render();});
 themeButton.addEventListener("click",()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark",true));
