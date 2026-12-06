@@ -216,9 +216,9 @@ html[data-theme="dark"] #theme-toggle .icon-sun { display: block; }
 
 /* ---------- Layout ---------- */
 .app-container {
-  width: min(860px, calc(100% - 40px));
+  width: min(1200px, calc(100% - 64px));
   margin: 0 auto;
-  padding: 26px 0 24px;
+  padding: 32px 0 40px;
 }
 
 /* Header */
