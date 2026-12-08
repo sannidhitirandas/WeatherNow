@@ -125,8 +125,8 @@ function renderHourly() {
     $("hourly-readout").textContent = "Hourly details unavailable"; return;
   }
 
-  const pointSpacing = 68, width = Math.max(360, (values.length - 1) * pointSpacing + 24);
-  const height = 126, padX = 12, padTop = 34, padBottom = 14;
+  const pointSpacing = 68, width = values.length * pointSpacing;
+  const height = 126, padX = pointSpacing / 2, padTop = 34, padBottom = 14;
   const min = Math.min(...values), max = Math.max(...values), valueRange = Math.max(max - min, 1);
   const usableWidth = width - padX * 2, usableHeight = height - padTop - padBottom;
   const chartPoints = values.map((value, index) => ({
