@@ -1827,22 +1827,26 @@ html.has-open-dialog { overflow: hidden; }
   -webkit-appearance: none;
   appearance: none;
   display: inline-grid;
-  flex: 0 0 28px;
-  width: 28px;
-  height: 28px;
+  flex: 0 0 22px;
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
   padding: 0;
-  border: 0;
+  place-items: center;
+  border: 1px solid var(--glass-border);
   border-radius: 50%;
   color: var(--muted);
   background: transparent;
   box-shadow: none;
-  font-size: 21px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1;
+  cursor: pointer;
   transform: none;
 }
 .search-form .clear-search-button:hover {
   color: var(--text);
+  border-color: var(--text);
   background: var(--glass-strong);
   box-shadow: none;
   filter: none;
