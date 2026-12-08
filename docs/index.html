@@ -231,7 +231,18 @@
         <button type="button" id="retry-button" class="action-chip" hidden>Try again</button>
       </div>
       <div id="recent-places-section" class="recent-places" hidden>
-        <p class="recent-places-title">Recent searches</p>
+        <div class="recent-places-header">
+          <p class="recent-places-title">Recent searches</p>
+          <button
+            type="button"
+            id="clear-recent-button"
+            class="clear-recent-button"
+            aria-label="Clear recent searches"
+            title="Clear recent searches"
+          >
+            <svg class="ui-icon" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
         <div id="recent-place-list" class="recent-place-list" aria-label="Recently searched places"></div>
       </div>
     </section>

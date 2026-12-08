@@ -458,16 +458,61 @@ html:not([data-theme="dark"]) .logo-icon {
 }
 
 .recent-places {
-  margin: 5px 0 0 8px;
+  margin: 12px 0 0 8px;
+}
+
+.recent-places-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .recent-places-title {
-  margin-bottom: 8px;
   color: var(--on-bg-muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.clear-recent-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-grid;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  color: var(--on-bg-muted);
+  background: var(--glass);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.clear-recent-button:hover {
+  color: var(--on-bg);
+  border-color: var(--btn-a);
+  background: var(--glass-strong);
+  transform: scale(1.08);
+}
+
+.clear-recent-button:active {
+  transform: scale(0.94);
+}
+
+.clear-recent-button:focus-visible {
+  outline: 2px solid var(--btn-a);
+  outline-offset: 2px;
+}
+
+.clear-recent-button .ui-icon {
+  stroke-width: 2.2;
 }
 
 .recent-place-list {

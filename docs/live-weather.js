@@ -19,6 +19,7 @@ const MAX_RECENT_PLACES = 5;
 const suggestionsBox = $("city-suggestions");
 const recentSection = $("recent-places-section");
 const recentPlaceList = $("recent-place-list");
+const clearRecentButton = $("clear-recent-button");
 let recentPlaces = loadRecentPlaces();
 let suggestionTimer = null;
 let suggestionRequestNumber = 0;
@@ -440,6 +441,19 @@ function addRecentPlace(place) {
   ].slice(0, MAX_RECENT_PLACES);
   saveRecentPlaces();
   renderRecentPlaces();
+}
+
+function clearRecentPlaces() {
+  recentPlaces = [];
+  try {
+    localStorage.removeItem(HISTORY_KEY);
+  } catch (_) {}
+  renderRecentPlaces();
+  setMessage("Recent searches cleared.");
+}
+
+if (clearRecentButton) {
+  clearRecentButton.addEventListener("click", clearRecentPlaces);
 }
 
 function hideSuggestions() {
