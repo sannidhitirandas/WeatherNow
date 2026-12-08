@@ -1434,13 +1434,14 @@ html[data-theme="dark"] .insight-card { box-shadow: inset 0 1px 0 rgba(255,255,2
 }
 
 
-/* Readable hour-by-hour forecast values beneath the temperature graph. */
+/* Minimal hourly readings: just times and temperature values, no cards. */
 .hourly-readings {
   display: flex;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 18px;
   width: 100%;
-  margin-top: 14px;
-  padding: 2px 1px 9px;
+  margin-top: 12px;
+  padding: 4px 2px 8px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
@@ -1449,28 +1450,24 @@ html[data-theme="dark"] .insight-card { box-shadow: inset 0 1px 0 rgba(255,255,2
 }
 .hourly-reading {
   display: flex;
-  flex: 0 0 76px;
-  min-height: 112px;
+  flex: 0 0 42px;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 11px 7px;
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  background: var(--glass-strong);
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-.hourly-reading-time,
-.hourly-reading-rain {
+.hourly-reading-time {
   color: var(--muted);
   font-size: 10px;
   white-space: nowrap;
 }
-.hourly-reading-icon { font-size: 20px; line-height: 1.2; }
-.hourly-reading-temp { color: var(--hero); font-size: 18px; }
-.hourly-reading-rain { font-size: 9px; }
-@media (max-width: 600px) {
-  .hourly-reading { flex-basis: 68px; min-height: 104px; }
+.hourly-reading-temp {
+  color: var(--hero);
+  font-size: 15px;
+  font-weight: 700;
 }
