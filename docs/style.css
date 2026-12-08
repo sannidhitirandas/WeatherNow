@@ -1360,3 +1360,20 @@ html[data-theme="dark"] .insight-card { box-shadow: inset 0 1px 0 rgba(255,255,2
   .insight-card > summary { min-height: 120px; }
   .insight-card > summary .insight-icon { width: 46px; height: 46px; flex-basis: 46px; }
 }
+
+
+/* Always-visible headline readings in collapsed weather detail tiles */
+.insight-card > summary { flex-direction: row; justify-content: flex-start; align-items: center; text-align: left; min-height: 148px; gap: 14px; }
+.insight-card > summary .insight-summary-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: flex-start; gap: 5px; }
+.insight-card > summary .insight-primary-value { color: var(--hero); font-family: var(--font-display); font-size: clamp(23px, 2vw, 32px); line-height: 1.05; letter-spacing: -0.8px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.insight-card > summary p { display: block; }
+.insight-card > summary::after { flex: 0 0 auto; margin-left: auto; }
+.insight-card[open] > summary { flex-direction: row; }
+.insight-card[open] > summary .insight-summary-copy { align-items: flex-start; }
+.insight-card[open] > summary .insight-primary-value { font-size: 18px; }
+@media (max-width: 759px) {
+  .insight-card > summary { min-height: 132px; padding: 16px 12px; gap: 10px; }
+  .insight-card > summary .insight-icon { width: 42px; height: 42px; flex-basis: 42px; font-size: 22px; }
+  .insight-card > summary .insight-primary-value { font-size: clamp(19px, 5vw, 26px); }
+  .insight-card > summary h3 { font-size: 12px; }
+}
