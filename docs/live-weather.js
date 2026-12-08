@@ -252,7 +252,8 @@ function renderInsights() {
       ["Hazardous","Health warning: avoid prolonged outdoor exertion.","#8c4058"];
     put("aqi-value", String(aqi)); put("aqi-summary-value", String(aqi));
     put("aqi-label", "US AQI");
-    put("aqi-description", levels[0] + " · " + levels[1]);
+    put("aqi-description", levels[0]);
+    put("aqi-advice", levels[1]);
     $("aqi-meter-fill").style.width = Math.min(100, aqi / 300 * 100) + "%";
     $("aqi-meter-fill").style.background = levels[2];
     put("pm25-value", numeric(air.pm2_5,1) + " µg/m³");
@@ -261,7 +262,8 @@ function renderInsights() {
     put("no2-value", numeric(air.nitrogen_dioxide,1) + " µg/m³");
   } else {
     put("aqi-value","—"); put("aqi-summary-value","—"); put("aqi-label","Unavailable");
-    put("aqi-description","Air-quality data is currently unavailable.");
+    put("aqi-description","Unavailable right now");
+    put("aqi-advice","Air-quality data couldn't be loaded for this place.");
     put("pm25-value","—"); put("pm10-value","—"); put("ozone-value","—"); put("no2-value","—");
   }
 

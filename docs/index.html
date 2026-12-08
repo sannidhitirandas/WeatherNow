@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=night-retry-location-1">
-  <script src="live-weather.js?v=night-retry-location-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=details-cards-1">
+  <script src="live-weather.js?v=details-cards-1" defer></script>
 </head>
 
 <body data-weather="sunny">
@@ -155,6 +155,13 @@
       <circle cx="12" cy="12" r="3.2"/>
       <circle cx="12" cy="12" r="7.4"/>
       <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>
+    </symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24">
+      <path d="M3 19h18M7.5 19a4.5 4.5 0 0 1 9 0M12 7v3M5.2 12.2l1.6 1.6M18.8 12.2l-1.6 1.6"/>
+    </symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24">
+      <path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>
+      <path d="M12 9.5v6.5"/>
     </symbol>
     <symbol id="i-moon" viewBox="0 0 24 24">
       <path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/>
@@ -313,12 +320,13 @@
       <div class="insights-grid">
         <details class="insight-card glass air-quality-card" aria-labelledby="air-quality-heading">
           <summary class="insight-card-heading">
-            <span class="insight-icon" aria-hidden="true">◉</span>
+            <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-wind"/></svg></span>
             <div class="insight-summary-copy"><h3 id="air-quality-heading">Air quality</h3><strong class="insight-primary-value" id="aqi-summary-value">—</strong><p id="aqi-description">Checking air quality…</p></div>
           </summary>
           <div class="insight-content">
 <div class="aqi-main"><strong id="aqi-value">—</strong><span id="aqi-label">US AQI</span></div>
           <div class="aqi-meter" aria-hidden="true"><span id="aqi-meter-fill"></span></div>
+          <p id="aqi-advice" class="insight-advice"></p>
           <div class="pollutant-grid">
             <div><span>PM2.5</span><strong id="pm25-value">—</strong></div>
             <div><span>PM10</span><strong id="pm10-value">—</strong></div>
@@ -331,7 +339,7 @@
 
         <details class="insight-card glass uv-card" aria-labelledby="uv-heading">
           <summary class="insight-card-heading">
-            <span class="insight-icon" aria-hidden="true">☼</span>
+            <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-sun"/></svg></span>
             <div class="insight-summary-copy"><h3 id="uv-heading">UV index</h3><strong class="insight-primary-value" id="uv-summary-value">—</strong><p id="uv-summary-label">Daily peak</p></div>
           </summary>
           <div class="insight-content">
@@ -344,7 +352,7 @@
 
         <details class="insight-card glass sun-card" aria-labelledby="sun-heading">
           <summary class="insight-card-heading">
-            <span class="insight-icon" aria-hidden="true">◒</span>
+            <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-sunrise"/></svg></span>
             <div class="insight-summary-copy"><h3 id="sun-heading">Sunrise & sunset</h3><strong class="insight-primary-value" id="sun-summary-value">—</strong><p>Daylight today</p></div>
           </summary>
           <div class="insight-content">
@@ -359,7 +367,7 @@
 
         <details class="insight-card glass conditions-card" aria-labelledby="conditions-heading">
           <summary class="insight-card-heading">
-            <span class="insight-icon" aria-hidden="true">⌁</span>
+            <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-thermo"/></svg></span>
             <div class="insight-summary-copy"><h3 id="conditions-heading">Feels like & conditions</h3><strong class="insight-primary-value" id="feels-summary-value">—</strong><p>Feels like right now</p></div>
           </summary>
           <div class="insight-content">

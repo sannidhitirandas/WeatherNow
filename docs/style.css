@@ -1545,3 +1545,127 @@ html[data-theme="dark"] body[data-weather="night"] { --bg-1: #080B24; --bg-2: #1
 .action-chip:hover:not(:disabled) { transform: translateY(-1px); background: var(--glass-strong); }
 .action-chip:disabled { opacity: 0.55; cursor: not-allowed; }
 .action-chip .ui-icon { font-size: 15px; }
+
+
+/* =========================================
+   WEATHER DETAILS: clean final layout
+   Phone: one tidy full-width row per card
+   Tablet / desktop: two columns
+   (Everything is scoped to .insights-section so it
+   overrides the older layered rules above.)
+   ========================================= */
+.insights-section .insights-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  gap: 12px;
+  align-items: start;
+}
+@media (min-width: 760px) {
+  .insights-section .insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.insights-section .insights-grid > .insight-card,
+.insights-section .insights-grid > .insight-card[open] {
+  display: block;
+  height: auto;
+  min-height: 0;
+  grid-column: auto;
+  border-radius: 22px;
+}
+
+/* The always-visible row */
+.insights-section .insight-card > summary,
+.insights-section .insights-grid > .insight-card:not([open]) > summary {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: 84px;
+  padding: 16px 18px;
+  text-align: left;
+}
+.insights-section .insight-card[open] > summary {
+  min-height: 0;
+  padding: 16px 18px 12px;
+}
+.insights-section .insight-card > summary .insight-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  font-size: 22px;
+}
+.insights-section .insight-card > summary .insight-summary-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.insights-section .insight-card > summary h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.insights-section .insight-card > summary .insight-primary-value {
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+.insights-section .insight-card > summary p {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.insights-section .sun-card > summary .insight-primary-value { font-size: 20px; }
+
+/* Round +/- button on the right */
+.insights-section .insight-card > summary::after {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--glass-strong);
+  font-size: 16px;
+}
+
+/* The expanded part */
+.insights-section .insight-content {
+  margin: 0 18px;
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--glass-border);
+}
+/* These repeat what the row above already shows, so hide them when expanded */
+.insights-section .insight-content .aqi-main,
+.insights-section .insight-content .uv-main,
+.insights-section .insight-content .feels-like { display: none; }
+.insights-section .aqi-meter,
+.insights-section .uv-meter { margin: 0 0 14px; }
+.insights-section .insight-advice { min-height: 0; margin: 0; }
+.insights-section .pollutant-grid > div,
+.insights-section .condition-metrics > div {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--glass-strong);
+}
+.insights-section .pollutant-grid,
+.insights-section .condition-metrics { gap: 10px; }
+.insights-section .insight-footnote { margin-top: 14px; }
