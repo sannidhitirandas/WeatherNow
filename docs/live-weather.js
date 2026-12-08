@@ -4,6 +4,7 @@ const form = $("city-search-form"), input = $("city"), message = $("search-messa
 const cityName = $("city-name"), temp = $("temperature"), range = $("temperature-range");
 const iconBox = $("weather-icon"), conditionText = $("weather-condition"), descriptionText = $("weather-description");
 const rainText = $("precipitation"), humidityText = $("humidity"), windText = $("wind-speed");
+const insightIds = ["aqi-value","aqi-label","aqi-description","aqi-meter-fill","pm25-value","pm10-value","ozone-value","no2-value","uv-value","uv-label","uv-description","uv-meter-fill","uv-advice","sunrise-time","sunset-time","sun-progress","sun-position","daylight-duration","feels-like-value","dew-point-value","pressure-value","gust-value","wind-direction-value"];
 const hourlyChart = $("hourly-chart"), forecastGrid = $("forecast-grid");
 const hourlyScroll = $("hourly-scroll"), hourlyTicks = $("hourly-ticks");
 const unitButton = $("unit-toggle"), themeButton = $("theme-toggle");
@@ -288,6 +289,77 @@ function renderHourly() {
   hourlyScroll.scrollLeft = 0;
   selectHour(0);
 }
+function renderInsights() {
+  if (!weather) return;
+  const current = weather.current;
+  const daily = weather.daily;
+  const air = weather.airQuality && weather.airQuality.current;
+  const put = (id, value) => { const node = $(id); if (node) node.textContent = value; };
+  const numeric = (value, digits = 0) => Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "—";
+
+  if (air && Number.isFinite(Number(air.us_aqi))) {
+    const aqi = Math.round(air.us_aqi);
+    const levels = aqi <= 50 ? ["Good","Air quality is satisfactory.","#35a875"] :
+      aqi <= 100 ? ["Moderate","Acceptable; unusually sensitive people may be affected.","#d5a329"] :
+      aqi <= 150 ? ["Unhealthy for sensitive groups","Sensitive groups may experience effects.","#df8740"] :
+      aqi <= 200 ? ["Unhealthy","Some people may experience health effects.","#d95d65"] :
+      aqi <= 300 ? ["Very unhealthy","Health alert: reduce prolonged outdoor exertion.","#9a69bd"] :
+      ["Hazardous","Health warning: avoid prolonged outdoor exertion.","#8c4058"];
+    put("aqi-value", String(aqi));
+    put("aqi-label", "US AQI");
+    put("aqi-description", levels[1]);
+    $("aqi-meter-fill").style.width = Math.min(100, aqi / 300 * 100) + "%";
+    $("aqi-meter-fill").style.background = levels[2];
+    put("pm25-value", numeric(air.pm2_5,1) + " µg/m³");
+    put("pm10-value", numeric(air.pm10,1) + " µg/m³");
+    put("ozone-value", numeric(air.ozone,1) + " µg/m³");
+    put("no2-value", numeric(air.nitrogen_dioxide,1) + " µg/m³");
+  } else {
+    put("aqi-value","—"); put("aqi-label","Unavailable");
+    put("aqi-description","Air-quality data is currently unavailable.");
+    put("pm25-value","—"); put("pm10-value","—"); put("ozone-value","—"); put("no2-value","—");
+  }
+
+  const uv = Number(daily.uv_index_max && daily.uv_index_max[0]);
+  if (Number.isFinite(uv)) {
+    const uvLabel = uv < 3 ? "Low" : uv < 6 ? "Moderate" : uv < 8 ? "High" : uv < 11 ? "Very high" : "Extreme";
+    put("uv-value", numeric(uv,1)); put("uv-label",uvLabel);
+    put("uv-description","Today's maximum UV level");
+    $("uv-meter-fill").style.width = Math.min(100, uv / 11 * 100) + "%";
+    put("uv-advice", uv < 3 ? "Enjoy the outdoors; protection is generally not needed." :
+      uv < 6 ? "Consider shade, sunglasses and sunscreen around midday." :
+      uv < 8 ? "Seek shade during peak hours and use SPF 30+ sunscreen." :
+      "Limit midday sun exposure. Use shade, protective clothing and SPF 30+.");
+  } else {
+    put("uv-value","—"); put("uv-label","Unavailable"); put("uv-advice","UV forecast is unavailable right now.");
+  }
+
+  const sunrise = daily.sunrise && daily.sunrise[0];
+  const sunset = daily.sunset && daily.sunset[0];
+  const timeLabel = (value) => value ? new Date(value).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",timeZone: weather.timezone}) : "—";
+  put("sunrise-time",timeLabel(sunrise)); put("sunset-time",timeLabel(sunset));
+  if (sunrise && sunset) {
+    const start = new Date(sunrise).getTime(), end = new Date(sunset).getTime();
+    const now = new Date(current.time).getTime();
+    const duration = Math.max(0,end-start);
+    const progress = duration ? Math.max(0,Math.min(100,(now-start)/duration*100)) : 0;
+    $("sun-progress").style.width = progress + "%";
+    $("sun-position").style.left = progress + "%";
+    const minutes = Math.round(duration/60000);
+    put("daylight-duration", "Daylight · " + Math.floor(minutes/60) + "h " + (minutes%60) + "m");
+  } else {
+    put("daylight-duration","Daylight timing unavailable");
+  }
+
+  put("feels-like-value", Number.isFinite(Number(current.apparent_temperature)) ? formatTemp(current.apparent_temperature) : "—");
+  put("dew-point-value", Number.isFinite(Number(current.dew_point_2m)) ? formatTemp(current.dew_point_2m) : "—");
+  put("pressure-value", Number.isFinite(Number(current.pressure_msl)) ? Math.round(current.pressure_msl) + " hPa" : "—");
+  put("gust-value", Number.isFinite(Number(current.wind_gusts_10m)) ? Math.round(current.wind_gusts_10m) + " km/h" : "—");
+  const direction = Number(current.wind_direction_10m);
+  const compass = ["N","NE","E","SE","S","SW","W","NW"];
+  put("wind-direction-value", Number.isFinite(direction) ? compass[Math.round(direction/45)%8] + " · " + Math.round(direction) + "°" : "—");
+}
+
 function render() {
   if (!weather) return;
   const c=weather.current,d=weather.daily,type=weatherType(c.weather_code);
@@ -298,7 +370,7 @@ function render() {
   rainText.textContent=Math.round((hi>=0?weather.hourly.precipitation_probability[hi]:d.precipitation_probability_max[0])||0)+"%";
   humidityText.textContent=Math.round(c.relative_humidity_2m)+"%"; windText.textContent=Math.round(c.wind_speed_10m)+" km/h";
   dateText.textContent=new Date(d.time[0]+"T12:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short",year:"numeric"});
-  document.body.dataset.weather=type[2]; renderHourly(); renderForecast();
+  document.body.dataset.weather=type[2]; renderHourly(); renderForecast(); renderInsights();
 }
 function placeLabel(place) {
   return [place.name, place.admin1, place.country]
@@ -475,9 +547,9 @@ async function fetchWeather(cityOrPlace) {
   url.search = new URLSearchParams({
     latitude: String(place.latitude),
     longitude: String(place.longitude),
-    current: "temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m",
-    hourly: "temperature_2m,precipitation_probability",
-    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+    current: "temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,apparent_temperature,dew_point_2m,pressure_msl,wind_direction_10m,wind_gusts_10m",
+    hourly: "temperature_2m,precipitation_probability,uv_index",
+    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max",
     forecast_days: "7",
     timezone: "auto"
   });
@@ -485,6 +557,20 @@ async function fetchWeather(cityOrPlace) {
   if (!response.ok) throw new Error("network");
   const data = await response.json();
   if (!data.current || !data.daily || !data.hourly) throw new Error("network");
+  data.timezone = data.timezone || "UTC";
+  const airURL = new URL("https://air-quality-api.open-meteo.com/v1/air-quality");
+  airURL.search = new URLSearchParams({
+    latitude: String(place.latitude),
+    longitude: String(place.longitude),
+    current: "us_aqi,european_aqi,pm2_5,pm10,ozone,nitrogen_dioxide",
+    timezone: "auto"
+  });
+  try {
+    const airResponse = await fetch(airURL);
+    data.airQuality = airResponse.ok ? await airResponse.json() : null;
+  } catch (_) {
+    data.airQuality = null;
+  }
   data.place = place;
   data.location = placeLabel(place);
   return data;
