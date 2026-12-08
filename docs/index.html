@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=details-polish-1">
-  <script src="live-weather.js?v=details-polish-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=details-modal-1">
+  <script src="live-weather.js?v=details-modal-1" defer></script>
 </head>
 
 <body data-weather="sunny">
@@ -162,6 +162,9 @@
     <symbol id="i-thermo" viewBox="0 0 24 24">
       <path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>
       <path d="M12 9.5v6.5"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18"/>
     </symbol>
     <symbol id="i-moon" viewBox="0 0 24 24">
       <path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/>
@@ -316,70 +319,115 @@
 
 
     <section class="insights-section" aria-label="Weather and environment details">
-      <div class="section-heading insights-heading"><h2>Weather details</h2><span>More than the forecast</span></div>
+      <div class="section-heading insights-heading"><h2>Weather details</h2><span>Tap a card for more</span></div>
       <div class="insights-grid">
-        <details class="insight-card glass air-quality-card" aria-labelledby="air-quality-heading">
-          <summary class="insight-card-heading">
+        <article class="insight-card glass air-quality-card">
+          <button type="button" class="insight-tile" aria-haspopup="dialog" aria-label="Air quality details">
             <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-wind"/></svg></span>
-            <div class="insight-summary-copy"><h3 id="air-quality-heading">Air quality</h3><strong class="insight-primary-value" id="aqi-summary-value">—</strong><p id="aqi-description">Checking air quality…</p><span class="mini-meter" aria-hidden="true"><i id="aqi-mini-fill"></i></span></div>
-          </summary>
-          <div class="insight-content">
-<div class="aqi-main"><strong id="aqi-value">—</strong><span id="aqi-label">US AQI</span></div>
-          <div class="aqi-meter" aria-hidden="true"><span id="aqi-meter-fill"></span></div>
-          <p id="aqi-advice" class="insight-advice"></p>
-          <div class="pollutant-grid">
-            <div><span>PM2.5</span><strong id="pm25-value">—</strong></div>
-            <div><span>PM10</span><strong id="pm10-value">—</strong></div>
-            <div><span>Ozone</span><strong id="ozone-value">—</strong></div>
-            <div><span>NO₂</span><strong id="no2-value">—</strong></div>
-          </div>
-          <p class="insight-footnote">Model-based estimate · US AQI scale</p>
-          </div>
-        </details>
-
-        <details class="insight-card glass uv-card" aria-labelledby="uv-heading">
-          <summary class="insight-card-heading">
+            <span class="tile-title">Air quality</span>
+            <strong class="insight-primary-value" id="aqi-summary-value">—</strong>
+            <span class="tile-sub" id="aqi-description">Checking air quality…</span>
+        <span class="mini-meter" aria-hidden="true"><i id="aqi-mini-fill"></i></span>
+          </button>
+          <dialog class="insight-dialog" aria-labelledby="air-quality-heading">
+            <div class="insight-sheet">
+              <header class="sheet-header">
+                <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-wind"/></svg></span>
+                <h3 id="air-quality-heading">Air quality</h3>
+                <button type="button" class="sheet-close" aria-label="Close air quality details"><svg class="ui-icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+              </header>
+              <div class="sheet-body">
+                <div class="aqi-main"><strong id="aqi-value">—</strong><span id="aqi-label">US AQI</span></div>
+                <p class="sheet-level" id="aqi-level"></p>
+                <div class="aqi-meter" aria-hidden="true"><span id="aqi-meter-fill"></span></div>
+                <p id="aqi-advice" class="insight-advice"></p>
+                <div class="pollutant-grid">
+                  <div><span>PM2.5</span><strong id="pm25-value">—</strong></div>
+                  <div><span>PM10</span><strong id="pm10-value">—</strong></div>
+                  <div><span>Ozone</span><strong id="ozone-value">—</strong></div>
+                  <div><span>NO₂</span><strong id="no2-value">—</strong></div>
+                </div>
+                <p class="insight-footnote">Model-based estimate · US AQI scale</p>
+              </div>
+            </div>
+          </dialog>
+        </article>
+        <article class="insight-card glass uv-card">
+          <button type="button" class="insight-tile" aria-haspopup="dialog" aria-label="UV index details">
             <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-sun"/></svg></span>
-            <div class="insight-summary-copy"><h3 id="uv-heading">UV index</h3><strong class="insight-primary-value" id="uv-summary-value">—</strong><p id="uv-summary-label">Daily peak</p><span class="mini-meter" aria-hidden="true"><i id="uv-mini-fill"></i></span></div>
-          </summary>
-          <div class="insight-content">
-<div class="uv-main"><strong id="uv-value">—</strong><span id="uv-label">—</span></div>
-          <div class="uv-meter" aria-hidden="true"><span id="uv-meter-fill"></span></div>
-          <p id="uv-advice" class="insight-advice">UV guidance will appear here.</p>
-          <p class="insight-footnote">Forecast peak for today</p>
-          </div>
-        </details>
-
-        <details class="insight-card glass sun-card" aria-labelledby="sun-heading">
-          <summary class="insight-card-heading">
+            <span class="tile-title">UV index</span>
+            <strong class="insight-primary-value" id="uv-summary-value">—</strong>
+            <span class="tile-sub" id="uv-summary-label">Daily peak</span>
+        <span class="mini-meter" aria-hidden="true"><i id="uv-mini-fill"></i></span>
+          </button>
+          <dialog class="insight-dialog" aria-labelledby="uv-heading">
+            <div class="insight-sheet">
+              <header class="sheet-header">
+                <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-sun"/></svg></span>
+                <h3 id="uv-heading">UV index</h3>
+                <button type="button" class="sheet-close" aria-label="Close UV index details"><svg class="ui-icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+              </header>
+              <div class="sheet-body">
+                <div class="uv-main"><strong id="uv-value">—</strong><span id="uv-label">—</span></div>
+                <div class="uv-meter" aria-hidden="true"><span id="uv-meter-fill"></span></div>
+                <p id="uv-advice" class="insight-advice">UV guidance will appear here.</p>
+                <p class="insight-footnote">Forecast peak for today</p>
+              </div>
+            </div>
+          </dialog>
+        </article>
+        <article class="insight-card glass sun-card">
+          <button type="button" class="insight-tile" aria-haspopup="dialog" aria-label="Sunrise &amp; sunset details">
             <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-sunrise"/></svg></span>
-            <div class="insight-summary-copy"><h3 id="sun-heading">Sunrise & sunset</h3><strong class="insight-primary-value" id="sun-summary-value">—</strong><p>Daylight today</p><span class="mini-meter" aria-hidden="true"><i id="sun-mini-fill"></i></span></div>
-          </summary>
-          <div class="insight-content">
-<div class="sun-times">
-            <div><span>Sunrise</span><strong id="sunrise-time">—</strong></div>
-            <div><span>Sunset</span><strong id="sunset-time">—</strong></div>
-          </div>
-          <div class="sun-track" aria-label="Daylight progress"><span id="sun-progress"></span><i id="sun-position"></i></div>
-          <p id="daylight-duration" class="insight-advice">Daylight duration —</p>
-          </div>
-        </details>
-
-        <details class="insight-card glass conditions-card" aria-labelledby="conditions-heading">
-          <summary class="insight-card-heading">
+            <span class="tile-title">Sunset</span>
+            <strong class="insight-primary-value" id="sun-summary-value">—</strong>
+            <span class="tile-sub" id="sun-summary-sub">Daylight today</span>
+        <span class="mini-meter" aria-hidden="true"><i id="sun-mini-fill"></i></span>
+          </button>
+          <dialog class="insight-dialog" aria-labelledby="sun-heading">
+            <div class="insight-sheet">
+              <header class="sheet-header">
+                <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-sunrise"/></svg></span>
+                <h3 id="sun-heading">Sunrise &amp; sunset</h3>
+                <button type="button" class="sheet-close" aria-label="Close sunrise and sunset details"><svg class="ui-icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+              </header>
+              <div class="sheet-body">
+                <div class="sun-times">
+                  <div><span>Sunrise</span><strong id="sunrise-time">—</strong></div>
+                  <div><span>Sunset</span><strong id="sunset-time">—</strong></div>
+                </div>
+                <div class="sun-track" aria-label="Daylight progress"><span id="sun-progress"></span><i id="sun-position"></i></div>
+                <p id="daylight-duration" class="insight-advice">Daylight duration —</p>
+              </div>
+            </div>
+          </dialog>
+        </article>
+        <article class="insight-card glass conditions-card">
+          <button type="button" class="insight-tile" aria-haspopup="dialog" aria-label="Feels like &amp; conditions details">
             <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-thermo"/></svg></span>
-            <div class="insight-summary-copy"><h3 id="conditions-heading">Feels like & conditions</h3><strong class="insight-primary-value" id="feels-summary-value">—</strong><p>Feels like right now</p></div>
-          </summary>
-          <div class="insight-content">
-<div class="feels-like"><strong id="feels-like-value">—</strong><span>Feels like</span></div>
-          <div class="condition-metrics">
-            <div><span>Dew point</span><strong id="dew-point-value">—</strong></div>
-            <div><span>Pressure</span><strong id="pressure-value">—</strong></div>
-            <div><span>Wind gusts</span><strong id="gust-value">—</strong></div>
-            <div><span>Wind direction</span><strong id="wind-direction-value">—</strong></div>
-          </div>
-          </div>
-        </details>
+            <span class="tile-title">Feels like</span>
+            <strong class="insight-primary-value" id="feels-summary-value">—</strong>
+            <span class="tile-sub" id="feels-summary-sub">Dew point, pressure &amp; wind</span>
+          </button>
+          <dialog class="insight-dialog" aria-labelledby="conditions-heading">
+            <div class="insight-sheet">
+              <header class="sheet-header">
+                <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-thermo"/></svg></span>
+                <h3 id="conditions-heading">Feels like &amp; conditions</h3>
+                <button type="button" class="sheet-close" aria-label="Close conditions details"><svg class="ui-icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+              </header>
+              <div class="sheet-body">
+                <div class="feels-like"><strong id="feels-like-value">—</strong><span>Feels like</span></div>
+                <div class="condition-metrics">
+                  <div><span>Dew point</span><strong id="dew-point-value">—</strong></div>
+                  <div><span>Pressure</span><strong id="pressure-value">—</strong></div>
+                  <div><span>Wind gusts</span><strong id="gust-value">—</strong></div>
+                  <div><span>Wind direction</span><strong id="wind-direction-value">—</strong></div>
+                </div>
+              </div>
+            </div>
+          </dialog>
+        </article>
       </div>
     </section>
 

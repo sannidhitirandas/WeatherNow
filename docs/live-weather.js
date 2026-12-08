@@ -263,6 +263,7 @@ function renderInsights() {
     put("aqi-value", String(aqi)); put("aqi-summary-value", String(aqi));
     put("aqi-label", "US AQI");
     put("aqi-description", levels[0]);
+    put("aqi-level", levels[0]);
     put("aqi-advice", levels[1]);
     setStatus(".air-quality-card", "aqi-mini-fill", aqi / 300 * 100, levels[2]);
     $("aqi-meter-fill").style.width = Math.min(100, aqi / 300 * 100) + "%";
@@ -274,6 +275,7 @@ function renderInsights() {
   } else {
     put("aqi-value","—"); put("aqi-summary-value","—"); put("aqi-label","Unavailable");
     put("aqi-description","Unavailable right now");
+    put("aqi-level","Unavailable");
     put("aqi-advice","Air-quality data couldn't be loaded for this place.");
     setStatus(".air-quality-card", "aqi-mini-fill", 0, null);
     put("pm25-value","—"); put("pm10-value","—"); put("ozone-value","—"); put("no2-value","—");
@@ -304,7 +306,7 @@ function renderInsights() {
     const hour = parts[0], minute = parts[1];
     return ((hour % 12) || 12) + ":" + String(minute).padStart(2,"0") + (hour >= 12 ? " PM" : " AM");
   };
-  put("sunrise-time",timeLabel(sunrise)); put("sunset-time",timeLabel(sunset)); put("sun-summary-value", sunrise && sunset ? timeLabel(sunrise) + " – " + timeLabel(sunset) : "—");
+  put("sunrise-time",timeLabel(sunrise)); put("sunset-time",timeLabel(sunset)); put("sun-summary-value", sunset ? timeLabel(sunset) : "—"); put("sun-summary-sub", sunrise ? "Sunrise " + timeLabel(sunrise) : "Daylight today");
   if (sunrise && sunset) {
     const start = new Date(sunrise).getTime(), end = new Date(sunset).getTime();
     const now = new Date(current.time).getTime();
@@ -707,13 +709,34 @@ suggestionsBox.addEventListener("keydown", (event) => {
     else options[currentIndex - 1].focus();
   }
 });
-// Opening one weather-detail card closes the others.
+// Weather-detail cards: tapping a tile opens its details in a modal dialog; the page behind it is dimmed.
+function closeInsight(dialog) {
+  if (!dialog.open || dialog.classList.contains("is-closing")) return;
+  dialog.classList.add("is-closing");
+  window.setTimeout(() => {
+    dialog.classList.remove("is-closing");
+    dialog.close();
+  }, 180);
+}
 document.querySelectorAll(".insight-card").forEach((card) => {
-  card.addEventListener("toggle", () => {
-    if (!card.open) return;
-    document.querySelectorAll(".insight-card[open]").forEach((other) => {
-      if (other !== card) other.open = false;
-    });
+  const tile = card.querySelector(".insight-tile");
+  const dialog = card.querySelector(".insight-dialog");
+  if (!tile || !dialog) return;
+  tile.addEventListener("click", () => {
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    document.documentElement.classList.add("has-open-dialog");
+  });
+  dialog.addEventListener("click", (event) => {
+    // A click on the dimmed backdrop targets the dialog itself; the X button closes it too.
+    if (event.target === dialog || event.target.closest(".sheet-close")) closeInsight(dialog);
+  });
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault(); // Escape key: use the animated close instead
+    closeInsight(dialog);
+  });
+  dialog.addEventListener("close", () => {
+    document.documentElement.classList.remove("has-open-dialog");
   });
 });
 

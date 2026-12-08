@@ -1554,147 +1554,106 @@ html[data-theme="dark"] body[data-weather="night"] { --bg-1: #080B24; --bg-2: #1
 
 
 /* =========================================
-   WEATHER DETAILS: clean final layout
-   Phone: one tidy full-width row per card
-   Tablet / desktop: two columns
-   (Everything is scoped to .insights-section so it
-   overrides the older layered rules above.)
+   WEATHER DETAILS
+   A 2 x 2 grid of tiles. Tapping a tile opens its details
+   in a modal dialog while the page behind is dimmed and blurred.
+   (Scoped to .insights-section so it overrides the older rules above.)
    ========================================= */
 .insights-section .insights-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: none;
   gap: 12px;
-  align-items: start;
+  align-items: stretch;
 }
 @media (min-width: 760px) {
-  .insights-section .insights-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
+  .insights-section .insights-grid { gap: 16px; }
 }
-
-.insights-section .insights-grid > .insight-card,
-.insights-section .insights-grid > .insight-card[open] {
+.insights-section .insights-grid > .insight-card {
   display: block;
+  grid-column: auto;
   height: auto;
   min-height: 0;
-  grid-column: auto;
+  padding: 0;
   border-radius: 22px;
 }
+.insights-section .insight-card:focus-within { outline: none; }
 
-/* The always-visible row */
-.insights-section .insight-card > summary,
-.insights-section .insights-grid > .insight-card:not([open]) > summary {
+/* ----- The tile ----- */
+.insights-section .insight-tile {
+  position: relative;
   display: flex;
-  flex: none;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 14px;
-  min-height: 84px;
-  padding: 16px 18px;
-  text-align: left;
-}
-.insights-section .insight-card[open] > summary {
-  min-height: 0;
-  padding: 16px 18px 12px;
-}
-.insights-section .insight-card > summary .insight-icon {
-  display: grid;
-  place-items: center;
-  flex: 0 0 46px;
-  width: 46px;
-  height: 46px;
-  border-radius: 15px;
-  font-size: 22px;
-}
-.insights-section .insight-card > summary .insight-summary-copy {
-  display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  min-width: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 158px;
+  padding: 16px;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.insights-section .insight-card > summary h3 {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
+@media (min-width: 760px) {
+  .insights-section .insight-tile { min-height: 176px; padding: 20px; }
 }
-.insights-section .insight-card > summary .insight-primary-value {
-  font-size: 24px;
-  line-height: 1.1;
-  letter-spacing: -0.5px;
+.insights-section .insight-tile:focus-visible { outline: 2px solid var(--btn-a); outline-offset: -3px; }
+.insights-section .insight-tile::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  right: 18px;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid var(--muted);
+  border-right: 2px solid var(--muted);
+  opacity: 0.7;
+  transform: rotate(45deg);
 }
-.insights-section .insight-card > summary p {
-  display: block;
-  max-width: 100%;
-  margin: 0;
-  overflow: hidden;
+.insights-section .insight-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--status, var(--accent-ink));
+}
+.insights-section .insight-tile .insight-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  border-radius: 13px;
+  font-size: 20px;
+}
+.insights-section .tile-title {
   color: var(--muted);
   font-size: 12px;
-  line-height: 1.4;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1.3;
 }
-.insights-section .sun-card > summary .insight-primary-value { font-size: 20px; }
-
-/* Round +/- button on the right */
-.insights-section .insight-card > summary::after {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  margin-left: auto;
-  border-radius: 50%;
-  background: var(--glass-strong);
-  font-size: 16px;
+.insights-section .insight-primary-value {
+  color: var(--hero);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
 }
-
-/* The expanded part */
-.insights-section .insight-content {
-  margin: 0 18px;
-  padding: 16px 0 18px;
-  border-top: 1px solid var(--glass-border);
-}
-/* These repeat what the row above already shows, so hide them when expanded */
-.insights-section .insight-content .aqi-main,
-.insights-section .insight-content .uv-main,
-.insights-section .insight-content .feels-like { display: none; }
-.insights-section .aqi-meter,
-.insights-section .uv-meter { margin: 0 0 14px; }
-.insights-section .insight-advice { min-height: 0; margin: 0; }
-.insights-section .pollutant-grid > div,
-.insights-section .condition-metrics > div {
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--glass-strong);
-}
-.insights-section .pollutant-grid,
-.insights-section .condition-metrics { gap: 10px; }
-.insights-section .insight-footnote { margin-top: 14px; }
-
-
-/* =========================================
-   WEATHER DETAILS: polish
-   Wrapping subtitles, status colours, mini bars,
-   smooth open/close
-   ========================================= */
-
-/* Subtitles may wrap to two lines instead of being cut off */
-.insights-section .insight-card > summary p {
+.insights-section .tile-sub {
   display: -webkit-box;
+  margin-bottom: 10px;
+  overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
-  white-space: normal;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
 }
-
-/* Status colour (set from JavaScript as --status) */
-.insights-section .insight-card.has-status > summary .insight-icon { color: var(--status); }
-.insights-section .insight-card.has-status > summary p::before {
+.insights-section .insight-card.has-status .tile-sub::before {
   content: "";
   display: inline-block;
   width: 8px;
@@ -1705,14 +1664,11 @@ html[data-theme="dark"] body[data-weather="night"] { --bg-1: #080B24; --bg-2: #1
   vertical-align: 0.5px;
 }
 .insights-section .sun-card { --status: #e5a85b; }
-
-/* Small bar under the headline value */
 .insights-section .mini-meter {
   display: block;
   width: 100%;
-  max-width: 190px;
   height: 5px;
-  margin-top: 7px;
+  margin-top: auto;
   overflow: hidden;
   border-radius: 99px;
   background: var(--glass-strong);
@@ -1726,22 +1682,104 @@ html[data-theme="dark"] body[data-weather="night"] { --bg-1: #080B24; --bg-2: #1
   transition: width 0.4s ease;
 }
 
-/* Smooth open / close */
-@keyframes wn-reveal {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: none; }
+/* ----- The dialog ----- */
+.insight-dialog {
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(86vh, 680px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 26px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.93);
+  box-shadow: 0 30px 80px rgba(20, 12, 60, 0.45);
 }
-.insights-section .insight-card[open] .insight-content { animation: wn-reveal 0.28s ease both; }
-.insights-section .insight-card > summary::after { transition: transform 0.25s ease, background 0.2s ease; }
-.insights-section .insight-card[open] > summary::after { transform: rotate(180deg); }
+html[data-theme="dark"] .insight-dialog { background: rgba(30, 26, 64, 0.95); }
+.insight-dialog::backdrop {
+  background: rgba(18, 14, 46, 0.5);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+html.has-open-dialog { overflow: hidden; }
 
-/* Browsers that support animating <details> height (Chrome / Edge 131+) */
-@supports selector(::details-content) {
-  :root { interpolate-size: allow-keywords; }
-  .insights-section .insight-card::details-content {
-    block-size: 0;
-    overflow: hidden;
-    transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
-  }
-  .insights-section .insight-card[open]::details-content { block-size: auto; }
+@keyframes wn-sheet-in  { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes wn-sheet-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(10px) scale(0.97); } }
+@keyframes wn-fade-in   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wn-fade-out  { from { opacity: 1; } to { opacity: 0; } }
+.insight-dialog[open] { animation: wn-sheet-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.insight-dialog[open]::backdrop { animation: wn-fade-in 0.26s ease both; }
+.insight-dialog.is-closing { animation: wn-sheet-out 0.18s ease both; }
+.insight-dialog.is-closing::backdrop { animation: wn-fade-out 0.18s ease both; }
+
+.insight-sheet {
+  max-height: min(86vh, 680px);
+  padding: 20px 22px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sheet-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.insight-sheet .insight-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: var(--glass-strong);
+  font-size: 22px;
+}
+.sheet-header h3 {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+.sheet-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--glass-strong);
+  font-size: 16px;
+  cursor: pointer;
+}
+.sheet-close:hover { background: var(--glass); }
+.sheet-close:focus-visible { outline: 2px solid var(--btn-a); outline-offset: 2px; }
+
+.sheet-level {
+  margin: 8px 0 0;
+  color: var(--status, var(--muted));
+  font-size: 13px;
+  font-weight: 700;
+}
+.insight-card.has-status .aqi-main strong,
+.insight-card.has-status .uv-main strong { color: var(--status); }
+.insight-sheet .aqi-meter,
+.insight-sheet .uv-meter { margin: 14px 0; }
+.insight-sheet .insight-advice { min-height: 0; margin: 0; }
+.insight-sheet .pollutant-grid,
+.insight-sheet .condition-metrics { margin-top: 18px; gap: 10px; }
+.insight-sheet .pollutant-grid > div,
+.insight-sheet .condition-metrics > div {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--glass-strong);
+}
+.insight-sheet .feels-like { margin-bottom: 0; }
+.insight-sheet .insight-footnote { margin-top: 14px; }
+
+/* Keep the tiles and dialog calm for people who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .insight-dialog[open],
+  .insight-dialog[open]::backdrop,
+  .insight-dialog.is-closing,
+  .insight-dialog.is-closing::backdrop { animation-duration: 0.01ms; }
 }
