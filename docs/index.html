@@ -323,6 +323,7 @@
             <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-wind"/></svg></span>
             <div class="insight-summary-copy"><h3 id="air-quality-heading">Air quality</h3><strong class="insight-primary-value" id="aqi-summary-value">—</strong><p id="aqi-description">Checking air quality…</p></div>
           </summary>
+          <button type="button" class="insight-back-button" aria-label="Back to weather details">← Back</button>
           <div class="insight-content">
 <div class="aqi-main"><strong id="aqi-value">—</strong><span id="aqi-label">US AQI</span></div>
           <div class="aqi-meter" aria-hidden="true"><span id="aqi-meter-fill"></span></div>
@@ -342,6 +343,7 @@
             <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-sun"/></svg></span>
             <div class="insight-summary-copy"><h3 id="uv-heading">UV index</h3><strong class="insight-primary-value" id="uv-summary-value">—</strong><p id="uv-summary-label">Daily peak</p></div>
           </summary>
+          <button type="button" class="insight-back-button" aria-label="Back to weather details">← Back</button>
           <div class="insight-content">
 <div class="uv-main"><strong id="uv-value">—</strong><span id="uv-label">—</span></div>
           <div class="uv-meter" aria-hidden="true"><span id="uv-meter-fill"></span></div>
@@ -355,6 +357,7 @@
             <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-sunrise"/></svg></span>
             <div class="insight-summary-copy"><h3 id="sun-heading">Sunrise & sunset</h3><strong class="insight-primary-value" id="sun-summary-value">—</strong><p>Daylight today</p></div>
           </summary>
+          <button type="button" class="insight-back-button" aria-label="Back to weather details">← Back</button>
           <div class="insight-content">
 <div class="sun-times">
             <div><span>Sunrise</span><strong id="sunrise-time">—</strong></div>
@@ -370,6 +373,7 @@
             <span class="insight-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-thermo"/></svg></span>
             <div class="insight-summary-copy"><h3 id="conditions-heading">Feels like & conditions</h3><strong class="insight-primary-value" id="feels-summary-value">—</strong><p>Feels like right now</p></div>
           </summary>
+          <button type="button" class="insight-back-button" aria-label="Back to weather details">← Back</button>
           <div class="insight-content">
 <div class="feels-like"><strong id="feels-like-value">—</strong><span>Feels like</span></div>
           <div class="condition-metrics">
@@ -389,5 +393,24 @@
       <p>Live weather powered by Open-Meteo.</p>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const insightCards = Array.from(document.querySelectorAll(".insights-grid > .insight-card"));
+      insightCards.forEach((card) => {
+        card.addEventListener("toggle", () => {
+          if (!card.open) return;
+          insightCards.forEach((other) => {
+            if (other !== card) other.open = false;
+          });
+        });
+        const backButton = card.querySelector(".insight-back-button");
+        backButton.addEventListener("click", () => {
+          card.open = false;
+          card.querySelector("summary").focus();
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
