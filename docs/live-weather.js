@@ -9,6 +9,7 @@ const hourlyScroll = $("hourly-scroll"), hourlyTicks = $("hourly-ticks");
 const hourlyReadings = $("hourly-readings");
 const unitButton = $("unit-toggle"), themeButton = $("theme-toggle");
 const dateText = $("weather-date"), searchButton = form.querySelector('button[type="submit"]');
+const clearSearchButton = $("clear-search");
 const THEME_KEY = "weathernow-theme", SVG_NS = "http://www.w3.org/2000/svg";
 let unit = "C", weather = null, requestNumber = 0;
 let selectedCityQuery = "Hyderabad";
@@ -635,6 +636,7 @@ async function searchCity(cityOrPlace, options = {}) {
     setMessage("Live weather updated for " + data.location + ".");
     input.value = "";
     hideSuggestions();
+    syncClearSearchButton();
   } catch (error) {
     if (id !== requestNumber) return;
     const notFound = error.message === "not-found";
@@ -689,7 +691,23 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-input.addEventListener("input", scheduleCitySuggestions);
+function syncClearSearchButton() {
+  clearSearchButton.hidden = input.value.length === 0;
+}
+
+clearSearchButton.addEventListener("click", () => {
+  window.clearTimeout(suggestionTimer);
+  input.value = "";
+  hideSuggestions();
+  syncClearSearchButton();
+  setMessage("Search cleared. Your current weather stays on screen until you choose another city.");
+  input.focus();
+});
+
+input.addEventListener("input", () => {
+  syncClearSearchButton();
+  scheduleCitySuggestions();
+});
 input.addEventListener("focus", () => {
   if (input.value.trim().length >= 2) scheduleCitySuggestions();
 });
