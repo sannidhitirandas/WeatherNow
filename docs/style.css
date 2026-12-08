@@ -489,6 +489,11 @@ html:not([data-theme="dark"]) .logo-icon {
   line-height: 1.5;
 }
 
+.search-message.is-error {
+  color: #d95d65;
+  font-weight: 600;
+}
+
 /* ---------- Current weather card ---------- */
 .weather-card {
   display: grid;
