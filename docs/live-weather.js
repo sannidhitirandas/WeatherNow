@@ -307,7 +307,7 @@ function renderInsights() {
       ["Hazardous","Health warning: avoid prolonged outdoor exertion.","#8c4058"];
     put("aqi-value", String(aqi));
     put("aqi-label", "US AQI");
-    put("aqi-description", levels[1]);
+    put("aqi-description", levels[0] + " · " + levels[1]);
     $("aqi-meter-fill").style.width = Math.min(100, aqi / 300 * 100) + "%";
     $("aqi-meter-fill").style.background = levels[2];
     put("pm25-value", numeric(air.pm2_5,1) + " µg/m³");
@@ -336,7 +336,12 @@ function renderInsights() {
 
   const sunrise = daily.sunrise && daily.sunrise[0];
   const sunset = daily.sunset && daily.sunset[0];
-  const timeLabel = (value) => value ? new Date(value).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",timeZone: weather.timezone}) : "—";
+  const timeLabel = (value) => {
+    if (!value) return "—";
+    const parts = value.slice(11,16).split(":").map(Number);
+    const hour = parts[0], minute = parts[1];
+    return ((hour % 12) || 12) + ":" + String(minute).padStart(2,"0") + (hour >= 12 ? " PM" : " AM");
+  };
   put("sunrise-time",timeLabel(sunrise)); put("sunset-time",timeLabel(sunset));
   if (sunrise && sunset) {
     const start = new Date(sunrise).getTime(), end = new Date(sunset).getTime();
