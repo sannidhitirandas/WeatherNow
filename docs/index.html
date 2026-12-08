@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=weather-details-accordion-1">
-  <script src="live-weather.js?v=weather-insights-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=hourly-forecast-chart-2">
+  <script src="live-weather.js?v=hourly-forecast-chart-2" defer></script>
 </head>
 
 <body data-weather="sunny">
@@ -217,7 +217,7 @@
           </div>
 
           <div class="hourly">
-            <p class="hourly-title">Next 24 hours <span>(hourly outlook)</span></p>
+            <p class="hourly-title">24-hour forecast</p>
             <p class="hourly-readout" id="hourly-readout" aria-live="polite">Select a time</p>
             <div class="hourly-scroll" id="hourly-scroll" role="region" aria-label="Scrollable next 24 hours temperature graph" tabindex="0">
               <div
@@ -233,7 +233,7 @@
               ></div>
               <div class="hourly-ticks" id="hourly-ticks" aria-hidden="true"></div>
             </div>
-            <div class="hourly-readings" id="hourly-readings" role="list" aria-label="Hourly weather readings for the next 24 hours"></div>
+            <div class="hourly-readings" id="hourly-readings" role="list" aria-label="Hourly weather conditions, wind speed and time for the next 24 hours"></div>
           </div>
         </div>
       </article>
