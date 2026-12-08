@@ -350,9 +350,23 @@ function renderCurrent() {
   document.title = formatTemp(c.temperature_2m) + " " + emoji + " " + weather.location + " | WeatherNow";
 }
 
+// Snapshot the active location's weather palette onto every detail sheet.
+// This keeps opened cards in sync with the currently searched place and theme.
+function syncInsightDialogThemes() {
+  const styles = window.getComputedStyle(document.body);
+  const palette = ["--bg-1", "--bg-2", "--bg-3", "--glow"];
+  document.querySelectorAll(".insight-dialog").forEach((dialog) => {
+    palette.forEach((property) => {
+      const value = styles.getPropertyValue(property).trim();
+      if (value) dialog.style.setProperty("--sheet-" + property.slice(2), value);
+    });
+  });
+}
+
 function render() {
   if (!weather) return;
   renderCurrent();
+  syncInsightDialogThemes();
   renderHourly();
   renderForecast();
   renderInsights();
