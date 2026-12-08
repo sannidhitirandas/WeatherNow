@@ -308,7 +308,7 @@ function renderHourly() {
     hourlyTicks.appendChild(tick);
   });
 
-  // Show actual hour-by-hour values beneath the temperature curve.
+  // Keep hourly values simple: time labels with temperatures, no extra tiles.
   const readings = document.createDocumentFragment();
   hourlyIndexes.forEach((index, position) => {
     const item = document.createElement("div");
@@ -317,16 +317,10 @@ function renderHourly() {
     const time = document.createElement("span");
     time.className = "hourly-reading-time";
     time.textContent = position === 0 ? "Now" : times[position].slice(11, 16);
-    const icon = document.createElement("span");
-    icon.className = "hourly-reading-icon";
-    icon.textContent = getWeatherEmoji(hoursData.weather_code?.[index]);
     const temperature = document.createElement("strong");
     temperature.className = "hourly-reading-temp";
     temperature.textContent = formatTemp(values[position]);
-    const rain = document.createElement("span");
-    rain.className = "hourly-reading-rain";
-    rain.textContent = Math.round(hoursData.precipitation_probability?.[index] || 0) + "% rain";
-    item.append(time, icon, temperature, rain);
+    item.append(time, temperature);
     readings.appendChild(item);
   });
   hourlyReadings.replaceChildren(readings);
