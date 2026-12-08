@@ -1809,16 +1809,20 @@ html[data-theme="dark"] .insights-section .insight-card > summary .insight-icon 
   flex: 0 0 auto;
   min-height: 0;
   margin: 0;
-  padding: 20px 20px 12px;
+  padding: 20px 120px 12px 20px;
   cursor: default;
 }
 .insights-section .insight-card[open] > summary::after { display: none; }
 .insight-back-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 8;
   display: inline-flex;
-  align-self: flex-start;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  margin: 0 20px 4px;
+  margin: 0;
   padding: 8px 13px;
   border: 1px solid var(--glass-border);
   border-radius: 999px;
@@ -1842,7 +1846,7 @@ html[data-theme="dark"] .insights-section .insight-card > summary .insight-icon 
     gap: 10px;
   }
   .insights-section .insights-grid > .insight-card[open] { border-radius: 22px; }
-  .insights-section .insight-card[open] > summary { padding: 18px 16px 10px; }
-  .insight-back-button { margin-left: 16px; }
+  .insights-section .insight-card[open] > summary { padding: 18px 112px 10px 16px; }
+  .insight-back-button { top: 14px; right: 14px; }
   .insights-section .insight-card[open] .insight-content { margin-inline: 16px; }
 }
