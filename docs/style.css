@@ -329,6 +329,32 @@ html:not([data-theme="dark"]) .logo-icon {
 
 .search-form input::placeholder { color: var(--muted); opacity: 0.8; }
 
+.clear-search-button {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--glass);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.clear-search-button:hover {
+  color: var(--text);
+  background: var(--glass-strong);
+  transform: scale(1.06);
+}
+
+.clear-search-button[hidden] { display: none; }
+.clear-search-button:focus-visible { outline: 2px solid var(--btn-a); outline-offset: 2px; }
+
 .search-form button {
   flex-shrink: 0;
   padding: 12px 22px;
