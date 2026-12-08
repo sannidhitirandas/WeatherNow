@@ -6,6 +6,7 @@ const iconBox = $("weather-icon"), conditionText = $("weather-condition"), descr
 const rainText = $("precipitation"), humidityText = $("humidity"), windText = $("wind-speed");
 const hourlyChart = $("hourly-chart"), forecastGrid = $("forecast-grid");
 const hourlyScroll = $("hourly-scroll"), hourlyTicks = $("hourly-ticks");
+const hourlyReadings = $("hourly-readings");
 const unitButton = $("unit-toggle"), themeButton = $("theme-toggle");
 const dateText = $("weather-date"), searchButton = form.querySelector('button[type="submit"]');
 const THEME_KEY = "weathernow-theme", SVG_NS = "http://www.w3.org/2000/svg";
@@ -118,6 +119,7 @@ function renderHourly() {
   if (startIndex < 0) {
     hourlyChart.replaceChildren();
     hourlyTicks.replaceChildren();
+    hourlyReadings.replaceChildren();
     $("hourly-readout").textContent = "Hourly details unavailable";
     return;
   }
@@ -306,6 +308,28 @@ function renderHourly() {
     hourlyTicks.appendChild(tick);
   });
 
+  // Show actual hour-by-hour values beneath the temperature curve.
+  const readings = document.createDocumentFragment();
+  hourlyIndexes.forEach((index, position) => {
+    const item = document.createElement("div");
+    item.className = "hourly-reading";
+    item.setAttribute("role", "listitem");
+    const time = document.createElement("span");
+    time.className = "hourly-reading-time";
+    time.textContent = position === 0 ? "Now" : times[position].slice(11, 16);
+    const icon = document.createElement("span");
+    icon.className = "hourly-reading-icon";
+    icon.textContent = getWeatherEmoji(hoursData.weather_code?.[index]);
+    const temperature = document.createElement("strong");
+    temperature.className = "hourly-reading-temp";
+    temperature.textContent = formatTemp(values[position]);
+    const rain = document.createElement("span");
+    rain.className = "hourly-reading-rain";
+    rain.textContent = Math.round(hoursData.precipitation_probability?.[index] || 0) + "% rain";
+    item.append(time, icon, temperature, rain);
+    readings.appendChild(item);
+  });
+  hourlyReadings.replaceChildren(readings);
   hourlyScroll.scrollLeft = 0;
   selectHour(0);
 }
@@ -609,7 +633,7 @@ async function getWeather(latitude, longitude) {
     latitude: String(latitude),
     longitude: String(longitude),
     current: "temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,apparent_temperature,dew_point_2m,pressure_msl,wind_direction_10m,wind_gusts_10m",
-    hourly: "temperature_2m,precipitation_probability",
+    hourly: "temperature_2m,precipitation_probability,weather_code",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max",
     forecast_days: "7",
     timezone: "auto"
