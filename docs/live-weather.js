@@ -22,6 +22,10 @@ let recentPlaces = loadRecentPlaces();
 let suggestionTimer = null;
 let suggestionRequestNumber = 0;
 let refreshInProgress = false;
+const retryButton = $("retry-button"), locateButton = $("locate-button");
+const weatherCardEl = document.querySelector(".weather-card");
+const forecastSectionEl = document.querySelector(".forecast-section");
+let lastAttempt = null; // remembered so the "Try again" button can repeat it
 const WEATHER_REFRESH_INTERVAL = 15 * 60 * 1000;
 const REQUEST_TIMEOUT = 10000; // stop waiting after 10 seconds
 
@@ -29,17 +33,31 @@ const REQUEST_TIMEOUT = 10000; // stop waiting after 10 seconds
 const codes = {
   0:["Sunny","Clear skies and sunshine.","sunny"],1:["Mainly Clear","Mostly clear skies.","sunny"],
   2:["Partly Cloudy","A mix of sunshine and clouds.","partly"],3:["Cloudy","Clouds are covering the sky.","cloudy"],
-  45:["Foggy","Fog may reduce visibility.","cloudy"],48:["Freezing Fog","Freezing fog conditions.","cloudy"],
+  45:["Foggy","Fog may reduce visibility.","fog"],48:["Freezing Fog","Freezing fog conditions.","fog"],
   51:["Light Drizzle","Light drizzle is possible.","rainy"],53:["Drizzle","Steady drizzle in the area.","rainy"],55:["Heavy Drizzle","Dense drizzle is expected.","rainy"],
   56:["Freezing Drizzle","Freezing drizzle conditions.","rainy"],57:["Freezing Drizzle","Dense freezing drizzle.","rainy"],
   61:["Light Rain","Light rain is expected.","rainy"],63:["Rainy","Rain is expected in the area.","rainy"],65:["Heavy Rain","Heavy rain is possible.","rainy"],
   66:["Freezing Rain","Freezing rain conditions.","rainy"],67:["Heavy Freezing Rain","Heavy freezing rain conditions.","rainy"],
-  71:["Light Snow","Light snowfall is possible.","cloudy"],73:["Snowy","Snow is expected in the area.","cloudy"],75:["Heavy Snow","Heavy snowfall is possible.","cloudy"],77:["Snow Grains","Snow grains are possible.","cloudy"],
+  71:["Light Snow","Light snowfall is possible.","snow"],73:["Snowy","Snow is expected in the area.","snow"],75:["Heavy Snow","Heavy snowfall is possible.","snow"],77:["Snow Grains","Snow grains are possible.","snow"],
   80:["Rain Showers","A few rain showers may pass through.","rainy"],81:["Rain Showers","Rain showers are expected.","rainy"],82:["Heavy Showers","Heavy rain showers are possible.","rainy"],
-  85:["Snow Showers","Snow showers are possible.","cloudy"],86:["Heavy Snow Showers","Heavy snow showers are possible.","cloudy"],
-  95:["Thunderstorm","Thunderstorms are possible.","rainy"],96:["Thunderstorm","Thunderstorm with possible hail.","rainy"],99:["Thunderstorm","Thunderstorm with heavy hail possible.","rainy"]
+  85:["Snow Showers","Snow showers are possible.","snow"],86:["Heavy Snow Showers","Heavy snow showers are possible.","snow"],
+  95:["Thunderstorm","Thunderstorms are possible.","storm"],96:["Thunderstorm","Thunderstorm with possible hail.","storm"],99:["Thunderstorm","Thunderstorm with heavy hail possible.","storm"]
 };
-const weatherType = (code) => codes[code] || ["Changing Conditions","Current weather conditions.","partly"];
+// isDay comes from Open-Meteo (1 = day, 0 = night). Only an explicit 0 switches to night.
+const weatherType = (code, isDay = 1) => {
+  if (isDay === 0) {
+    if (code === 0) return ["Clear","Clear skies tonight.","night"];
+    if (code === 1) return ["Mainly Clear","Mostly clear skies tonight.","night"];
+    if (code === 2) return ["Partly Cloudy","Clouds and clear sky tonight.","partly-night"];
+  }
+  return codes[code] || ["Changing Conditions","Current weather conditions.","partly"];
+};
+
+// Which page background each icon type uses.
+const BODY_THEME = {
+  sunny:"sunny", partly:"partly", cloudy:"cloudy", rainy:"rainy",
+  fog:"cloudy", snow:"cloudy", storm:"rainy", night:"night", "partly-night":"night"
+};
 
 // Open-Meteo weather_code -> emoji
 const WEATHER_EMOJI = {
@@ -50,7 +68,13 @@ const WEATHER_EMOJI = {
   80:"🌦️",81:"🌧️",82:"⛈️",85:"🌨️",86:"❄️",
   95:"⛈️",96:"⛈️",99:"⛈️"
 };
-const getWeatherEmoji = (code) => WEATHER_EMOJI[code] || "🌡️";
+const getWeatherEmoji = (code, isDay = 1) => {
+  if (isDay === 0) {
+    if (code === 0 || code === 1) return "🌙";
+    if (code === 2) return "☁️";
+  }
+  return WEATHER_EMOJI[code] || "🌡️";
+};
 
 const celsius = (value) => unit === "C" ? value : value * 9 / 5 + 32;
 const formatTemp = (value) => Math.round(celsius(value)) + "°";
@@ -81,10 +105,19 @@ function applyTheme(theme, save) {
   if (save) { try { localStorage.setItem(THEME_KEY, theme); } catch (_) {} }
 }
 function loading(active) {
-  // Only the button is disabled, so the text box keeps focus.
+  // Only the buttons are disabled, so the text box keeps focus.
   searchButton.disabled = active;
+  locateButton.disabled = active;
   searchButton.textContent = active ? "Loading…" : "Search →";
-  if (active) setMessage("Loading live weather…");
+  [weatherCardEl, forecastSectionEl].forEach((section) => {
+    if (!section) return;
+    section.classList.toggle("is-loading", active);
+    section.setAttribute("aria-busy", String(active));
+  });
+  if (active) {
+    retryButton.hidden = true;
+    setMessage("Loading live weather…");
+  }
 }
 function dayName(date, index) {
   return index === 0 ? "Today" : new Date(date + "T12:00:00").toLocaleDateString("en-IN", {weekday:"short"});
@@ -109,6 +142,7 @@ function renderForecast() {
 }
 function renderHourly() {
   const hoursData = weather.hourly;
+  const hourIsDay = (i) => (hoursData.is_day ? hoursData.is_day[i] : 1);
   const currentHourKey = weather.current.time.slice(0, 13);
   let startIndex = hoursData.time.findIndex((time) => time.slice(0, 13) === currentHourKey);
   if (startIndex < 0) startIndex = hoursData.time.findIndex((time) => time.slice(0, 13) >= currentHourKey);
@@ -173,7 +207,7 @@ function renderHourly() {
     guide.setAttribute("x1",selected.x); guide.setAttribute("x2",selected.x); guide.setAttribute("y1",selected.y+9);
     dot.setAttribute("cx",selected.x); dot.setAttribute("cy",selected.y);
     const timeLabel=index===0?"Now":times[index].slice(11,16), value=formatTemp(values[index]);
-    $("hourly-readout").textContent=`${timeLabel} · ${value} · ${weatherType(hoursData.weather_code[hourlyIndexes[index]])[0]}`;
+    $("hourly-readout").textContent=`${timeLabel} · ${value} · ${weatherType(hoursData.weather_code[hourlyIndexes[index]], hourIsDay(hourlyIndexes[index]))[0]}`;
     hourlyChart.setAttribute("aria-valuenow",String(index));
     hourlyChart.setAttribute("aria-valuetext",`${timeLabel}, ${value}`);
     if(keepVisible){const left=hourlyScroll.scrollLeft,right=left+hourlyScroll.clientWidth;if(selected.x>right-34)hourlyScroll.scrollLeft=Math.min(hourlyScroll.scrollWidth-hourlyScroll.clientWidth,selected.x-hourlyScroll.clientWidth+34);else if(selected.x<left+34)hourlyScroll.scrollLeft=Math.max(0,selected.x-34);}
@@ -187,8 +221,8 @@ function renderHourly() {
   const readings=document.createDocumentFragment();
   hourlyIndexes.forEach((index,position)=>{
     const item=document.createElement("div");item.className="hourly-reading";item.setAttribute("role","listitem");
-    const code=hoursData.weather_code[index], condition=weatherType(code);
-    const icon=document.createElement("span");icon.className="hourly-reading-icon";icon.textContent=getWeatherEmoji(code);icon.title=condition[0];icon.setAttribute("aria-label",condition[0]);
+    const code=hoursData.weather_code[index], condition=weatherType(code, hourIsDay(index));
+    const icon=document.createElement("span");icon.className="hourly-reading-icon";icon.textContent=getWeatherEmoji(code, hourIsDay(index));icon.title=condition[0];icon.setAttribute("aria-label",condition[0]);
     const wind=document.createElement("span");wind.className="hourly-reading-wind";
     const speed=hoursData.wind_speed_10m&&Number.isFinite(hoursData.wind_speed_10m[index])?hoursData.wind_speed_10m[index]:null;
     wind.textContent=speed===null?"—":speed.toFixed(1)+" km/h";
@@ -278,8 +312,8 @@ function renderInsights() {
 
 // Fills the big current-weather card.
 function renderCurrent() {
-  const c = weather.current, d = weather.daily, type = weatherType(c.weather_code);
-  const emoji = getWeatherEmoji(c.weather_code);
+  const c = weather.current, d = weather.daily, type = weatherType(c.weather_code, c.is_day);
+  const emoji = getWeatherEmoji(c.weather_code, c.is_day);
   cityName.textContent = weather.location;
   temp.textContent = formatTemp(c.temperature_2m);
   range.textContent = "High " + formatTemp(d.temperature_2m_max[0]) + " · Low " + formatTemp(d.temperature_2m_min[0]);
@@ -291,7 +325,7 @@ function renderCurrent() {
   humidityText.textContent = Math.round(c.relative_humidity_2m) + "%";
   windText.textContent = Math.round(c.wind_speed_10m) + " km/h";
   dateText.textContent = new Date(d.time[0] + "T12:00:00").toLocaleDateString("en-IN", {weekday:"long", day:"numeric", month:"short", year:"numeric"});
-  document.body.dataset.weather = type[2];
+  document.body.dataset.weather = BODY_THEME[type[2]] || "partly";
   document.title = formatTemp(c.temperature_2m) + " " + emoji + " " + weather.location + " | WeatherNow";
 }
 
@@ -499,8 +533,8 @@ async function getWeather(latitude, longitude) {
   forecastURL.search = new URLSearchParams({
     latitude: String(latitude),
     longitude: String(longitude),
-    current: "temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,apparent_temperature,dew_point_2m,pressure_msl,wind_direction_10m,wind_gusts_10m",
-    hourly: "temperature_2m,precipitation_probability,weather_code,wind_speed_10m",
+    current: "temperature_2m,relative_humidity_2m,precipitation,weather_code,is_day,wind_speed_10m,apparent_temperature,dew_point_2m,pressure_msl,wind_direction_10m,wind_gusts_10m",
+    hourly: "temperature_2m,precipitation_probability,weather_code,wind_speed_10m,is_day",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max",
     forecast_days: "7",
     timezone: "auto"
@@ -539,8 +573,21 @@ async function fetchWeather(cityOrPlace) {
   return data;
 }
 
+// Shown only when the very first load fails, so the card never stays stuck on "Loading…".
+function showEmptyState(notFound) {
+  cityName.textContent = notFound ? "City not found" : "Couldn't load weather";
+  temp.textContent = "—";
+  range.textContent = "";
+  conditionText.textContent = notFound ? "Try another city" : "Check your connection";
+  descriptionText.textContent = "";
+  dateText.textContent = "";
+  iconBox.replaceChildren();
+  document.title = "WeatherNow | Weather Dashboard";
+}
+
 async function searchCity(cityOrPlace, options = {}) {
   const id = ++requestNumber;
+  lastAttempt = { target: cityOrPlace, options };
   loading(true);
   try {
     const data = await fetchWeather(cityOrPlace);
@@ -555,9 +602,16 @@ async function searchCity(cityOrPlace, options = {}) {
     hideSuggestions();
   } catch (error) {
     if (id !== requestNumber) return;
-    setMessage(error.message === "not-found"
-      ? "City not found. Check the spelling and try another city."
-      : "We couldn't load the weather. Please check your connection and try again.", true);
+    const notFound = error.message === "not-found";
+    const timedOut = error.name === "AbortError";
+    setMessage(
+      notFound ? "City not found. Check the spelling and try another city."
+      : timedOut ? "The request took too long. Please try again."
+      : "We couldn't load the weather. Please check your connection and try again.",
+      true
+    );
+    retryButton.hidden = notFound; // retrying a misspelt city won't help
+    if (!weather) showEmptyState(notFound);
   } finally {
     if (id === requestNumber) loading(false);
   }
@@ -634,6 +688,43 @@ suggestionsBox.addEventListener("keydown", (event) => {
     else options[currentIndex - 1].focus();
   }
 });
+// Keep focus in the search box while tapping a suggestion (fixes lost taps on Safari / iPhone).
+suggestionsBox.addEventListener("mousedown", (event) => event.preventDefault());
+
+retryButton.addEventListener("click", () => {
+  if (lastAttempt) searchCity(lastAttempt.target, lastAttempt.options);
+});
+
+function useMyLocation() {
+  if (!("geolocation" in navigator)) {
+    setMessage("Your browser doesn't support location. Search for a city instead.", true);
+    return;
+  }
+  locateButton.disabled = true;
+  retryButton.hidden = true;
+  setMessage("Finding your location…");
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      locateButton.disabled = false;
+      searchCity(
+        { name: "My location", admin1: "", country: "", latitude: position.coords.latitude, longitude: position.coords.longitude },
+        { addToHistory: false }
+      );
+    },
+    (error) => {
+      locateButton.disabled = false;
+      setMessage(
+        error.code === 1
+          ? "Location permission was denied. Search for a city instead."
+          : "Couldn't get your location. Search for a city instead.",
+        true
+      );
+    },
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+  );
+}
+locateButton.addEventListener("click", useMyLocation);
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   window.clearTimeout(suggestionTimer);

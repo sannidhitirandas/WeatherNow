@@ -1,8 +1,3 @@
-/* =========================================
-   WEATHER NOW | WEEK 3
-   Soft glassmorphism UI with light + dark themes
-   ========================================= */
-
 :root {
   color-scheme: light;
 
@@ -1504,3 +1499,49 @@ html[data-theme="dark"] .insight-card { box-shadow: inset 0 1px 0 rgba(255,255,2
   .hourly-reading-wind { font-size: 11px; }
   .hourly-reading-time { font-size: 13px; }
 }
+
+
+/* =========================================
+   WEEK 3 POLISH
+   Night backgrounds, loading state, action buttons
+   ========================================= */
+
+/* Night backgrounds (used when it is dark at the searched place) */
+body[data-weather="night"] { --bg-1: #6F7CC6; --bg-2: #9890D0; --bg-3: #D3C8E6; --glow: rgba(214, 205, 255, 0.45); }
+html[data-theme="dark"] body[data-weather="night"] { --bg-1: #080B24; --bg-2: #141640; --bg-3: #2A2457; --glow: rgba(150, 160, 255, 0.14); }
+
+/* Dim the cards while new data is loading */
+.weather-card.is-loading,
+.forecast-section.is-loading {
+  opacity: 0.6;
+  cursor: progress;
+  transition: opacity 0.2s ease;
+}
+
+/* "Use my location" and "Try again" buttons */
+.search-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0 8px;
+}
+.search-actions [hidden] { display: none; }
+
+.action-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--glass);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+}
+.action-chip:hover:not(:disabled) { transform: translateY(-1px); background: var(--glass-strong); }
+.action-chip:disabled { opacity: 0.55; cursor: not-allowed; }
+.action-chip .ui-icon { font-size: 15px; }

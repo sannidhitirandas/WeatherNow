@@ -29,6 +29,10 @@ WeatherNow began as a static dashboard and has grown into a live weather experie
 - Provide loading, city-not-found, and network-error feedback.
 - Refresh the selected city's weather automatically every 15 minutes while the page is open, and refresh stale data when returning to the tab.
 - Preserve the Celsius/Fahrenheit toggle.
+- Show night-time icons, conditions, and backgrounds using Open-Meteo's day/night data.
+- Dedicated snow, thunderstorm, and fog icons.
+- Dim the cards while loading, and offer a "Try again" button when a request fails or times out.
+- "Use my location" button that skips the city search using the browser's geolocation.
 
 ## 🛠️ Built With
 - **HTML5** for page structure
@@ -44,7 +48,6 @@ WeatherNow/
 ├── docs/
 │   ├── index.html
 │   ├── live-weather.js
-│   ├── script.js
 │   └── style.css
 ├── .vscode/
 └── README.md

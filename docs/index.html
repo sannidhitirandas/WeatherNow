@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=hourly-forecast-chart-2">
-  <script src="live-weather.js?v=hourly-forecast-chart-2" defer></script>
+  <link rel="stylesheet" href="style.css?v=night-retry-location-1">
+  <script src="live-weather.js?v=night-retry-location-1" defer></script>
 </head>
 
 <body data-weather="sunny">
@@ -51,10 +51,23 @@
         <stop offset="1" stop-color="#4f6bff"/>
       </linearGradient>
 
+      <linearGradient id="g-moon" gradientUnits="userSpaceOnUse" x1="-30" y1="-30" x2="30" y2="30">
+        <stop offset="0" stop-color="#fff8d6"/>
+        <stop offset="1" stop-color="#f0c96a"/>
+      </linearGradient>
+      <mask id="m-moon" maskUnits="userSpaceOnUse" x="-60" y="-60" width="120" height="120">
+        <rect x="-60" y="-60" width="120" height="120" fill="#fff"/>
+        <circle cx="11" cy="-9" r="23" fill="#000"/>
+      </mask>
+
       <g id="cloud-shape">
         <rect x="18" y="62" width="92" height="38" rx="19"/>
         <circle cx="50" cy="62" r="22"/>
         <circle cx="80" cy="54" r="27"/>
+      </g>
+
+      <g id="moon-core">
+        <circle cx="-6" cy="5" r="28" fill="url(#g-moon)" mask="url(#m-moon)"/>
       </g>
 
       <g id="sun-core">
@@ -85,6 +98,38 @@
             stroke="url(#g-drop)" stroke-width="6" stroke-linecap="round" fill="none"/>
     </symbol>
 
+
+    <symbol id="wx-night" viewBox="0 0 128 128">
+      <use href="#moon-core" transform="translate(62 66) scale(1.45)"/>
+      <circle cx="98" cy="34" r="3.2" fill="#fff3b0"/>
+      <circle cx="108" cy="62" r="2.2" fill="#fff3b0"/>
+      <circle cx="86" cy="18" r="2" fill="#fff3b0"/>
+    </symbol>
+
+    <symbol id="wx-partly-night" viewBox="0 0 128 128">
+      <use href="#moon-core" transform="translate(84 44) scale(1.05)"/>
+      <use href="#cloud-shape" fill="url(#g-cloud)" transform="translate(2 14) scale(0.9)"/>
+    </symbol>
+
+    <symbol id="wx-snow" viewBox="0 0 128 128">
+      <use href="#cloud-shape" fill="url(#g-cloud-gray)" transform="translate(6 -6) scale(0.95)"/>
+      <g stroke="#8fa9ff" stroke-width="3.4" stroke-linecap="round" fill="none">
+        <path d="M44 99v14M37.9 102.5l12.2 7M37.9 109.5l12.2-7"/>
+        <path d="M64 105v14M57.9 108.5l12.2 7M57.9 115.5l12.2-7"/>
+        <path d="M84 99v14M77.9 102.5l12.2 7M77.9 109.5l12.2-7"/>
+      </g>
+    </symbol>
+
+    <symbol id="wx-storm" viewBox="0 0 128 128">
+      <use href="#cloud-shape" fill="url(#g-cloud-gray)" transform="translate(6 -8) scale(0.95)"/>
+      <path d="M70 80L52 108h13l-6 18 26-32H71l7-14z" fill="#ffd24d" stroke="#ffa81c" stroke-width="2.5" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="wx-fog" viewBox="0 0 128 128">
+      <use href="#cloud-shape" fill="url(#g-cloud-gray)" transform="translate(6 -10) scale(0.95)"/>
+      <path d="M26 94h76M38 105h64M26 116h48" stroke="#b9c0e6" stroke-width="6" stroke-linecap="round" fill="none"/>
+    </symbol>
+
     <!-- Interface icons (stroke style, colour comes from CSS) -->
     <symbol id="i-pin" viewBox="0 0 24 24">
       <path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/>
@@ -105,6 +150,11 @@
       <path d="M3 9h10.5a2.5 2.5 0 1 0-2.5-2.5"/>
       <path d="M3 14h15a2.5 2.5 0 1 1-2.5 2.5"/>
       <path d="M3 19h6"/>
+    </symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3.2"/>
+      <circle cx="12" cy="12" r="7.4"/>
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>
     </symbol>
     <symbol id="i-moon" viewBox="0 0 24 24">
       <path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/>
@@ -160,6 +210,13 @@
       </form>
       <div id="city-suggestions" class="city-suggestions glass" role="listbox" aria-label="City suggestions" hidden></div>
       <p id="search-message" class="search-message" role="status" aria-live="polite"></p>
+      <div class="search-actions">
+        <button type="button" id="locate-button" class="action-chip">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-locate"/></svg>
+          <span>Use my location</span>
+        </button>
+        <button type="button" id="retry-button" class="action-chip" hidden>Try again</button>
+      </div>
       <div id="recent-places-section" class="recent-places" hidden>
         <p class="recent-places-title">Recent searches</p>
         <div id="recent-place-list" class="recent-place-list" aria-label="Recently searched places"></div>
