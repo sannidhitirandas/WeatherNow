@@ -105,6 +105,7 @@ function applyTheme(theme, save) {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = dark ? "#1b1e45" : "#8ea2ff";
   if (save) { try { localStorage.setItem(THEME_KEY, theme); } catch (_) {} }
+  syncInsightDialogThemes();
 }
 function loading(active) {
   // Only the buttons are disabled, so the text box keeps focus.
@@ -355,7 +356,7 @@ function renderCurrent() {
 // This keeps opened cards in sync with the currently searched place and theme.
 function syncInsightDialogThemes() {
   const styles = window.getComputedStyle(document.body);
-  const palette = ["--bg-1", "--bg-2", "--bg-3", "--glow"];
+  const palette = ["--bg-1", "--bg-2", "--bg-3", "--glow", "--orb-light", "--orb-color", "--glass"];
   document.querySelectorAll(".insight-dialog").forEach((dialog) => {
     palette.forEach((property) => {
       const value = styles.getPropertyValue(property).trim();
@@ -755,6 +756,7 @@ document.querySelectorAll(".insight-card").forEach((card) => {
   const dialog = card.querySelector(".insight-dialog");
   if (!tile || !dialog) return;
   tile.addEventListener("click", () => {
+    syncInsightDialogThemes();
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
     document.documentElement.classList.add("has-open-dialog");

@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=location-weather-modal-3">
-  <script src="live-weather.js?v=details-modal-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=location-weather-modal-4">
+  <script src="live-weather.js?v=details-modal-2" defer></script>
 </head>
 
 <body data-weather="sunny">
@@ -216,7 +216,9 @@
           aria-expanded="false"
           autocomplete="off"
         >
-        <button type="button" id="clear-search" class="clear-search-button" aria-label="Clear search" title="Clear search" hidden>×</button>
+        <button type="button" id="clear-search" class="clear-search-button" aria-label="Clear search" title="Clear search" hidden>
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
         <button type="submit">Search <span aria-hidden="true">→</span></button>
       </form>
       <div id="city-suggestions" class="city-suggestions glass" role="listbox" aria-label="City suggestions" hidden></div>
