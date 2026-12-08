@@ -325,7 +325,7 @@ function renderInsights() {
       aqi <= 200 ? ["Unhealthy","Some people may experience health effects.","#d95d65"] :
       aqi <= 300 ? ["Very unhealthy","Health alert: reduce prolonged outdoor exertion.","#9a69bd"] :
       ["Hazardous","Health warning: avoid prolonged outdoor exertion.","#8c4058"];
-    put("aqi-value", String(aqi));
+    put("aqi-value", String(aqi)); put("aqi-summary-value", String(aqi));
     put("aqi-label", "US AQI");
     put("aqi-description", levels[0] + " · " + levels[1]);
     $("aqi-meter-fill").style.width = Math.min(100, aqi / 300 * 100) + "%";
@@ -335,7 +335,7 @@ function renderInsights() {
     put("ozone-value", numeric(air.ozone,1) + " µg/m³");
     put("no2-value", numeric(air.nitrogen_dioxide,1) + " µg/m³");
   } else {
-    put("aqi-value","—"); put("aqi-label","Unavailable");
+    put("aqi-value","—"); put("aqi-summary-value","—"); put("aqi-label","Unavailable");
     put("aqi-description","Air-quality data is currently unavailable.");
     put("pm25-value","—"); put("pm10-value","—"); put("ozone-value","—"); put("no2-value","—");
   }
@@ -343,7 +343,7 @@ function renderInsights() {
   const uv = Number(daily.uv_index_max && daily.uv_index_max[0]);
   if (Number.isFinite(uv)) {
     const uvLabel = uv < 3 ? "Low" : uv < 6 ? "Moderate" : uv < 8 ? "High" : uv < 11 ? "Very high" : "Extreme";
-    put("uv-value", numeric(uv,1)); put("uv-label",uvLabel);
+    put("uv-value", numeric(uv,1)); put("uv-summary-value", numeric(uv,1)); put("uv-summary-label",uvLabel); put("uv-label",uvLabel);
     put("uv-description","Today's maximum UV level");
     $("uv-meter-fill").style.width = Math.min(100, uv / 11 * 100) + "%";
     put("uv-advice", uv < 3 ? "Enjoy the outdoors; protection is generally not needed." :
@@ -351,7 +351,7 @@ function renderInsights() {
       uv < 8 ? "Seek shade during peak hours and use SPF 30+ sunscreen." :
       "Limit midday sun exposure. Use shade, protective clothing and SPF 30+.");
   } else {
-    put("uv-value","—"); put("uv-label","Unavailable"); put("uv-advice","UV forecast is unavailable right now.");
+    put("uv-value","—"); put("uv-summary-value","—"); put("uv-summary-label","Unavailable"); put("uv-label","Unavailable"); put("uv-advice","UV forecast is unavailable right now.");
   }
 
   const sunrise = daily.sunrise && daily.sunrise[0];
@@ -362,7 +362,7 @@ function renderInsights() {
     const hour = parts[0], minute = parts[1];
     return ((hour % 12) || 12) + ":" + String(minute).padStart(2,"0") + (hour >= 12 ? " PM" : " AM");
   };
-  put("sunrise-time",timeLabel(sunrise)); put("sunset-time",timeLabel(sunset));
+  put("sunrise-time",timeLabel(sunrise)); put("sunset-time",timeLabel(sunset)); put("sun-summary-value", sunrise && sunset ? timeLabel(sunrise) + " – " + timeLabel(sunset) : "—");
   if (sunrise && sunset) {
     const start = new Date(sunrise).getTime(), end = new Date(sunset).getTime();
     const now = new Date(current.time).getTime();
@@ -376,7 +376,7 @@ function renderInsights() {
     put("daylight-duration","Daylight timing unavailable");
   }
 
-  put("feels-like-value", Number.isFinite(Number(current.apparent_temperature)) ? formatTemp(current.apparent_temperature) : "—");
+  put("feels-like-value", Number.isFinite(Number(current.apparent_temperature)) ? formatTemp(current.apparent_temperature) : "—"); put("feels-summary-value", Number.isFinite(Number(current.apparent_temperature)) ? formatTemp(current.apparent_temperature) : "—");
   put("dew-point-value", Number.isFinite(Number(current.dew_point_2m)) ? formatTemp(current.dew_point_2m) : "—");
   put("pressure-value", Number.isFinite(Number(current.pressure_msl)) ? Math.round(current.pressure_msl) + " hPa" : "—");
   put("gust-value", Number.isFinite(Number(current.wind_gusts_10m)) ? Math.round(current.wind_gusts_10m) + " km/h" : "—");
