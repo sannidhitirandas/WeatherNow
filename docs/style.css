@@ -1669,3 +1669,117 @@ html[data-theme="dark"] body[data-weather="night"] { --bg-1: #080B24; --bg-2: #1
 .insights-section .pollutant-grid,
 .insights-section .condition-metrics { gap: 10px; }
 .insights-section .insight-footnote { margin-top: 14px; }
+
+/* ---------- Compact glass metric tiles, inspired by the reference ---------- */
+.insights-section .insights-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.insights-section .insights-grid > .insight-card,
+.insights-section .insights-grid > .insight-card[open] {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.34);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255,255,255,.30), rgba(255,255,255,.13));
+  box-shadow: 0 12px 30px rgba(34,65,112,.12), inset 0 1px 0 rgba(255,255,255,.32);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+html[data-theme="dark"] .insights-section .insights-grid > .insight-card,
+html[data-theme="dark"] .insights-section .insights-grid > .insight-card[open] {
+  border-color: rgba(255,255,255,.13);
+  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+  box-shadow: 0 14px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.insights-section .insight-card:not([open]) {
+  min-height: 154px;
+}
+.insights-section .insight-card > summary,
+.insights-section .insights-grid > .insight-card:not([open]) > summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0,1fr);
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  align-items: center;
+  gap: 7px 9px;
+  min-height: 152px;
+  padding: 16px 14px;
+}
+.insights-section .insight-card > summary .insight-icon {
+  grid-column: 1;
+  grid-row: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.25);
+  font-size: 17px;
+}
+html[data-theme="dark"] .insights-section .insight-card > summary .insight-icon {
+  background: rgba(255,255,255,.10);
+}
+.insights-section .insight-card > summary .insight-summary-copy {
+  display: contents;
+}
+.insights-section .insight-card > summary h3 {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.insights-section .insight-card > summary .insight-primary-value {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: 9px;
+  font-size: clamp(23px, 3vw, 30px);
+  line-height: 1.05;
+  letter-spacing: -.7px;
+  overflow-wrap: anywhere;
+}
+.insights-section .sun-card > summary .insight-primary-value {
+  font-size: clamp(18px, 2.4vw, 24px);
+}
+.insights-section .insight-card > summary p {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  max-width: calc(100% - 18px);
+  white-space: normal;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.insights-section .insight-card > summary::after {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 23px;
+  height: 23px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,.18);
+  color: var(--muted);
+  font-size: 13px;
+}
+.insights-section .insight-card[open] > summary {
+  min-height: 0;
+  padding: 16px 14px 12px;
+}
+.insights-section .insight-card[open] > summary .insight-primary-value {
+  margin-top: 4px;
+}
+.insights-section .insight-content {
+  margin: 0 14px;
+  padding: 13px 0 15px;
+}
+@media (max-width: 380px) {
+  .insights-section .insights-grid { gap: 9px; }
+  .insights-section .insight-card > summary,
+  .insights-section .insights-grid > .insight-card:not([open]) > summary {
+    padding: 13px 11px;
+    gap: 6px 7px;
+  }
+  .insights-section .insight-card > summary h3 { font-size: 11px; }
+  .insights-section .insight-card > summary .insight-primary-value { font-size: 22px; }
+}
