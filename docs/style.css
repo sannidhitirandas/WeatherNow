@@ -1783,3 +1783,66 @@ html[data-theme="dark"] .insights-section .insight-card > summary .insight-icon 
   .insights-section .insight-card > summary h3 { font-size: 11px; }
   .insights-section .insight-card > summary .insight-primary-value { font-size: 22px; }
 }
+
+
+/* Insight cards: open the selected detail over the unchanged 2×2 grid. */
+.insights-section .insights-grid {
+  position: relative;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(154px, 1fr));
+  align-items: stretch;
+}
+.insights-section .insights-grid > .insight-card[open] {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: auto;
+  padding: 0;
+  border-radius: 24px;
+  background: var(--glass-strong);
+  box-shadow: 0 22px 55px rgba(18, 27, 62, .28), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.insights-section .insight-card[open] > summary {
+  flex: 0 0 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 20px 20px 12px;
+  cursor: default;
+}
+.insights-section .insight-card[open] > summary::after { display: none; }
+.insight-back-button {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 7px;
+  margin: 0 20px 4px;
+  padding: 8px 13px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--glass);
+  font-size: 12px;
+  font-weight: 700;
+}
+.insight-back-button:hover { background: var(--glass-strong); }
+.insights-section .insight-card[open] .insight-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 20px;
+  padding: 15px 0 20px;
+  overflow: auto;
+}
+@media (max-width: 600px) {
+  .insights-section .insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(154px, 1fr));
+    gap: 10px;
+  }
+  .insights-section .insights-grid > .insight-card[open] { border-radius: 22px; }
+  .insights-section .insight-card[open] > summary { padding: 18px 16px 10px; }
+  .insight-back-button { margin-left: 16px; }
+  .insights-section .insight-card[open] .insight-content { margin-inline: 16px; }
+}
