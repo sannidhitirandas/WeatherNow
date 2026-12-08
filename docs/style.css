@@ -1816,3 +1816,35 @@ html.has-open-dialog { overflow: hidden; }
   .insight-dialog.is-closing,
   .insight-dialog.is-closing::backdrop { animation-duration: 0.01ms; }
 }
+
+/* Keep a single, neatly integrated clear control in the city search. */
+.search-form input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+.search-form .clear-search-button {
+  display: inline-grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+  box-shadow: none;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1;
+  transform: none;
+}
+.search-form .clear-search-button:hover {
+  color: var(--text);
+  background: var(--glass-strong);
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+.search-form .clear-search-button[hidden] { display: none; }
+
