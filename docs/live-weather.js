@@ -111,221 +111,94 @@ function renderHourly() {
   const hoursData = weather.hourly;
   const currentHourKey = weather.current.time.slice(0, 13);
   let startIndex = hoursData.time.findIndex((time) => time.slice(0, 13) === currentHourKey);
-
+  if (startIndex < 0) startIndex = hoursData.time.findIndex((time) => time.slice(0, 13) >= currentHourKey);
   if (startIndex < 0) {
-    startIndex = hoursData.time.findIndex((time) => time.slice(0, 13) >= currentHourKey);
+    hourlyChart.replaceChildren(); hourlyTicks.replaceChildren(); hourlyReadings.replaceChildren();
+    $("hourly-readout").textContent = "Hourly details unavailable"; return;
   }
 
-  if (startIndex < 0) {
-    hourlyChart.replaceChildren();
-    hourlyTicks.replaceChildren();
-    hourlyReadings.replaceChildren();
-    $("hourly-readout").textContent = "Hourly details unavailable";
-    return;
-  }
-
-  // 25 points span 24 complete hours: this hour plus the next 24 hourly positions.
-  const hourlyIndexes = hoursData.time
-    .slice(startIndex, startIndex + 25)
-    .map((_, index) => startIndex + index);
+  const hourlyIndexes = hoursData.time.slice(startIndex, startIndex + 25).map((_, index) => startIndex + index);
   const values = hourlyIndexes.map((index) => hoursData.temperature_2m[index]);
   const times = hourlyIndexes.map((index) => hoursData.time[index]);
-
   if (values.length < 2 || values.some((value) => !Number.isFinite(value))) {
-    hourlyChart.replaceChildren();
-    hourlyTicks.replaceChildren();
-    $("hourly-readout").textContent = "Hourly details unavailable";
-    return;
+    hourlyChart.replaceChildren(); hourlyTicks.replaceChildren(); hourlyReadings.replaceChildren();
+    $("hourly-readout").textContent = "Hourly details unavailable"; return;
   }
 
-  const pointSpacing = 40;
-  const width = Math.max(360, (values.length - 1) * pointSpacing + 16);
-  const height = 104;
-  const padX = 8;
-  const padTop = 14;
-  const padBottom = 14;
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const range = Math.max(max - min, 1);
-  const usableWidth = width - padX * 2;
-  const usableHeight = height - padTop - padBottom;
+  const pointSpacing = 68, width = Math.max(360, (values.length - 1) * pointSpacing + 24);
+  const height = 126, padX = 12, padTop = 34, padBottom = 14;
+  const min = Math.min(...values), max = Math.max(...values), valueRange = Math.max(max - min, 1);
+  const usableWidth = width - padX * 2, usableHeight = height - padTop - padBottom;
   const chartPoints = values.map((value, index) => ({
     x: padX + (usableWidth / (values.length - 1)) * index,
-    y: padTop + (1 - (value - min) / range) * usableHeight
+    y: padTop + (1 - (value - min) / valueRange) * usableHeight
   }));
-
-  function createSvgElement(tag, attributes) {
+  const createSvgElement = (tag, attributes) => {
     const element = document.createElementNS(SVG_NS, tag);
-    Object.entries(attributes).forEach(([name, value]) => {
-      element.setAttribute(name, value);
-    });
+    Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
     return element;
-  }
-
-  function buildSmoothPath(pathPoints) {
-    let path = `M ${pathPoints[0].x.toFixed(1)} ${pathPoints[0].y.toFixed(1)}`;
-    for (let index = 1; index < pathPoints.length; index += 1) {
-      const previous = pathPoints[index - 1];
-      const point = pathPoints[index];
-      const midX = (previous.x + point.x) / 2;
-      path += ` C ${midX.toFixed(1)} ${previous.y.toFixed(1)}, `
-        + `${midX.toFixed(1)} ${point.y.toFixed(1)}, `
-        + `${point.x.toFixed(1)} ${point.y.toFixed(1)}`;
+  };
+  function buildSmoothPath(points) {
+    let path = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+    for (let i = 1; i < points.length; i += 1) {
+      const prev = points[i - 1], point = points[i], midX = (prev.x + point.x) / 2;
+      path += ` C ${midX.toFixed(1)} ${prev.y.toFixed(1)}, ${midX.toFixed(1)} ${point.y.toFixed(1)}, ${point.x.toFixed(1)} ${point.y.toFixed(1)}`;
     }
     return path;
   }
 
-  const svg = createSvgElement("svg", {
-    viewBox: `0 0 ${width} ${height}`,
-    width: String(width),
-    height: String(height),
-    "aria-hidden": "true",
-    focusable: "false",
-    preserveAspectRatio: "none"
-  });
-  svg.style.width = width + "px";
-  svg.style.height = height + "px";
-
+  const svg = createSvgElement("svg", {viewBox:`0 0 ${width} ${height}`,width:String(width),height:String(height), "aria-hidden":"true",focusable:"false",preserveAspectRatio:"none"});
+  svg.style.width = width + "px"; svg.style.height = height + "px";
   const defs = createSvgElement("defs", {});
-  const stroke = createSvgElement("linearGradient", {
-    id: "hourly-stroke", x1: "0", y1: "0", x2: "1", y2: "0"
-  });
-  stroke.append(
-    createSvgElement("stop", { offset: "0", class: "chart-stop-a" }),
-    createSvgElement("stop", { offset: "1", class: "chart-stop-b" })
-  );
+  const stroke = createSvgElement("linearGradient", {id:"hourly-stroke",x1:"0",y1:"0",x2:"1",y2:"0"});
+  stroke.append(createSvgElement("stop",{offset:"0",class:"chart-stop-a"}),createSvgElement("stop",{offset:"1",class:"chart-stop-b"}));
+  defs.append(stroke);
+  const linePath = buildSmoothPath(chartPoints), first = chartPoints[0], last = chartPoints[chartPoints.length-1];
+  const line = createSvgElement("path",{class:"chart-line",d:linePath,fill:"none","stroke-width":"3","stroke-linecap":"round"});
+  const guide = createSvgElement("line",{class:"chart-guide",x1:first.x,x2:first.x,y1:first.y+9,y2:height,"stroke-width":"1","stroke-dasharray":"3 4"});
+  const dot = createSvgElement("circle",{class:"chart-dot",cx:first.x,cy:first.y,r:"6","stroke-width":"3"});
+  svg.append(defs,line,guide,dot);
 
-  const fill = createSvgElement("linearGradient", {
-    id: "hourly-fill", x1: "0", y1: "0", x2: "0", y2: "1"
+  // Label each hourly temperature directly above its point on the curve.
+  chartPoints.forEach((point,index) => {
+    const label=createSvgElement("text",{class:"hourly-temp-label",x:point.x,y:Math.max(20,point.y-15),"text-anchor":"middle"});
+    label.textContent=formatTemp(values[index]); svg.appendChild(label);
   });
-  fill.append(
-    createSvgElement("stop", { offset: "0", class: "chart-stop-b", "stop-opacity": "0.28" }),
-    createSvgElement("stop", { offset: "1", class: "chart-stop-b", "stop-opacity": "0" })
-  );
-  defs.append(stroke, fill);
-
-  const linePath = buildSmoothPath(chartPoints);
-  const first = chartPoints[0];
-  const last = chartPoints[chartPoints.length - 1];
-  const area = createSvgElement("path", {
-    class: "chart-area",
-    d: `${linePath} L ${last.x.toFixed(1)} ${height} L ${first.x.toFixed(1)} ${height} Z`
-  });
-  const line = createSvgElement("path", {
-    class: "chart-line",
-    d: linePath,
-    fill: "none",
-    "stroke-width": "2.5",
-    "stroke-linecap": "round"
-  });
-  const guide = createSvgElement("line", {
-    class: "chart-guide",
-    x1: first.x.toFixed(1),
-    x2: first.x.toFixed(1),
-    y1: (first.y + 8).toFixed(1),
-    y2: height,
-    "stroke-width": "1",
-    "stroke-dasharray": "2 3"
-  });
-  const dot = createSvgElement("circle", {
-    class: "chart-dot",
-    cx: first.x.toFixed(1),
-    cy: first.y.toFixed(1),
-    r: "5",
-    "stroke-width": "3"
-  });
-  svg.append(defs, area, line, guide, dot);
   hourlyChart.replaceChildren(svg);
+  hourlyChart.setAttribute("aria-valuemin","0"); hourlyChart.setAttribute("aria-valuemax",String(values.length-1));
+  hourlyChart.setAttribute("aria-valuenow","0"); hourlyChart.setAttribute("aria-valuetext","Current hour, "+formatTemp(values[0]));
 
-  hourlyChart.setAttribute("aria-valuemin", "0");
-  hourlyChart.setAttribute("aria-valuemax", String(values.length - 1));
-  hourlyChart.setAttribute("aria-valuenow", "0");
-  hourlyChart.setAttribute("aria-valuetext", "Current hour, " + formatTemp(values[0]));
-
-  function selectHour(index, keepVisible = false) {
-    const selected = chartPoints[index];
-    guide.setAttribute("x1", selected.x.toFixed(1));
-    guide.setAttribute("x2", selected.x.toFixed(1));
-    guide.setAttribute("y1", (selected.y + 8).toFixed(1));
-    dot.setAttribute("cx", selected.x.toFixed(1));
-    dot.setAttribute("cy", selected.y.toFixed(1));
-
-    const timeLabel = times[index].slice(11, 16);
-    const value = formatTemp(values[index]);
-    const offsetLabel = index === 0 ? "Current hour" : `+${index}h`;
-    $("hourly-readout").textContent = `${timeLabel} · ${value} · ${offsetLabel}`;
-    hourlyChart.setAttribute("aria-valuenow", String(index));
-    hourlyChart.setAttribute("aria-valuetext", `${timeLabel}, ${value}, ${offsetLabel}`);
-
-    if (keepVisible) {
-      const left = hourlyScroll.scrollLeft;
-      const right = left + hourlyScroll.clientWidth;
-      if (selected.x > right - 28) {
-        hourlyScroll.scrollLeft = Math.min(
-          hourlyScroll.scrollWidth - hourlyScroll.clientWidth,
-          selected.x - hourlyScroll.clientWidth + 28
-        );
-      } else if (selected.x < left + 28) {
-        hourlyScroll.scrollLeft = Math.max(0, selected.x - 28);
-      }
-    }
+  function selectHour(index,keepVisible=false) {
+    const selected=chartPoints[index];
+    guide.setAttribute("x1",selected.x); guide.setAttribute("x2",selected.x); guide.setAttribute("y1",selected.y+9);
+    dot.setAttribute("cx",selected.x); dot.setAttribute("cy",selected.y);
+    const timeLabel=index===0?"Now":times[index].slice(11,16), value=formatTemp(values[index]);
+    $("hourly-readout").textContent=`${timeLabel} · ${value} · ${weatherType(hoursData.weather_code[hourlyIndexes[index]])[0]}`;
+    hourlyChart.setAttribute("aria-valuenow",String(index));
+    hourlyChart.setAttribute("aria-valuetext",`${timeLabel}, ${value}`);
+    if(keepVisible){const left=hourlyScroll.scrollLeft,right=left+hourlyScroll.clientWidth;if(selected.x>right-34)hourlyScroll.scrollLeft=Math.min(hourlyScroll.scrollWidth-hourlyScroll.clientWidth,selected.x-hourlyScroll.clientWidth+34);else if(selected.x<left+34)hourlyScroll.scrollLeft=Math.max(0,selected.x-34);}
   }
+  function selectFromPointer(event){const bounds=svg.getBoundingClientRect();if(!bounds.width)return;const ratio=Math.max(0,Math.min(1,(event.clientX-bounds.left)/bounds.width));selectHour(Math.round(ratio*(chartPoints.length-1)));}
+  svg.addEventListener("pointerdown",selectFromPointer);
+  svg.addEventListener("pointermove",event=>{if(event.pointerType==="mouse"&&event.buttons)selectFromPointer(event);});
+  hourlyChart.onkeydown=event=>{const current=Number(hourlyChart.getAttribute("aria-valuenow"))||0;let next=current;if(event.key==="ArrowRight"||event.key==="ArrowUp")next=Math.min(values.length-1,current+1);else if(event.key==="ArrowLeft"||event.key==="ArrowDown")next=Math.max(0,current-1);else if(event.key==="Home")next=0;else if(event.key==="End")next=values.length-1;else return;event.preventDefault();selectHour(next,true);};
 
-  function selectFromPointer(event) {
-    const bounds = svg.getBoundingClientRect();
-    if (!bounds.width) return;
-    const ratio = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-    selectHour(Math.round(ratio * (chartPoints.length - 1)));
-  }
-
-  svg.addEventListener("pointerdown", (event) => {
-    selectFromPointer(event);
-  });
-  svg.addEventListener("pointermove", (event) => {
-    // Mouse users can scrub. Touch users retain native horizontal swipe scrolling.
-    if (event.pointerType === "mouse" && event.buttons) selectFromPointer(event);
-  });
-
-  hourlyChart.onkeydown = (event) => {
-    const current = Math.max(0, Number(hourlyChart.getAttribute("aria-valuenow")) || 0);
-    let next = current;
-    if (event.key === "ArrowRight" || event.key === "ArrowUp") next = Math.min(values.length - 1, current + 1);
-    else if (event.key === "ArrowLeft" || event.key === "ArrowDown") next = Math.max(0, current - 1);
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = values.length - 1;
-    else return;
-    event.preventDefault();
-    selectHour(next, true);
-  };
-
-  // Add time labels at six-hour intervals, including the end of the 24-hour window.
-  hourlyTicks.replaceChildren();
-  hourlyTicks.style.width = width + "px";
-  const tickIndexes = [0, 6, 12, 18, values.length - 1].filter((value, index, list) => list.indexOf(value) === index);
-  tickIndexes.forEach((index) => {
-    const tick = document.createElement("span");
-    tick.textContent = index === values.length - 1 ? times[index].slice(11, 16) + " (+24h)" : times[index].slice(11, 16);
-    hourlyTicks.appendChild(tick);
-  });
-
-  // Keep hourly values simple: time labels with temperatures, no extra tiles.
-  const readings = document.createDocumentFragment();
-  hourlyIndexes.forEach((index, position) => {
-    const item = document.createElement("div");
-    item.className = "hourly-reading";
-    item.setAttribute("role", "listitem");
-    const time = document.createElement("span");
-    time.className = "hourly-reading-time";
-    time.textContent = position === 0 ? "Now" : times[position].slice(11, 16);
-    const temperature = document.createElement("strong");
-    temperature.className = "hourly-reading-temp";
-    temperature.textContent = formatTemp(values[position]);
-    item.append(time, temperature);
-    readings.appendChild(item);
+  // Each column carries the condition icon, wind speed and time beneath the curve.
+  const readings=document.createDocumentFragment();
+  hourlyIndexes.forEach((index,position)=>{
+    const item=document.createElement("div");item.className="hourly-reading";item.setAttribute("role","listitem");
+    const code=hoursData.weather_code[index], condition=weatherType(code);
+    const icon=document.createElement("span");icon.className="hourly-reading-icon";icon.textContent=getWeatherEmoji(code);icon.title=condition[0];icon.setAttribute("aria-label",condition[0]);
+    const wind=document.createElement("span");wind.className="hourly-reading-wind";
+    const speed=hoursData.wind_speed_10m&&Number.isFinite(hoursData.wind_speed_10m[index])?hoursData.wind_speed_10m[index]:null;
+    wind.textContent=speed===null?"—":speed.toFixed(1)+" km/h";
+    const time=document.createElement("span");time.className="hourly-reading-time";time.textContent=position===0?"Now":times[position].slice(11,16);
+    item.append(icon,wind,time);readings.appendChild(item);
   });
   hourlyReadings.replaceChildren(readings);
-  hourlyScroll.scrollLeft = 0;
-  selectHour(0);
+  hourlyReadings.style.width=width+"px";
+  hourlyTicks.replaceChildren(); hourlyTicks.style.width=width+"px";
+  hourlyScroll.scrollLeft=0; selectHour(0);
 }
 function renderInsights() {
   if (!weather) return;
@@ -627,7 +500,7 @@ async function getWeather(latitude, longitude) {
     latitude: String(latitude),
     longitude: String(longitude),
     current: "temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,apparent_temperature,dew_point_2m,pressure_msl,wind_direction_10m,wind_gusts_10m",
-    hourly: "temperature_2m,precipitation_probability,weather_code",
+    hourly: "temperature_2m,precipitation_probability,weather_code,wind_speed_10m",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max",
     forecast_days: "7",
     timezone: "auto"
