@@ -1210,3 +1210,71 @@ html[data-theme="dark"] .insight-card { box-shadow: inset 0 1px 0 rgba(255,255,2
   .insights-grid { gap: 11px; }
   .insight-card { padding: 17px; }
 }
+
+
+/* ---------- Responsive weather dashboard refresh ---------- */
+/* Desktop: current conditions on the left, quick metrics beside it,
+   and a full-width interactive hourly forecast underneath. */
+@media (min-width: 760px) {
+  .weather-card {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+    padding: 30px;
+  }
+  .card-header { grid-column: 1 / -1; }
+  .hero {
+    grid-column: span 4;
+    align-self: center;
+    min-width: 0;
+  }
+  .card-side {
+    display: contents;
+  }
+  .stat-pill {
+    grid-column: span 8;
+    align-self: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-width: 0;
+  }
+  .hourly {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+    padding: 22px 24px 18px;
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    background: var(--glass-strong);
+  }
+  .hourly-chart svg { height: 116px; }
+  .insights-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .air-quality-card { grid-column: span 2; }
+  .conditions-card { grid-column: span 2; }
+  .insight-card { padding: 24px; }
+}
+
+@media (min-width: 1100px) {
+  .app-container { width: min(1180px, calc(100% - 64px)); }
+  .weather-card { padding: 34px; gap: 24px; }
+  .insights-grid { gap: 18px; }
+  .insight-card { min-height: 230px; }
+}
+
+@media (max-width: 759px) {
+  .weather-card { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .card-side { display: block; }
+  .hourly {
+    margin-top: 20px;
+    padding: 17px 15px 13px;
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    background: var(--glass-strong);
+  }
+  .insights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .air-quality-card { grid-column: 1 / -1; }
+  .conditions-card { grid-column: 1 / -1; }
+  .insight-card { padding: 18px; }
+}
