@@ -1824,6 +1824,8 @@ html.has-open-dialog { overflow: hidden; }
   display: none;
 }
 .search-form .clear-search-button {
+  -webkit-appearance: none;
+  appearance: none;
   display: inline-grid;
   flex: 0 0 28px;
   width: 28px;
