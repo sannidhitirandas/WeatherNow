@@ -253,13 +253,13 @@
     <section class="insights-section" aria-label="Weather and environment details">
       <div class="section-heading insights-heading"><h2>Weather details</h2><span>More than the forecast</span></div>
       <div class="insights-grid">
-        <details class="insight-card glass air-quality-card"> aria-labelledby="air-quality-heading">
+        <details class="insight-card glass air-quality-card" aria-labelledby="air-quality-heading">
           <summary class="insight-card-heading">
             <span class="insight-icon" aria-hidden="true">◉</span>
             <div><h3 id="air-quality-heading">Air quality</h3><p id="aqi-description">Checking air quality…</p></div>
+          </summary>
           <div class="insight-content">
-          </div>
-          <div class="aqi-main"><strong id="aqi-value">—</strong><span id="aqi-label">US AQI</span></div>
+<div class="aqi-main"><strong id="aqi-value">—</strong><span id="aqi-label">US AQI</span></div>
           <div class="aqi-meter" aria-hidden="true"><span id="aqi-meter-fill"></span></div>
           <div class="pollutant-grid">
             <div><span>PM2.5</span><strong id="pm25-value">—</strong></div>
@@ -268,52 +268,52 @@
             <div><span>NO₂</span><strong id="no2-value">—</strong></div>
           </div>
           <p class="insight-footnote">Model-based estimate · US AQI scale</p>
-                  </div>
-</details>
+          </div>
+        </details>
 
-        <details class="insight-card glass uv-card"> aria-labelledby="uv-heading">
+        <details class="insight-card glass uv-card" aria-labelledby="uv-heading">
           <summary class="insight-card-heading">
             <span class="insight-icon" aria-hidden="true">☼</span>
-            <div><h3 id="uv-heading">UV index</h3><p id="uv-description">Daily peak</p></div>
+            <div><h3 id="uv-heading">UV index</h3><p>Daily peak</p></div>
+          </summary>
           <div class="insight-content">
-          </div>
-          <div class="uv-main"><strong id="uv-value">—</strong><span id="uv-label">—</span></div>
+<div class="uv-main"><strong id="uv-value">—</strong><span id="uv-label">—</span></div>
           <div class="uv-meter" aria-hidden="true"><span id="uv-meter-fill"></span></div>
           <p id="uv-advice" class="insight-advice">UV guidance will appear here.</p>
           <p class="insight-footnote">Forecast peak for today</p>
-                  </div>
-</details>
+          </div>
+        </details>
 
-        <details class="insight-card glass sun-card"> aria-labelledby="sun-heading">
+        <details class="insight-card glass sun-card" aria-labelledby="sun-heading">
           <summary class="insight-card-heading">
             <span class="insight-icon" aria-hidden="true">◒</span>
             <div><h3 id="sun-heading">Sunrise & sunset</h3><p>Daylight in your location</p></div>
+          </summary>
           <div class="insight-content">
-          </div>
-          <div class="sun-times">
+<div class="sun-times">
             <div><span>Sunrise</span><strong id="sunrise-time">—</strong></div>
             <div><span>Sunset</span><strong id="sunset-time">—</strong></div>
           </div>
           <div class="sun-track" aria-label="Daylight progress"><span id="sun-progress"></span><i id="sun-position"></i></div>
           <p id="daylight-duration" class="insight-advice">Daylight duration —</p>
-                  </div>
-</details>
+          </div>
+        </details>
 
-        <details class="insight-card glass conditions-card"> aria-labelledby="conditions-heading">
+        <details class="insight-card glass conditions-card" aria-labelledby="conditions-heading">
           <summary class="insight-card-heading">
             <span class="insight-icon" aria-hidden="true">⌁</span>
             <div><h3 id="conditions-heading">Feels like & conditions</h3><p>How the air feels right now</p></div>
+          </summary>
           <div class="insight-content">
-          </div>
-          <div class="feels-like"><strong id="feels-like-value">—</strong><span>Feels like</span></div>
+<div class="feels-like"><strong id="feels-like-value">—</strong><span>Feels like</span></div>
           <div class="condition-metrics">
             <div><span>Dew point</span><strong id="dew-point-value">—</strong></div>
             <div><span>Pressure</span><strong id="pressure-value">—</strong></div>
             <div><span>Wind gusts</span><strong id="gust-value">—</strong></div>
             <div><span>Wind direction</span><strong id="wind-direction-value">—</strong></div>
           </div>
-                  </div>
-</details>
+          </div>
+        </details>
       </div>
     </section>
 
