@@ -1,3 +1,8 @@
+/* =========================================
+   WEATHER NOW | WEEK 3
+   Soft glassmorphism UI with light + dark themes
+   ========================================= */
+
 :root {
   color-scheme: light;
 
@@ -1512,7 +1517,8 @@ html[data-theme="dark"] body[data-weather="night"] { --bg-1: #080B24; --bg-2: #1
 
 /* Dim the cards while new data is loading */
 .weather-card.is-loading,
-.forecast-section.is-loading {
+.forecast-section.is-loading,
+.insights-section.is-loading {
   opacity: 0.6;
   cursor: progress;
   transition: opacity 0.2s ease;
@@ -1670,230 +1676,72 @@ html[data-theme="dark"] body[data-weather="night"] { --bg-1: #080B24; --bg-2: #1
 .insights-section .condition-metrics { gap: 10px; }
 .insights-section .insight-footnote { margin-top: 14px; }
 
-/* ---------- Compact glass metric tiles, inspired by the reference ---------- */
-.insights-section .insights-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  align-items: stretch;
-}
-.insights-section .insights-grid > .insight-card,
-.insights-section .insights-grid > .insight-card[open] {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.34);
-  border-radius: 22px;
-  background: linear-gradient(145deg, rgba(255,255,255,.30), rgba(255,255,255,.13));
-  box-shadow: 0 12px 30px rgba(34,65,112,.12), inset 0 1px 0 rgba(255,255,255,.32);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-}
-html[data-theme="dark"] .insights-section .insights-grid > .insight-card,
-html[data-theme="dark"] .insights-section .insights-grid > .insight-card[open] {
-  border-color: rgba(255,255,255,.13);
-  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
-  box-shadow: 0 14px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.12);
-}
-.insights-section .insight-card:not([open]) {
-  min-height: 154px;
-}
-.insights-section .insight-card > summary,
-.insights-section .insights-grid > .insight-card:not([open]) > summary {
-  position: relative;
-  display: grid;
-  grid-template-columns: 28px minmax(0,1fr);
-  grid-template-rows: auto auto auto;
-  align-content: start;
-  align-items: center;
-  gap: 7px 9px;
-  min-height: 152px;
-  padding: 16px 14px;
-}
-.insights-section .insight-card > summary .insight-icon {
-  grid-column: 1;
-  grid-row: 1;
-  width: 28px;
-  height: 28px;
-  border-radius: 10px;
-  background: rgba(255,255,255,.25);
-  font-size: 17px;
-}
-html[data-theme="dark"] .insights-section .insight-card > summary .insight-icon {
-  background: rgba(255,255,255,.10);
-}
-.insights-section .insight-card > summary .insight-summary-copy {
-  display: contents;
-}
-.insights-section .insight-card > summary h3 {
-  grid-column: 2;
-  grid-row: 1;
-  min-width: 0;
-  font-size: 12px;
-  line-height: 1.25;
-}
-.insights-section .insight-card > summary .insight-primary-value {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  margin-top: 9px;
-  font-size: clamp(23px, 3vw, 30px);
-  line-height: 1.05;
-  letter-spacing: -.7px;
-  overflow-wrap: anywhere;
-}
-.insights-section .sun-card > summary .insight-primary-value {
-  font-size: clamp(18px, 2.4vw, 24px);
-}
+
+/* =========================================
+   WEATHER DETAILS: polish
+   Wrapping subtitles, status colours, mini bars,
+   smooth open/close
+   ========================================= */
+
+/* Subtitles may wrap to two lines instead of being cut off */
 .insights-section .insight-card > summary p {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  max-width: calc(100% - 18px);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   white-space: normal;
-  font-size: 11px;
-  line-height: 1.4;
-}
-.insights-section .insight-card > summary::after {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  width: 23px;
-  height: 23px;
-  border: 1px solid var(--glass-border);
-  background: rgba(255,255,255,.18);
-  color: var(--muted);
-  font-size: 13px;
-}
-.insights-section .insight-card[open] > summary {
-  min-height: 0;
-  padding: 16px 14px 12px;
-}
-.insights-section .insight-card[open] > summary .insight-primary-value {
-  margin-top: 4px;
-}
-.insights-section .insight-content {
-  margin: 0 14px;
-  padding: 13px 0 15px;
-}
-@media (max-width: 380px) {
-  .insights-section .insights-grid { gap: 9px; }
-  .insights-section .insight-card > summary,
-  .insights-section .insights-grid > .insight-card:not([open]) > summary {
-    padding: 13px 11px;
-    gap: 6px 7px;
-  }
-  .insights-section .insight-card > summary h3 { font-size: 11px; }
-  .insights-section .insight-card > summary .insight-primary-value { font-size: 22px; }
 }
 
-
-/* Insight cards: open the selected detail over the unchanged 2×2 grid. */
-.insights-section .insights-grid {
-  position: relative;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(154px, 1fr));
-  align-items: stretch;
+/* Status colour (set from JavaScript as --status) */
+.insights-section .insight-card.has-status > summary .insight-icon { color: var(--status); }
+.insights-section .insight-card.has-status > summary p::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--status);
+  vertical-align: 0.5px;
 }
-.insights-section .insights-grid > .insight-card[open] {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-  overflow: auto;
-  padding: 0;
-  border-radius: 24px;
+.insights-section .sun-card { --status: #e5a85b; }
+
+/* Small bar under the headline value */
+.insights-section .mini-meter {
+  display: block;
+  width: 100%;
+  max-width: 190px;
+  height: 5px;
+  margin-top: 7px;
+  overflow: hidden;
+  border-radius: 99px;
   background: var(--glass-strong);
-  box-shadow: 0 22px 55px rgba(18, 27, 62, .28), inset 0 1px 0 rgba(255,255,255,.3);
 }
-.insights-section .insight-card[open] > summary {
-  flex: 0 0 auto;
-  min-height: 0;
-  margin: 0;
-  padding: 20px 120px 12px 20px;
-  cursor: default;
+.insights-section .mini-meter i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--status, var(--accent-ink));
+  transition: width 0.4s ease;
 }
-.insights-section .insight-card[open] > summary::after { display: none; }
-.insight-back-button {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 8;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin: 0;
-  padding: 8px 13px;
-  border: 1px solid var(--glass-border);
-  border-radius: 999px;
-  color: var(--text);
-  background: var(--glass);
-  font-size: 12px;
-  font-weight: 700;
+
+/* Smooth open / close */
+@keyframes wn-reveal {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
 }
-.insight-back-button:hover { background: var(--glass-strong); }
-.insights-section .insight-card[open] .insight-content {
-  flex: 1 1 auto;
-  min-height: 0;
-  margin: 0 20px;
-  padding: 15px 0 20px;
-  overflow: auto;
-}
-@media (max-width: 600px) {
-  .insights-section .insights-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(154px, 1fr));
-    gap: 10px;
+.insights-section .insight-card[open] .insight-content { animation: wn-reveal 0.28s ease both; }
+.insights-section .insight-card > summary::after { transition: transform 0.25s ease, background 0.2s ease; }
+.insights-section .insight-card[open] > summary::after { transform: rotate(180deg); }
+
+/* Browsers that support animating <details> height (Chrome / Edge 131+) */
+@supports selector(::details-content) {
+  :root { interpolate-size: allow-keywords; }
+  .insights-section .insight-card::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
   }
-  .insights-section .insights-grid > .insight-card[open] { border-radius: 22px; }
-  .insights-section .insight-card[open] > summary { padding: 18px 112px 10px 16px; }
-  .insight-back-button { top: 14px; right: 14px; }
-  .insights-section .insight-card[open] .insight-content { margin-inline: 16px; }
-}
-
-
-/* ---------- Weather details: soft individual gradients ---------- */
-.insights-section .insights-grid > .insight-card {
-  --tile-tint-a: rgba(111, 151, 235, .34);
-  --tile-tint-b: rgba(119, 190, 225, .16);
-  background: linear-gradient(145deg, var(--tile-tint-a) 0%, rgba(255,255,255,.20) 52%, var(--tile-tint-b) 100%);
-}
-.insights-section .insights-grid > .insight-card:nth-child(2) {
-  --tile-tint-a: rgba(151, 130, 231, .32);
-  --tile-tint-b: rgba(190, 151, 226, .17);
-}
-.insights-section .insights-grid > .insight-card:nth-child(3) {
-  --tile-tint-a: rgba(78, 174, 194, .30);
-  --tile-tint-b: rgba(112, 194, 184, .17);
-}
-.insights-section .insights-grid > .insight-card:nth-child(4) {
-  --tile-tint-a: rgba(102, 139, 220, .32);
-  --tile-tint-b: rgba(154, 170, 232, .18);
-}
-html[data-theme="dark"] .insights-section .insights-grid > .insight-card {
-  background: linear-gradient(145deg, rgba(255,255,255,.11) 0%, var(--tile-tint-a) 48%, var(--tile-tint-b) 100%);
-  box-shadow: 0 14px 34px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.13);
-}
-html[data-theme="dark"] .insights-section .insights-grid > .insight-card:nth-child(1) {
-  --tile-tint-a: rgba(62, 111, 205, .24);
-  --tile-tint-b: rgba(34, 78, 145, .16);
-}
-html[data-theme="dark"] .insights-section .insights-grid > .insight-card:nth-child(2) {
-  --tile-tint-a: rgba(126, 91, 195, .25);
-  --tile-tint-b: rgba(83, 55, 137, .17);
-}
-html[data-theme="dark"] .insights-section .insights-grid > .insight-card:nth-child(3) {
-  --tile-tint-a: rgba(36, 133, 151, .24);
-  --tile-tint-b: rgba(25, 91, 105, .17);
-}
-html[data-theme="dark"] .insights-section .insights-grid > .insight-card:nth-child(4) {
-  --tile-tint-a: rgba(75, 105, 190, .25);
-  --tile-tint-b: rgba(47, 65, 132, .17);
-}
-/* Keep the selected card's gradient visible in its detail overlay. */
-.insights-section .insights-grid > .insight-card[open] {
-  background: linear-gradient(145deg, var(--tile-tint-a), rgba(255,255,255,.16) 52%, var(--tile-tint-b));
-}
-html[data-theme="dark"] .insights-section .insights-grid > .insight-card[open] {
-  background: linear-gradient(145deg, rgba(255,255,255,.10), var(--tile-tint-a) 48%, var(--tile-tint-b));
+  .insights-section .insight-card[open]::details-content { block-size: auto; }
 }

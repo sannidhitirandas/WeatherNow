@@ -25,6 +25,7 @@ let refreshInProgress = false;
 const retryButton = $("retry-button"), locateButton = $("locate-button");
 const weatherCardEl = document.querySelector(".weather-card");
 const forecastSectionEl = document.querySelector(".forecast-section");
+const insightsSectionEl = document.querySelector(".insights-section");
 let lastAttempt = null; // remembered so the "Try again" button can repeat it
 const WEATHER_REFRESH_INTERVAL = 15 * 60 * 1000;
 const REQUEST_TIMEOUT = 10000; // stop waiting after 10 seconds
@@ -109,7 +110,7 @@ function loading(active) {
   searchButton.disabled = active;
   locateButton.disabled = active;
   searchButton.textContent = active ? "Loading…" : "Search →";
-  [weatherCardEl, forecastSectionEl].forEach((section) => {
+  [weatherCardEl, forecastSectionEl, insightsSectionEl].forEach((section) => {
     if (!section) return;
     section.classList.toggle("is-loading", active);
     section.setAttribute("aria-busy", String(active));
@@ -241,6 +242,15 @@ function renderInsights() {
   const air = weather.airQuality && weather.airQuality.current;
   const put = (id, value) => { const node = $(id); if (node) node.textContent = value; };
   const numeric = (value, digits = 0) => Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "—";
+  // Colours a card's icon/dot and fills its small bar (colour = null clears it).
+  const setStatus = (cardSelector, fillId, percent, color) => {
+    const card = document.querySelector(cardSelector), fill = $(fillId);
+    if (card) {
+      if (color) card.style.setProperty("--status", color); else card.style.removeProperty("--status");
+      card.classList.toggle("has-status", Boolean(color));
+    }
+    if (fill) fill.style.width = (color ? Math.max(4, Math.min(100, percent)) : 0) + "%";
+  };
 
   if (air && Number.isFinite(Number(air.us_aqi))) {
     const aqi = Math.round(air.us_aqi);
@@ -254,6 +264,7 @@ function renderInsights() {
     put("aqi-label", "US AQI");
     put("aqi-description", levels[0]);
     put("aqi-advice", levels[1]);
+    setStatus(".air-quality-card", "aqi-mini-fill", aqi / 300 * 100, levels[2]);
     $("aqi-meter-fill").style.width = Math.min(100, aqi / 300 * 100) + "%";
     $("aqi-meter-fill").style.background = levels[2];
     put("pm25-value", numeric(air.pm2_5,1) + " µg/m³");
@@ -264,6 +275,7 @@ function renderInsights() {
     put("aqi-value","—"); put("aqi-summary-value","—"); put("aqi-label","Unavailable");
     put("aqi-description","Unavailable right now");
     put("aqi-advice","Air-quality data couldn't be loaded for this place.");
+    setStatus(".air-quality-card", "aqi-mini-fill", 0, null);
     put("pm25-value","—"); put("pm10-value","—"); put("ozone-value","—"); put("no2-value","—");
   }
 
@@ -273,12 +285,15 @@ function renderInsights() {
     put("uv-value", numeric(uv,1)); put("uv-summary-value", numeric(uv,1)); put("uv-summary-label",uvLabel); put("uv-label",uvLabel);
     put("uv-description","Today's maximum UV level");
     $("uv-meter-fill").style.width = Math.min(100, uv / 11 * 100) + "%";
+    setStatus(".uv-card", "uv-mini-fill", uv / 11 * 100,
+      uv < 3 ? "#35a875" : uv < 6 ? "#d5a329" : uv < 8 ? "#df8740" : uv < 11 ? "#d95d65" : "#9a69bd");
     put("uv-advice", uv < 3 ? "Enjoy the outdoors; protection is generally not needed." :
       uv < 6 ? "Consider shade, sunglasses and sunscreen around midday." :
       uv < 8 ? "Seek shade during peak hours and use SPF 30+ sunscreen." :
       "Limit midday sun exposure. Use shade, protective clothing and SPF 30+.");
   } else {
     put("uv-value","—"); put("uv-summary-value","—"); put("uv-summary-label","Unavailable"); put("uv-label","Unavailable"); put("uv-advice","UV forecast is unavailable right now.");
+    setStatus(".uv-card", "uv-mini-fill", 0, null);
   }
 
   const sunrise = daily.sunrise && daily.sunrise[0];
@@ -297,10 +312,12 @@ function renderInsights() {
     const progress = duration ? Math.max(0,Math.min(100,(now-start)/duration*100)) : 0;
     $("sun-progress").style.width = progress + "%";
     $("sun-position").style.left = progress + "%";
+    $("sun-mini-fill").style.width = Math.max(4, progress) + "%";
     const minutes = Math.round(duration/60000);
     put("daylight-duration", "Daylight · " + Math.floor(minutes/60) + "h " + (minutes%60) + "m");
   } else {
     put("daylight-duration","Daylight timing unavailable");
+    $("sun-mini-fill").style.width = "0%";
   }
 
   put("feels-like-value", Number.isFinite(Number(current.apparent_temperature)) ? formatTemp(current.apparent_temperature) : "—"); put("feels-summary-value", Number.isFinite(Number(current.apparent_temperature)) ? formatTemp(current.apparent_temperature) : "—");
@@ -690,6 +707,16 @@ suggestionsBox.addEventListener("keydown", (event) => {
     else options[currentIndex - 1].focus();
   }
 });
+// Opening one weather-detail card closes the others.
+document.querySelectorAll(".insight-card").forEach((card) => {
+  card.addEventListener("toggle", () => {
+    if (!card.open) return;
+    document.querySelectorAll(".insight-card[open]").forEach((other) => {
+      if (other !== card) other.open = false;
+    });
+  });
+});
+
 // Keep focus in the search box while tapping a suggestion (fixes lost taps on Safari / iPhone).
 suggestionsBox.addEventListener("mousedown", (event) => event.preventDefault());
 
