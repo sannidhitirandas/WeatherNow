@@ -544,90 +544,20 @@ async function searchOpenStreetMap(query, limit = 8) {
   }).filter((place) => place.name && Number.isFinite(place.latitude) && Number.isFinite(place.longitude));
 }
 
-// Photon (OpenStreetMap-based, built for type-ahead) finds villages, hamlets and tiny towns
-// that the GeoNames-based Open-Meteo search often does not list.
-async function searchPhoton(query, limit = 10) {
-  const url = new URL("https://photon.komoot.io/api/");
-  url.search = new URLSearchParams({ q: query, limit: String(limit), lang: "en" });
-  url.searchParams.append("osm_tag", "place"); // only populated places, not shops/streets
-  const data = await fetchJSON(url, 6000);
-  return ((data && data.features) || []).map((feature) => {
-    const p = feature.properties || {};
-    const coords = (feature.geometry && feature.geometry.coordinates) || [];
-    return {
-      name: p.name || "",
-      admin1: p.state || "",
-      admin2: p.county || p.district || p.city || "",
-      country: p.country || "",
-      latitude: Number(coords[1]),
-      longitude: Number(coords[0])
-    };
-  }).filter((place) => place.name && Number.isFinite(place.latitude) && Number.isFinite(place.longitude));
-}
-
-async function searchOpenMeteo(name, count = 20) {
-  const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
-  url.search = new URLSearchParams({ name, count: String(count), language: "en", format: "json" });
-  const data = await fetchJSON(url, 6000);
-  return data.results || [];
-}
-
-function plainText(value) {
-  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-}
-
-// Search every source at once, merge, remove duplicates and put the best name matches first.
-// Works for any place on Earth, down to the smallest village or hamlet.
-async function findPlaces(query, { limit = 12, allowNominatim = false } = {}) {
-  const parts = query.split(",").map((part) => part.trim()).filter(Boolean);
-  const namePart = parts[0] || query;
-  const wanted = plainText(namePart);
-
-  const settled = await Promise.allSettled([
-    searchOpenMeteo(namePart, 20),
-    searchPhoton(query, 10)
-  ]);
-  let all = [];
-  settled.forEach((result) => {
-    if (result.status === "fulfilled") all = all.concat(result.value);
-  });
-  // If every source failed (offline, blocked), report a network problem instead of "not found".
-  if (!all.length && settled.every((result) => result.status === "rejected")) {
-    throw settled[0].reason;
-  }
-  // Last resort (only for an explicit Search press, to respect Nominatim's usage policy).
-  if (!all.length && allowNominatim) {
-    try { all = await searchOpenStreetMap(query, 10); } catch (_) {}
-  }
-
-  const unique = [];
-  all.forEach((place) => {
-    const key = plainText(place.name);
-    const lat = Number(place.latitude);
-    const lon = Number(place.longitude);
-    if (!key || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
-    const duplicate = unique.some((other) =>
-      plainText(other.name) === key &&
-      Math.abs(Number(other.latitude) - lat) < 0.1 &&
-      Math.abs(Number(other.longitude) - lon) < 0.1);
-    if (!duplicate) unique.push(place);
-  });
-
-  const rank = (place) => {
-    const name = plainText(place.name);
-    return name === wanted ? 0 : name.startsWith(wanted) ? 1 : 2;
-  };
-  return unique
-    .map((place, index) => ({ place, index }))
-    .sort((a, b) => rank(a.place) - rank(b.place) || a.index - b.index)
-    .map((item) => item.place)
-    .slice(0, limit);
-}
-
 async function fetchCitySuggestions(query) {
   const requestId = ++suggestionRequestNumber;
   try {
-    const places = await findPlaces(query, { limit: 12 });
+    const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
+    url.search = new URLSearchParams({
+      name: query,
+      count: "20",
+      language: "en",
+      min_population: "0",
+      format: "json"
+    });
+    const data = await fetchJSON(url, 6000);
+    let places = data.results || [];
+    if (!places.length) places = await searchOpenStreetMap(query, 10);
     if (requestId !== suggestionRequestNumber || input.value.trim() !== query) return;
     renderSuggestions(places, query);
   } catch (_) {
@@ -661,7 +591,20 @@ async function getCoordinates(city) {
   const namePart = parts[0] || city;
   const hint = parts.slice(1).join(" ").toLowerCase();
 
-  const results = await findPlaces(city, { limit: 20, allowNominatim: true });
+  const geoURL = new URL("https://geocoding-api.open-meteo.com/v1/search");
+  geoURL.search = new URLSearchParams({
+    name: namePart,
+    count: "20",
+    language: "en",
+    min_population: "0",
+    format: "json"
+  });
+  const geo = await fetchJSON(geoURL);
+  let results = geo.results || [];
+  if (!results.length) {
+    const osmQuery = hint ? city : namePart + ", India";
+    results = await searchOpenStreetMap(osmQuery, 10);
+  }
   if (!results.length) throw new Error("not-found");
 
   const match = hint
