@@ -449,7 +449,7 @@ function clearRecentPlaces() {
     localStorage.removeItem(HISTORY_KEY);
   } catch (_) {}
   renderRecentPlaces();
-  setMessage("Recent searches cleared.");
+  setMessage("  .");
 }
 
 if (clearRecentButton) {
