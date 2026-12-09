@@ -4,8 +4,6 @@ A responsive, live weather dashboard built with **HTML, CSS, and vanilla JavaScr
 
 **Live app:** https://sannidhitirandas.github.io/WeatherNow/
 
-![WeatherNow dashboard screenshot](docs/weather-now-screenshot.png)
-
 ## ✨ Features
 
 ### Week 1 — Dashboard UI
