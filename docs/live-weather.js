@@ -375,7 +375,7 @@ function render() {
   renderInsights();
 }
 function placeLabel(place) {
-  return [place.name, place.admin1, place.country]
+  return [place.name, place.admin2 || place.admin1, place.country]
     .filter((value, index, values) => value && values.indexOf(value) === index)
     .join(", ");
 }
@@ -384,6 +384,7 @@ function normalizePlace(place) {
   return {
     name: String(place.name || ""),
     admin1: String(place.admin1 || ""),
+    admin2: String(place.admin2 || ""),
     country: String(place.country || ""),
     latitude: Number(place.latitude),
     longitude: Number(place.longitude)
@@ -486,7 +487,7 @@ function renderSuggestions(places, query) {
 
       const detail = document.createElement("span");
       detail.className = "city-suggestion-detail";
-      detail.textContent = [place.admin1, place.country].filter(Boolean).join(", ");
+      detail.textContent = [place.admin2 || place.admin1, place.country].filter(Boolean).join(", ");
 
       option.append(name, detail);
       option.addEventListener("click", () => {
@@ -522,8 +523,9 @@ async function fetchCitySuggestions(query) {
     const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
     url.search = new URLSearchParams({
       name: query,
-      count: "6",
+      count: "20",
       language: "en",
+      min_population: "0",
       format: "json"
     });
     const data = await fetchJSON(url, 6000);
@@ -563,8 +565,9 @@ async function getCoordinates(city) {
   const geoURL = new URL("https://geocoding-api.open-meteo.com/v1/search");
   geoURL.search = new URLSearchParams({
     name: namePart,
-    count: hint ? "10" : "1",
+    count: "20",
     language: "en",
+    min_population: "0",
     format: "json"
   });
   const geo = await fetchJSON(geoURL);
