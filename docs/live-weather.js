@@ -517,6 +517,33 @@ async function fetchJSON(url, timeout = REQUEST_TIMEOUT) {
   }
 }
 
+// Open-Meteo focuses on named settlements and can miss neighbourhoods.
+ // Nominatim adds OpenStreetMap locality/suburb coverage for neighbourhood searches.
+async function searchOpenStreetMap(query, limit = 8) {
+  const url = new URL("https://nominatim.openstreetmap.org/search");
+  url.search = new URLSearchParams({
+    q: query,
+    format: "jsonv2",
+    addressdetails: "1",
+    limit: String(limit)
+  });
+  const results = await fetchJSON(url, 8000);
+  return (results || []).map((item) => {
+    const address = item.address || {};
+    const locality = address.suburb || address.neighbourhood || address.village ||
+      address.town || address.city_district || address.city || item.name ||
+      String(item.display_name || "").split(",")[0];
+    return {
+      name: locality,
+      admin1: address.state_district || address.county || address.state || "",
+      admin2: address.city || address.town || "",
+      country: address.country || "",
+      latitude: Number(item.lat),
+      longitude: Number(item.lon)
+    };
+  }).filter((place) => place.name && Number.isFinite(place.latitude) && Number.isFinite(place.longitude));
+}
+
 async function fetchCitySuggestions(query) {
   const requestId = ++suggestionRequestNumber;
   try {
@@ -529,8 +556,10 @@ async function fetchCitySuggestions(query) {
       format: "json"
     });
     const data = await fetchJSON(url, 6000);
+    let places = data.results || [];
+    if (!places.length) places = await searchOpenStreetMap(query, 10);
     if (requestId !== suggestionRequestNumber || input.value.trim() !== query) return;
-    renderSuggestions(data.results || [], query);
+    renderSuggestions(places, query);
   } catch (_) {
     if (requestId !== suggestionRequestNumber) return;
     suggestionsBox.replaceChildren();
@@ -571,14 +600,19 @@ async function getCoordinates(city) {
     format: "json"
   });
   const geo = await fetchJSON(geoURL);
-  if (!geo.results || !geo.results.length) throw new Error("not-found");
+  let results = geo.results || [];
+  if (!results.length) {
+    const osmQuery = hint ? city : namePart + ", India";
+    results = await searchOpenStreetMap(osmQuery, 10);
+  }
+  if (!results.length) throw new Error("not-found");
 
   const match = hint
-    ? geo.results.find((result) =>
+    ? results.find((result) =>
         [result.admin1, result.admin2, result.country, result.country_code]
           .filter(Boolean).join(" ").toLowerCase().includes(hint))
     : null;
-  return normalizePlace(match || geo.results[0]);
+  return normalizePlace(match || results[0]);
 }
 
 // Step 2: coordinates -> forecast + air quality (both requests run at the same time).
