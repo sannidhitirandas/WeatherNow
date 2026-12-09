@@ -230,6 +230,10 @@
         </button>
         <button type="button" id="retry-button" class="action-chip" hidden>Try again</button>
       </div>
+      <div id="favourite-cities-section" class="favourite-cities" hidden>
+        <p class="recent-places-title">Favourite cities</p>
+        <div id="favourite-city-list" class="favourite-city-list" aria-label="Favourite cities"></div>
+      </div>
       <div id="recent-places-section" class="recent-places" hidden>
         <div class="recent-places-header">
           <p class="recent-places-title">Recent searches</p>
@@ -256,6 +260,7 @@
               <span id="city-name">Loading…</span>
             </h2>
             <p id="weather-date" class="weather-date"></p>
+            <button type="button" id="save-city-button" class="save-city-button" aria-pressed="false" disabled>＋ Save city</button>
           </div>
 
           <button
