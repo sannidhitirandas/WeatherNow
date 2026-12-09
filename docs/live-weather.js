@@ -15,6 +15,14 @@ let unit = "C", weather = null, requestNumber = 0;
 let selectedCityQuery = "Hyderabad";
 let lastSuccessfulUpdate = 0;
 const HISTORY_KEY = "weathernow-recent-places";
+const FAVORITES_KEY = "weathernow-favourite-cities";
+const LAST_CITY_KEY = "weathernow-last-city";
+const UNIT_KEY = "weathernow-unit";
+const MAX_FAVORITES = 8;
+const saveCityButton = $("save-city-button");
+const favoriteSection = $("favourite-cities-section");
+const favoriteList = $("favourite-city-list");
+let favouriteCities = loadFavouriteCities();
 const MAX_RECENT_PLACES = 5;
 const suggestionsBox = $("city-suggestions");
 const recentSection = $("recent-places-section");
@@ -373,6 +381,7 @@ function render() {
   renderHourly();
   renderForecast();
   renderInsights();
+  syncSaveCityButton();
 }
 function placeLabel(place) {
   return [place.name, place.admin2 || place.admin1, place.country]
@@ -415,6 +424,67 @@ function saveRecentPlaces() {
     setMessage("Recent searches couldn't be saved in this browser.", true);
   }
 }
+
+function loadFavouriteCities() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+    if (!Array.isArray(saved)) return [];
+    return saved.filter((place) => place && place.name && Number.isFinite(Number(place.latitude)) && Number.isFinite(Number(place.longitude))).map(normalizePlace).slice(0, MAX_FAVORITES);
+  } catch (_) { return []; }
+}
+
+function saveFavouriteCities() {
+  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(favouriteCities)); }
+  catch (_) { setMessage("Favourite cities could not be saved in this browser.", true); }
+}
+
+function isFavourite(place) {
+  return Boolean(place && favouriteCities.some((item) => placeKey(item) === placeKey(place)));
+}
+
+function syncSaveCityButton() {
+  if (!saveCityButton || !weather) return;
+  const saved = isFavourite(weather.place);
+  saveCityButton.disabled = saved;
+  saveCityButton.textContent = saved ? "✓ Saved" : "＋ Save city";
+  saveCityButton.setAttribute("aria-label", saved ? weather.location + " is saved to favourite cities" : "Save " + weather.location + " to favourite cities");
+  saveCityButton.setAttribute("aria-pressed", String(saved));
+}
+
+function renderFavouriteCities() {
+  favoriteList.replaceChildren();
+  favoriteSection.hidden = favouriteCities.length === 0;
+  favouriteCities.forEach((place) => {
+    const chip = document.createElement("div");
+    chip.className = "favourite-city-chip";
+    const loadButton = document.createElement("button");
+    loadButton.type = "button"; loadButton.className = "favourite-city-load";
+    loadButton.textContent = place.name; loadButton.title = "Load weather for " + placeLabel(place);
+    loadButton.setAttribute("aria-label", "Load weather for " + placeLabel(place));
+    loadButton.addEventListener("click", () => { hideSuggestions(); searchCity(place); });
+    const removeButton = document.createElement("button");
+    removeButton.type = "button"; removeButton.className = "favourite-city-remove";
+    removeButton.textContent = "×"; removeButton.title = "Remove " + place.name + " from favourites";
+    removeButton.setAttribute("aria-label", "Remove " + placeLabel(place) + " from favourite cities");
+    removeButton.addEventListener("click", () => {
+      favouriteCities = favouriteCities.filter((item) => placeKey(item) !== placeKey(place));
+      saveFavouriteCities(); renderFavouriteCities(); syncSaveCityButton();
+    });
+    chip.append(loadButton, removeButton); favoriteList.appendChild(chip);
+  });
+}
+
+function addFavouriteCity() {
+  if (!weather || isFavourite(weather.place)) return;
+  if (favouriteCities.length >= MAX_FAVORITES) {
+    setMessage("You can save up to " + MAX_FAVORITES + " favourite cities. Remove one to add another.", true); return;
+  }
+  favouriteCities.unshift(normalizePlace(weather.place));
+  saveFavouriteCities(); renderFavouriteCities(); syncSaveCityButton();
+  setMessage(weather.location + " added to your favourite cities.");
+}
+
+saveCityButton.addEventListener("click", addFavouriteCity);
 
 function renderRecentPlaces() {
   recentPlaceList.replaceChildren();
@@ -685,6 +755,7 @@ async function searchCity(cityOrPlace, options = {}) {
     lastSuccessfulUpdate = Date.now();
     render();
     if (options.addToHistory !== false) addRecentPlace(data.place);
+    try { localStorage.setItem(LAST_CITY_KEY, JSON.stringify(data.place)); } catch (_) {}
     setMessage("Live weather updated for " + data.location + ".");
     input.value = "";
     hideSuggestions();
@@ -877,6 +948,7 @@ form.addEventListener("submit", (event) => {
 });
 unitButton.addEventListener("click", () => {
   unit = unit === "C" ? "F" : "C";
+  try { localStorage.setItem(UNIT_KEY, unit); } catch (_) {}
   unitButton.textContent = "°" + unit;
   unitButton.setAttribute("aria-pressed", String(unit === "F"));
   render();
@@ -890,9 +962,17 @@ themeButton.addEventListener("click", () => applyTheme(document.documentElement.
     else if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) theme = "dark";
   } catch (_) {}
   applyTheme(theme, false);
-  unitButton.textContent = "°C";
-  unitButton.setAttribute("aria-pressed", "false");
+  try {
+    const savedUnit = localStorage.getItem(UNIT_KEY);
+    if (savedUnit === "C" || savedUnit === "F") unit = savedUnit;
+  } catch (_) {}
+  unitButton.textContent = "°" + unit;
+  unitButton.setAttribute("aria-pressed", String(unit === "F"));
   setMessage("Search any city to see its live weather.");
   renderRecentPlaces();
-  searchCity("Hyderabad", { addToHistory: false });
+  renderFavouriteCities();
+  let lastCity = null;
+  try { lastCity = JSON.parse(localStorage.getItem(LAST_CITY_KEY) || "null"); } catch (_) {}
+  if (!lastCity || !lastCity.name || !Number.isFinite(Number(lastCity.latitude)) || !Number.isFinite(Number(lastCity.longitude))) lastCity = "Hyderabad";
+  searchCity(lastCity, { addToHistory: false });
 })();
