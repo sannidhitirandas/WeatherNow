@@ -2047,3 +2047,35 @@ html:not([data-theme="dark"]) .forecast-section .forecast-day-card.is-today:acti
     transition: none !important;
   }
 }
+
+
+/* Compact icon-only bookmark at the far right of the weather card header. */
+.weather-header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+}
+.save-city-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  background: var(--glass-strong);
+}
+.save-city-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--glass);
+}
+.save-city-button:disabled { opacity: .72; }
+.save-bookmark-icon { z-index: 0; }
+@media (max-width: 380px) {
+  .weather-header-actions { gap: 6px; }
+  .save-city-button { width: 36px; height: 36px; flex-basis: 36px; }
+}
