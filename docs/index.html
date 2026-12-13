@@ -260,22 +260,23 @@
               <span id="city-name">Loading…</span>
             </h2>
             <p id="weather-date" class="weather-date"></p>
-            <button type="button" id="save-city-button" class="save-city-button" aria-pressed="false" disabled>
+          </div>
+
+          <div class="weather-header-actions">
+            <button
+              type="button"
+              id="unit-toggle"
+              class="pill-button"
+              aria-label="Switch temperature unit"
+              aria-pressed="false"
+            >°C</button>
+            <button type="button" id="save-city-button" class="save-city-button" aria-label="Save current city" aria-pressed="false" title="Save city" disabled>
               <span class="save-bookmark-icon" aria-hidden="true">
                 <svg class="save-bookmark-outline" viewBox="0 0 24 24"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.8L6 21V4.75Z"/></svg>
                 <svg class="save-bookmark-filled" viewBox="0 0 24 24"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.8L6 21V4.75Z"/></svg>
               </span>
-              <span class="save-city-label">＋ Save city</span>
             </button>
           </div>
-
-          <button
-            type="button"
-            id="unit-toggle"
-            class="pill-button"
-            aria-label="Switch temperature unit"
-            aria-pressed="false"
-          >°C</button>
         </div>
 
         <div class="hero" aria-live="polite">
