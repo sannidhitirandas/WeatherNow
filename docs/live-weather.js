@@ -447,8 +447,8 @@ function syncSaveCityButton() {
   const saved = isFavourite(weather.place);
   saveCityButton.disabled = false;
   saveCityButton.classList.toggle("is-saved", saved);
-  saveCityButton.querySelector(".save-city-label").textContent = saved ? "✓ Saved" : "＋ Save city";
   saveCityButton.setAttribute("aria-label", saved ? "Remove " + weather.location + " from favourite cities" : "Save " + weather.location + " to favourite cities");
+  saveCityButton.setAttribute("title", saved ? "Remove from favourites" : "Save city");
   saveCityButton.setAttribute("aria-pressed", String(saved));
 }
 
