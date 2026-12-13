@@ -1949,3 +1949,101 @@ html:not([data-theme="dark"]) .forecast-section .forecast-day-card.is-today:acti
 
 /* Week 4: saved favourite cities */
 .save-city-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:9px;padding:7px 12px;border:1px solid var(--glass-border);border-radius:999px;color:var(--text);background:var(--glass-strong);font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .18s ease,transform .18s ease,opacity .18s ease}.save-city-button:hover:not(:disabled){transform:translateY(-1px);background:var(--glass)}.save-city-button:disabled{cursor:default;opacity:.72}.save-city-button:focus-visible,.favourite-city-load:focus-visible,.favourite-city-remove:focus-visible{outline:2px solid var(--btn-a);outline-offset:3px}.favourite-cities{margin:14px 0 2px}.favourite-city-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.favourite-city-chip{display:inline-flex;align-items:center;max-width:100%;overflow:hidden;border:1px solid var(--glass-border);border-radius:999px;background:var(--glass)}.favourite-city-load,.favourite-city-remove{border:0;color:var(--text);background:transparent;font:inherit;cursor:pointer}.favourite-city-load{max-width:190px;padding:8px 7px 8px 13px;overflow:hidden;font-size:12px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}.favourite-city-remove{display:grid;width:30px;height:30px;flex:none;place-items:center;margin-right:3px;border-radius:50%;font-size:18px;line-height:1}.favourite-city-remove:hover{background:var(--glass-strong)}@media(max-width:380px){.save-city-button{padding:7px 10px;font-size:11px}.favourite-city-list{gap:6px}.favourite-city-load{max-width:145px}}@media(prefers-reduced-motion:reduce){.save-city-button{transition:none}}
+
+
+/* Week 4: animated bookmark save control (vanilla CSS, no animation dependency). */
+.save-city-button {
+  gap: 8px;
+  overflow: visible;
+}
+.save-bookmark-icon {
+  position: relative;
+  display: inline-grid;
+  width: 17px;
+  height: 19px;
+  flex: 0 0 17px;
+  place-items: center;
+}
+.save-bookmark-icon svg {
+  position: absolute;
+  inset: 0;
+  width: 17px;
+  height: 19px;
+  overflow: visible;
+}
+.save-bookmark-outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .68;
+}
+.save-bookmark-filled {
+  fill: #3b82f6;
+  stroke: #3b82f6;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(.82);
+  transform-origin: center;
+  transition: opacity .22s ease, transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.save-city-button.is-saved .save-bookmark-filled {
+  opacity: 1;
+  transform: scale(1);
+  animation: wn-bookmark-pop .38s cubic-bezier(.2,.8,.2,1);
+}
+.save-city-button.is-saved .save-bookmark-outline { opacity: 0; }
+.save-city-button.is-saved .save-bookmark-icon::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59,130,246,.38) 0%, rgba(59,130,246,0) 78%);
+  pointer-events: none;
+  animation: wn-bookmark-burst .7s ease-out both;
+}
+.save-city-button.is-saved .save-bookmark-icon::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow: 0 -19px #3b82f6, 18px -6px #3b82f6, 11px 15px #3b82f6, -11px 15px #3b82f6, -18px -6px #3b82f6;
+  pointer-events: none;
+  animation: wn-bookmark-particles .65s ease-out both;
+}
+.save-city-button:active:not(:disabled) .save-bookmark-icon {
+  transform: scale(.86) rotate(-8deg);
+}
+.save-bookmark-icon { transition: transform .18s ease; }
+@keyframes wn-bookmark-pop {
+  0% { transform: scale(.78) rotate(-9deg); }
+  65% { transform: scale(1.16) rotate(3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes wn-bookmark-burst {
+  0% { opacity: 0; transform: scale(.25); }
+  35% { opacity: .65; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+@keyframes wn-bookmark-particles {
+  0% { opacity: .9; transform: translate(-50%,-50%) scale(.25); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .save-bookmark-filled,
+  .save-bookmark-icon,
+  .save-city-button.is-saved .save-bookmark-filled,
+  .save-city-button.is-saved .save-bookmark-icon::before,
+  .save-city-button.is-saved .save-bookmark-icon::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
