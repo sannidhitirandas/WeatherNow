@@ -445,9 +445,10 @@ function isFavourite(place) {
 function syncSaveCityButton() {
   if (!saveCityButton || !weather) return;
   const saved = isFavourite(weather.place);
-  saveCityButton.disabled = saved;
-  saveCityButton.textContent = saved ? "✓ Saved" : "＋ Save city";
-  saveCityButton.setAttribute("aria-label", saved ? weather.location + " is saved to favourite cities" : "Save " + weather.location + " to favourite cities");
+  saveCityButton.disabled = false;
+  saveCityButton.classList.toggle("is-saved", saved);
+  saveCityButton.querySelector(".save-city-label").textContent = saved ? "✓ Saved" : "＋ Save city";
+  saveCityButton.setAttribute("aria-label", saved ? "Remove " + weather.location + " from favourite cities" : "Save " + weather.location + " to favourite cities");
   saveCityButton.setAttribute("aria-pressed", String(saved));
 }
 
@@ -475,7 +476,13 @@ function renderFavouriteCities() {
 }
 
 function addFavouriteCity() {
-  if (!weather || isFavourite(weather.place)) return;
+  if (!weather) return;
+  if (isFavourite(weather.place)) {
+    favouriteCities = favouriteCities.filter((place) => placeKey(place) !== placeKey(weather.place));
+    saveFavouriteCities(); renderFavouriteCities(); syncSaveCityButton();
+    setMessage(weather.location + " removed from your favourite cities.");
+    return;
+  }
   if (favouriteCities.length >= MAX_FAVORITES) {
     setMessage("You can save up to " + MAX_FAVORITES + " favourite cities. Remove one to add another.", true); return;
   }
